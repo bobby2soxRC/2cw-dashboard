@@ -1,6 +1,6 @@
 // 2CW Operations Hub - service worker
 // Cache-first app shell; live data always goes to the network.
-const CACHE_VERSION = 'v244';
+const CACHE_VERSION = 'v245';
 const CACHE_NAME = '2cw-shell-' + CACHE_VERSION;
 
 const APP_SHELL = [
@@ -37,6 +37,9 @@ const APP_SHELL = [
   '/take_downs.html',
   '/metrc.html',
   '/material_flow.html',
+  '/dcc_regs.html',
+  '/dcc_search.js',
+  '/dcc_regs.json',
   '/raw_inventory.html',
   '/inventory_adjust.html',
   '/hand_trim_history.html',

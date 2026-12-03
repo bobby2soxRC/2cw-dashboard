@@ -2558,3 +2558,40 @@ viewing create. The static `data/operations/*.json` files are only a
 fallback for a fresh install with no Supabase project yet; once one is
 configured, they stop being read. GitHub still holds the photos, same as the
 field forms, since that storage never needed to be "live."
+
+## DCC Regulations
+
+`dcc_regs.html` (Operations card `dcc_regs`; Admin → Special access →
+**DCC Regulations**, column `dcc regs`): the Department of Cannabis Control
+regulations, Cal. Code Regs. Tit. 4, Division 19 (280 current sections; repealed
+ones are left out), in English and Spanish.
+
+- **Browse**: contents tree on the left (chapter → article → section), chapter
+  and article pages, sections paged 30 paragraphs at a time, previous / next
+  section, links between sections ("section 15052.1" is a link), copy link /
+  citation, print, and each section's history notes. Links look like
+  `/dcc_regs.html#15049`, `#c3` (chapter), `#c1a6` (article).
+- **Search by question**: `dcc_search.js` (no server, no AI). It drops filler
+  words, adds close synonyms (deadline ~ within / days / hours; destroy ~ dispose
+  / waste), reads Spanish questions through a glossary (`ES_EN`) and matches
+  them against the English text, then ranks every paragraph group with BM25 plus
+  boosts for title hits, phrase hits and the kind of question (how long, how
+  much, can I). A section number (`15049`, `§ 15049(b)`) jumps straight to it.
+  Results are 10 per page with the best passages highlighted. Tests:
+  `node scripts/test_dcc_search.js` (add a question there when one misses).
+- **✦ Ask** writes a short answer with section numbers from the top six
+  sections, through `netlify/functions/dcc-ask.js` (Claude API). Needs
+  `ANTHROPIC_API_KEY` in Netlify (optional `DCC_ASK_MODEL`, default
+  `claude-sonnet-5-5`); without it the button says so and search still works. The
+  function only sees what the page sends, answers only from it, and checks
+  `dcc regs` from the PIN.
+- **Spanish**: the screen and the chapter / article titles are Spanish; section
+  titles and text are translated on demand through `translate.js` (DeepL, needs
+  `DEEPL_API_KEY`), shown above the English, and remembered on that device.
+  The English text is the legal text.
+- **Updating the text**: regulations change. Run
+  `python3 scripts/fetch_dcc_regs.py` (copies Div. 19 from Cornell LII into
+  `scripts/dcc_regs_source.json`), then `python3 scripts/build_dcc_regs.py`
+  (writes `dcc_regs.json`, which the page loads), run the test, bump
+  `CACHE_VERSION` in `sw.js`. The page footer shows the copy date. Last copy:
+  2026-12-03. No SQL.

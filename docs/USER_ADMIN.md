@@ -432,6 +432,11 @@ including people typed into the Labor Log by name.
   Inventory Adjustments card) lets someone change Raw Inventory's numbers
   to match Metrc / a physical count, with reasons, and undo lines in its
   log. See "Inventory Adjustments" in `docs/OPERATIONS_APP.md`.
+- **DCC Regulations** (`dcc regs`, under Special access; sets
+  `2cw_dcc_regs` at login and shows the DCC Regulations card under
+  Operations) opens the regulations reference. `dcc-ask.js` re-checks it
+  from the PIN before writing an answer. See "DCC Regulations" in
+  `docs/OPERATIONS_APP.md`.
 - **Pre-Roll Dashboard — see labor cost per pre-roll** (`preroll costs`,
   under Special access; implies the Pre-Roll Dashboard card, sets
   `2cw_preroll_costs` at login) adds labor $ to the dashboard's Submitted

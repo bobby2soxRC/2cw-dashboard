@@ -613,6 +613,12 @@ async function buildHub(user){
   const isTrue = (col) => (user[CARD_SHEET_COLS[col] || col] || '').toUpperCase() === 'TRUE';
   user.crew_checkin = (isTrue('scheduling') || isTrue('labor_log')) ? 'TRUE' : 'FALSE';
 
+  // DCC Regulations (dcc_regs.html): 'dcc regs' under Special access. The
+  // page checks 2cw_dcc_regs; netlify/functions/dcc-ask.js re-checks from the PIN.
+  const dccRegs = (user['dcc regs'] || '').toUpperCase() === 'TRUE';
+  user.dcc_regs = dccRegs ? 'TRUE' : 'FALSE';
+  sessionStorage.setItem('2cw_dcc_regs', dccRegs ? 'true' : 'false');
+
   // Inventory Adjustments (inventory_adjust.html): 'inventory adjust' brings
   // the card and Raw Inventory with it; the page reads 2cw_inv_adjust.
   const invAdjust = (user['inventory adjust'] || '').toUpperCase() === 'TRUE';

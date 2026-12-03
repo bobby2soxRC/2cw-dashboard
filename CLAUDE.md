@@ -374,6 +374,17 @@ its time (earlier forms first, later forms after). Log with Undo. Logic in
 for a reason too. No SQL. Details: "Inventory Adjustments" in
 `docs/OPERATIONS_APP.md`.
 
+### DCC Regulations (started 2026-12-03)
+
+`dcc_regs.html` (Operations card, Special access `dcc regs`): all of 4 CCR
+Division 19 from `dcc_regs.json` (built from Cornell LII by
+`scripts/fetch_dcc_regs.py` + `build_dcc_regs.py`), contents tree, paged,
+English / Spanish (Spanish text translated on demand with DeepL). Search takes
+plain questions (`dcc_search.js`, tests: `node scripts/test_dcc_search.js`);
+**✦ Ask** writes an answer through `netlify/functions/dcc-ask.js` once
+`ANTHROPIC_API_KEY` is set in Netlify. No SQL. Details: "DCC Regulations" in
+`docs/OPERATIONS_APP.md`.
+
 ## Parked work
 
 ### PIN reset by email (on hold since 2026-10-01)

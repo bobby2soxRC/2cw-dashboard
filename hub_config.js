@@ -283,6 +283,17 @@ const CARD_DEFS = [
     href: '/material_flow.html'
   },
   {
+    key: 'dcc_regs',
+    color: 'gold',
+    label: 'Operations',
+    dept: 'operations',
+    // Not a sheet column: shown with 'dcc regs' (Admin → Special access; see
+    // buildHub in index.html).
+    title: 'DCC Regulations',
+    desc: 'The full DCC cannabis regulations (4 CCR Division 19) — browse by chapter and article, or ask a question in plain words, in English or Spanish.',
+    href: '/dcc_regs.html'
+  },
+  {
     key: 'information_hub',
     color: 'green',
     label: 'Operations',
@@ -431,6 +442,7 @@ const CARD_ES = {
   harvest_intakes:     { title: 'Recepciones de Cosecha', desc: 'Todas las recepciones de cosecha húmeda — abre una para ver el registro completo, o corrígela y registra el ajuste en Metrc si tienes acceso de edición.' },
   take_downs:          { title: 'Bajadas', desc: 'Todas las bajadas — pesos secos, pérdida de humedad y en qué va cada paquete seco con el desvarado. Abre una para ver el registro completo.' },
   metrc_queue:         { title: 'Cola de Metrc', desc: 'Cada recepción húmeda, bajada, desvarado, corte a mano, recorte mixto, preroll y transferencia de salida enviado que espera en Metrc — ábralo, copie sus valores y marque en qué va.' },
+  dcc_regs:            { title: 'Regulaciones del DCC', desc: 'Las regulaciones completas del DCC sobre cannabis (4 CCR División 19) — explore por capítulo y artículo, o haga una pregunta con sus propias palabras, en inglés o español.' },
   material_flow:       { title: 'Flujo de Material', desc: 'Cómo se mueve el material del rancho al cliente — cada formulario, lo que registra y sus cálculos — con solicitudes de cambio en cualquier paso.' },
   information_hub:     { title: 'Centro de Información', desc: 'Las listas de referencia que usa el resto de la app — variedades, instalaciones de Canix, pronósticos de rendimiento, licencias de ranchos e IDs de clientes.' },
   production_today:    { title: 'Hoy — En Vivo', desc: 'Cada formulario en progreso o terminado hoy, actualizado en vivo — para quien tenga acceso de vista, pueda editarlo o no.' },
