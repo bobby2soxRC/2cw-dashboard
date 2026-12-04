@@ -114329,10 +114329,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-03T20:07:44.505Z"
+      "updated_at": "2026-12-04T18:23:10.800Z"
     },
     "facility_id": 4923,
-    "weight": 9.2,
+    "weight": 1.15,
     "original_weight": 23.86,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -114363,6 +114363,17 @@
     ],
     "destination_packages": [
       {
+        "id": 35910680,
+        "tag": "1A406030005E0B2000009434",
+        "weight": 8.05,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3550432,
+          "name": "Trim - GC",
+          "sku": null
+        }
+      },
+      {
         "id": 35891139,
         "tag": "1A406030005E0B2000010979",
         "weight": 14.66,
@@ -114392,7 +114403,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-03T20:10:23.596Z",
+    "updated_at": "2026-12-04T18:25:20.298Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -160901,6 +160912,7 @@
   },
   {
     "id": 35749650,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1NzQ5NjUw",
     "tag": "1A406030005E0B2000010743",
     "is_active": true,
     "is_testing_package": false,
@@ -160908,6 +160920,7 @@
     "status": "In Progress",
     "item": {
       "id": 3540305,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDAzMDU=",
       "name": "Flower Large - Permanent Marker",
       "sku": null,
       "is_active": true,
@@ -160947,10 +160960,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-11-24T22:31:14.673Z"
+      "updated_at": "2026-12-04T18:22:46.879Z"
     },
     "facility_id": 4923,
-    "weight": 34.18,
+    "weight": 24.18,
     "original_weight": 34.18,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -160962,8 +160975,8 @@
     "lot_id": "1171",
     "cultivation_tax": null,
     "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
     "source_packages": [
       {
         "id": 35141063,
@@ -160979,7 +160992,19 @@
         }
       }
     ],
-    "destination_packages": [],
+    "destination_packages": [
+      {
+        "id": 35903691,
+        "tag": "1A406030005E0B2000009429",
+        "weight": 10.0,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3540305,
+          "name": "Flower Large - Permanent Marker",
+          "sku": null
+        }
+      }
+    ],
     "source_harvests": "AGP0167-PM-T8-10-13-2026",
     "source_facility": null,
     "source_facility_name": null,
@@ -160990,9 +161015,9 @@
       "updated_at": "2026-11-21T00:25:16.975Z"
     },
     "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
       "total": 0.0
     },
     "original_cogs": {
@@ -161002,7 +161027,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-11-24T22:31:14.379Z",
+    "updated_at": "2026-12-04T18:25:20.259Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -164823,6 +164848,7 @@
   },
   {
     "id": 35760063,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1NzYwMDYz",
     "tag": "1A406030005E0B2000010619",
     "is_active": true,
     "is_testing_package": false,
@@ -164830,6 +164856,7 @@
     "status": "In Progress",
     "item": {
       "id": 3506719,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MDY3MTk=",
       "name": "Flower - Galactic Warheadz",
       "sku": null,
       "is_active": true,
@@ -164840,7 +164867,11 @@
         "quantity_type": "WeightBased",
         "product_category": "Buds"
       },
-      "sub_type": null,
+      "sub_type": {
+        "id": 17601,
+        "name": "Flower",
+        "updated_at": "2026-09-30T23:04:03.657Z"
+      },
       "brand": null,
       "product_id": null,
       "product_brand": null,
@@ -164869,10 +164900,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-11-25T16:19:39.951Z"
+      "updated_at": "2026-12-04T18:23:00.902Z"
     },
     "facility_id": 4923,
-    "weight": 23.59,
+    "weight": 1.59,
     "original_weight": 23.59,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -164884,8 +164915,8 @@
     "lot_id": "1148",
     "cultivation_tax": null,
     "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
     "source_packages": [
       {
         "id": 34905457,
@@ -164901,7 +164932,19 @@
         }
       }
     ],
-    "destination_packages": [],
+    "destination_packages": [
+      {
+        "id": 35904570,
+        "tag": "1A406030005E0B2000009432",
+        "weight": 22.0,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3506719,
+          "name": "Flower - Galactic Warheadz",
+          "sku": null
+        }
+      }
+    ],
     "source_harvests": "AGP0027-GW-T2-10-12-2026",
     "source_facility": null,
     "source_facility_name": null,
@@ -164912,9 +164955,9 @@
       "updated_at": "2026-11-21T00:25:22.224Z"
     },
     "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
       "total": 0.0
     },
     "original_cogs": {
@@ -164924,7 +164967,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-11-25T17:28:02.980Z",
+    "updated_at": "2026-12-04T18:25:20.218Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -182943,10 +182986,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-01T23:22:07.507Z"
+      "updated_at": "2026-12-04T18:27:19.072Z"
     },
     "facility_id": 4923,
-    "weight": 358.72,
+    "weight": 290.68,
     "original_weight": 399.5,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -182958,8 +183001,8 @@
     "lot_id": null,
     "cultivation_tax": null,
     "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
     "source_packages": [
       {
         "id": 35193536,
@@ -182975,16 +183018,39 @@
         }
       }
     ],
-    "destination_packages": [],
+    "destination_packages": [
+      {
+        "id": 35896350,
+        "tag": "1A406030005E0B2000010934",
+        "weight": 47.34,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3543957,
+          "name": "Flower - The Big Easy #9",
+          "sku": null
+        }
+      },
+      {
+        "id": 35896351,
+        "tag": "1A406030005E0B2000010935",
+        "weight": 20.7,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3543985,
+          "name": "Unfinished Smalls - The Big Easy #9",
+          "sku": null
+        }
+      }
+    ],
     "source_harvests": "AGP027-TBE-T6-11-02-2026",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
     "brand": null,
     "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
       "total": 0.0
     },
     "original_cogs": {
@@ -182994,7 +183060,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-01T23:22:07.489Z",
+    "updated_at": "2026-12-04T18:28:05.546Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -184413,10 +184479,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.21,
-      "updated_at": "2026-12-04T01:29:18.951Z"
+      "updated_at": "2026-12-04T18:22:52.150Z"
     },
     "facility_id": 4923,
-    "weight": 23.69,
+    "weight": 0.69,
     "original_weight": 88.69,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -184450,6 +184516,17 @@
         "id": 35840655,
         "tag": "1A406030005E0B2000009302",
         "weight": 40.0,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 2977660,
+          "name": "Flower - Pack Mule",
+          "sku": null
+        }
+      },
+      {
+        "id": 35904526,
+        "tag": "1A406030005E0B2000009430",
+        "weight": 23.0,
         "weight_unit": "Pounds",
         "item": {
           "id": 2977660,
@@ -184502,7 +184579,7 @@
       "total": 0.0
     },
     "harvests": [],
-    "updated_at": "2026-12-04T01:31:27.714Z",
+    "updated_at": "2026-12-04T18:25:20.192Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -187887,7 +187964,7 @@
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
-    "status": "In Progress",
+    "status": "Available To Sell",
     "item": {
       "id": 3096493,
       "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzMwOTY0OTM=",
@@ -187926,10 +188003,10 @@
       "dutchie_product": null,
       "bills_of_materials": [],
       "phenotype": null,
-      "total_for_sale": 2.7686,
+      "total_for_sale": 51.87,
       "ordered": 0.0,
       "backordered": 0.0,
-      "unordered": 2.7686,
+      "unordered": 51.87,
       "updated_at": "2026-12-01T19:30:58.719Z"
     },
     "facility_id": 4929,
@@ -187944,7 +188021,7 @@
     "production_batch": null,
     "lot_id": null,
     "cultivation_tax": null,
-    "available_for_sale": false,
+    "available_for_sale": true,
     "cannabis_cogs": null,
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
@@ -187998,13 +188075,448 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-01T19:30:58.694Z",
-    "test_results": null,
+    "updated_at": "2026-12-04T22:03:54.249Z",
+    "test_results": {
+      "thc": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbd": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.0,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thca": [
+        {
+          "value": 295.908,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 29.5908,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbda": [
+        {
+          "value": 1.397,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.1397,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbn": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbg": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbga": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_9_thc": [
+        {
+          "value": 12.602,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 1.2602,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "delta_9_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_10_thc": [
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thcv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "thcva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_cbd": [
+        {
+          "value": 1.225,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.1225,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cbg": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "total_delta_9_thc": [
+        {
+          "value": 272.113,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 27.2113,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_thc": [
+        {
+          "value": 272.113316,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 27.2113316,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cannabinoid": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 30.9907,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbdv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbdva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "test_status": "TestPassed",
+      "tested_package_tag": "1A4060300047D39000015936",
+      "test_date": "2026-12-04",
+      "terpenes": {
+        "measure": "percent",
+        "top_three": {},
+        "values": {}
+      }
+    },
     "lab_test_url": null,
-    "coa_url": null,
+    "coa_url": "https://canix-uploads-prod.s3.amazonaws.com/public/coa/4929/d99378c1/Package5936_COAfromMetrc_d99378c1.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA25IPVBO2FCW7RBJE%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T224106Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=2ec96cf7c2573412914eb5bd3f4677e877c42df48c8697e59d75916560214531",
     "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
+      "testing_facility_name": "SC LABORATORIES CALIFORNIA, LLC",
+      "testing_facility_license": "C8-0000013-LIC"
     },
     "_license_key_label": "All Facilities",
     "_facility_name": "Airway: C11-0001652-LIC",
@@ -188128,13 +188640,448 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-01T19:30:58.465Z",
-    "test_results": null,
+    "updated_at": "2026-12-04T22:03:54.022Z",
+    "test_results": {
+      "thc": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbd": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.0,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thca": [
+        {
+          "value": 306.91,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 30.691,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbda": [
+        {
+          "value": 1.076,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.1076,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbn": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbg": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbga": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_9_thc": [
+        {
+          "value": 2.973,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.2973,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "delta_9_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_10_thc": [
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thcv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "thcva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_cbd": [
+        {
+          "value": 0.944,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.0944,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cbg": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "total_delta_9_thc": [
+        {
+          "value": 272.133,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 27.2133,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_thc": [
+        {
+          "value": 272.13307,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 27.213307,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cannabinoid": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 31.0959,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbdv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbdva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "test_status": "TestFailed",
+      "tested_package_tag": "1A4060300047D39000015931",
+      "test_date": "2026-12-04",
+      "terpenes": {
+        "measure": "percent",
+        "top_three": {},
+        "values": {}
+      }
+    },
     "lab_test_url": null,
-    "coa_url": null,
+    "coa_url": "https://canix-uploads-prod.s3.amazonaws.com/public/coa/4929/13516966/Package5931_COAfromMetrc_13516966.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA25IPVBO2FCW7RBJE%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T224106Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=ae4e19aded1b192b27b0de2f642c8c26068d8afa03b53f003d29ed37b493b495",
     "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
+      "testing_facility_name": "SC LABORATORIES CALIFORNIA, LLC",
+      "testing_facility_license": "C8-0000013-LIC"
     },
     "_license_key_label": "All Facilities",
     "_facility_name": "Airway: C11-0001652-LIC",
@@ -188147,7 +189094,7 @@
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
-    "status": "In Progress",
+    "status": "Available To Sell",
     "item": {
       "id": 2980097,
       "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzI5ODAwOTc=",
@@ -188186,10 +189133,10 @@
       "dutchie_product": null,
       "bills_of_materials": [],
       "phenotype": null,
-      "total_for_sale": 0.0,
+      "total_for_sale": 49.8236,
       "ordered": 0.0,
       "backordered": 0.0,
-      "unordered": 0.0,
+      "unordered": 49.8236,
       "updated_at": "2026-12-01T19:27:51.809Z"
     },
     "facility_id": 4929,
@@ -188204,7 +189151,7 @@
     "production_batch": null,
     "lot_id": null,
     "cultivation_tax": null,
-    "available_for_sale": false,
+    "available_for_sale": true,
     "cannabis_cogs": null,
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
@@ -188258,13 +189205,448 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-01T19:27:51.790Z",
-    "test_results": null,
+    "updated_at": "2026-12-04T22:03:53.641Z",
+    "test_results": {
+      "thc": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbd": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.0,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thca": [
+        {
+          "value": 356.39200000000005,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 35.6392,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbda": [
+        {
+          "value": 1.2,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.12,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbn": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbg": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbga": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_9_thc": [
+        {
+          "value": 2.444,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.2444,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "delta_9_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_10_thc": [
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thcv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "thcva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_cbd": [
+        {
+          "value": 1.052,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.1052,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cbg": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "total_delta_9_thc": [
+        {
+          "value": 315.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 31.5,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_thc": [
+        {
+          "value": 314.999784,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 31.4999784,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cannabinoid": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 36.0036,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbdv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbdva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "test_status": "TestPassed",
+      "tested_package_tag": "1A4060300047D39000015934",
+      "test_date": "2026-12-04",
+      "terpenes": {
+        "measure": "percent",
+        "top_three": {},
+        "values": {}
+      }
+    },
     "lab_test_url": null,
-    "coa_url": null,
+    "coa_url": "https://canix-uploads-prod.s3.amazonaws.com/public/coa/4929/0b975817/Package5934_COAfromMetrc_0b975817.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA25IPVBO2FCW7RBJE%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T224106Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=c8a22dd5dc51bb98f76a221b3e31a21f741e6e67b67291d2f79ecdb7530375af",
     "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
+      "testing_facility_name": "SC LABORATORIES CALIFORNIA, LLC",
+      "testing_facility_license": "C8-0000013-LIC"
     },
     "_license_key_label": "All Facilities",
     "_facility_name": "Airway: C11-0001652-LIC",
@@ -188277,7 +189659,7 @@
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
-    "status": "In Progress",
+    "status": "Available To Sell",
     "item": {
       "id": 2979804,
       "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzI5Nzk4MDQ=",
@@ -188316,10 +189698,10 @@
       "dutchie_product": null,
       "bills_of_materials": [],
       "phenotype": null,
-      "total_for_sale": 0.0,
+      "total_for_sale": 48.1436,
       "ordered": 0.0,
       "backordered": 0.0,
-      "unordered": 0.0,
+      "unordered": 48.1436,
       "updated_at": "2026-12-01T19:30:58.248Z"
     },
     "facility_id": 4929,
@@ -188334,7 +189716,7 @@
     "production_batch": null,
     "lot_id": null,
     "cultivation_tax": null,
-    "available_for_sale": false,
+    "available_for_sale": true,
     "cannabis_cogs": null,
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
@@ -188388,13 +189770,448 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-01T19:30:58.227Z",
-    "test_results": null,
+    "updated_at": "2026-12-04T22:03:53.311Z",
+    "test_results": {
+      "thc": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbd": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.0,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thca": [
+        {
+          "value": 264.254,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 26.4254,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbda": [
+        {
+          "value": 1.081,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.1081,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbn": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbg": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbga": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_9_thc": [
+        {
+          "value": 9.629,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.9629,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "delta_9_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_10_thc": [
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thcv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "thcva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_cbd": [
+        {
+          "value": 0.948,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.0948,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cbg": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "total_delta_9_thc": [
+        {
+          "value": 241.38,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 24.138,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_thc": [
+        {
+          "value": 241.379758,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 24.1379758,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cannabinoid": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 27.4964,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbdv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbdva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "test_status": "TestPassed",
+      "tested_package_tag": "1A4060300047D39000015932",
+      "test_date": "2026-12-04",
+      "terpenes": {
+        "measure": "percent",
+        "top_three": {},
+        "values": {}
+      }
+    },
     "lab_test_url": null,
-    "coa_url": null,
+    "coa_url": "https://canix-uploads-prod.s3.amazonaws.com/public/coa/4929/f7809b9d/Package5932_COAfromMetrc_f7809b9d.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA25IPVBO2FCW7RBJE%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T224106Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=157954e50598061d5a613ab41e4678419952e7c4661315115f65a8e7e53947fc",
     "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
+      "testing_facility_name": "SC LABORATORIES CALIFORNIA, LLC",
+      "testing_facility_license": "C8-0000013-LIC"
     },
     "_license_key_label": "All Facilities",
     "_facility_name": "Airway: C11-0001652-LIC",
@@ -188970,7 +190787,7 @@
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
-    "status": "In Progress",
+    "status": "Available To Sell",
     "item": {
       "id": 3103137,
       "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzMxMDMxMzc=",
@@ -189009,10 +190826,10 @@
       "dutchie_product": null,
       "bills_of_materials": [],
       "phenotype": null,
-      "total_for_sale": 0.0,
+      "total_for_sale": 48.8736,
       "ordered": 0.0,
       "backordered": 0.0,
-      "unordered": 0.0,
+      "unordered": 48.8736,
       "updated_at": "2026-12-01T19:27:51.588Z"
     },
     "facility_id": 4929,
@@ -189027,7 +190844,7 @@
     "production_batch": null,
     "lot_id": null,
     "cultivation_tax": null,
-    "available_for_sale": false,
+    "available_for_sale": true,
     "cannabis_cogs": null,
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
@@ -189081,13 +190898,448 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-01T19:27:51.568Z",
-    "test_results": null,
+    "updated_at": "2026-12-04T22:03:52.964Z",
+    "test_results": {
+      "thc": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbd": [
+        {
+          "value": null,
+          "measure": "mg"
+        },
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.0,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thca": [
+        {
+          "value": 268.6,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 26.86,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbda": [
+        {
+          "value": 1.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.1,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbn": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbg": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "cbga": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thc": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_8_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_9_thc": [
+        {
+          "value": 4.013999999999999,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.4014,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "delta_9_thca": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "delta_10_thc": [
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "thcv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "thcva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_cbd": [
+        {
+          "value": 0.877,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 0.0877,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cbg": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        }
+      ],
+      "total_delta_9_thc": [
+        {
+          "value": 239.576,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 23.9576,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "total_thc": [
+        {
+          "value": 239.5762,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 23.95762,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "total_cannabinoid": [
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": 27.3614,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        },
+        {
+          "value": null,
+          "measure": "mg"
+        }
+      ],
+      "cbdv": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "cbdva": [
+        {
+          "value": 0.0,
+          "measure": "mg/g"
+        },
+        {
+          "value": null,
+          "measure": "mg/dose"
+        },
+        {
+          "value": null,
+          "measure": "percent"
+        },
+        {
+          "value": null,
+          "measure": "mg/serving"
+        }
+      ],
+      "test_status": "TestPassed",
+      "tested_package_tag": "1A4060300047D39000015933",
+      "test_date": "2026-12-04",
+      "terpenes": {
+        "measure": "percent",
+        "top_three": {},
+        "values": {}
+      }
+    },
     "lab_test_url": null,
-    "coa_url": null,
+    "coa_url": "https://canix-uploads-prod.s3.amazonaws.com/public/coa/4929/52585410/Package5933_COAfromMetrc_52585410.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA25IPVBO2FCW7RBJE%2F20261204%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261204T224106Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=d7de4fff0d637a9691babd947aee48f756dd8ed4750486fe48ebe858b389ccc3",
     "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
+      "testing_facility_name": "SC LABORATORIES CALIFORNIA, LLC",
+      "testing_facility_license": "C8-0000013-LIC"
     },
     "_license_key_label": "All Facilities",
     "_facility_name": "Airway: C11-0001652-LIC",
@@ -190239,10 +192491,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-04T01:29:09.797Z"
+      "updated_at": "2026-12-04T18:22:38.985Z"
     },
     "facility_id": 4923,
-    "weight": 65.93,
+    "weight": 36.93,
     "original_weight": 126.93,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -190295,6 +192547,17 @@
         }
       },
       {
+        "id": 35903643,
+        "tag": "1A406030005E0B2000009427",
+        "weight": 29.0,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3543192,
+          "name": "Flower - Latto #13",
+          "sku": null
+        }
+      },
+      {
         "id": 35896551,
         "tag": "1A406030005E0B2000009399",
         "weight": 20.0,
@@ -190339,7 +192602,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-04T01:31:27.688Z",
+    "updated_at": "2026-12-04T18:25:20.167Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -192874,14 +195137,14 @@
       "dutchie_product": null,
       "bills_of_materials": [],
       "phenotype": null,
-      "total_for_sale": 37.75,
+      "total_for_sale": 27.75,
       "ordered": 0.0,
       "backordered": 0.0,
-      "unordered": 37.75,
-      "updated_at": "2026-12-04T00:47:48.017Z"
+      "unordered": 27.75,
+      "updated_at": "2026-12-04T18:23:05.533Z"
     },
     "facility_id": 4923,
-    "weight": 37.75,
+    "weight": 27.75,
     "original_weight": 57.75,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -192921,6 +195184,17 @@
           "name": "Flower - Obama Runtz x Mule Fuel #23",
           "sku": null
         }
+      },
+      {
+        "id": 35904705,
+        "tag": "1A406030005E0B2000009433",
+        "weight": 10.0,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3536405,
+          "name": "Flower - Obama Runtz x Mule Fuel #23",
+          "sku": null
+        }
       }
     ],
     "source_harvests": "AGP0027-ORMF-T3-10-16-2026",
@@ -192945,7 +195219,7 @@
       "total": 0.0
     },
     "harvests": [],
-    "updated_at": "2026-12-04T01:04:09.178Z",
+    "updated_at": "2026-12-04T18:25:20.089Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -196538,10 +198812,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-03T01:08:53.321Z"
+      "updated_at": "2026-12-04T18:22:56.453Z"
     },
     "facility_id": 4923,
-    "weight": 8.37,
+    "weight": 0.37,
     "original_weight": 20.37,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -196581,6 +198855,17 @@
           "name": "Flower - Grapes n Creme",
           "sku": null
         }
+      },
+      {
+        "id": 35904555,
+        "tag": "1A406030005E0B2000009431",
+        "weight": 8.0,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 2977055,
+          "name": "Flower - Grapes n Creme",
+          "sku": null
+        }
       }
     ],
     "source_harvests": "WLD2180-GC-T4-10-24-2026",
@@ -196605,7 +198890,7 @@
       "total": 0.0
     },
     "harvests": [],
-    "updated_at": "2026-12-03T01:10:07.462Z",
+    "updated_at": "2026-12-04T18:25:20.127Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -196667,10 +198952,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-01T23:31:13.295Z"
+      "updated_at": "2026-12-04T22:40:27.801Z"
     },
     "facility_id": 4923,
-    "weight": 10.66,
+    "weight": 6.67,
     "original_weight": 10.66,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -196699,7 +198984,19 @@
         }
       }
     ],
-    "destination_packages": [],
+    "destination_packages": [
+      {
+        "id": 35917565,
+        "tag": "1A406030005E0B2000009321",
+        "weight": 3.99,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3548254,
+          "name": "Smalls - GC",
+          "sku": null
+        }
+      }
+    ],
     "source_harvests": "WLD2180-GC-T4-10-24-2026",
     "source_facility": null,
     "source_facility_name": null,
@@ -196722,7 +199019,7 @@
       "total": 0.0
     },
     "harvests": [],
-    "updated_at": "2026-12-01T23:31:13.727Z",
+    "updated_at": "2026-12-04T22:40:27.777Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -203156,14 +205453,14 @@
       "dutchie_product": null,
       "bills_of_materials": [],
       "phenotype": null,
-      "total_for_sale": 26.83,
+      "total_for_sale": 10.83,
       "ordered": 0.0,
       "backordered": 0.0,
-      "unordered": 26.83,
-      "updated_at": "2026-12-04T01:29:05.910Z"
+      "unordered": 10.83,
+      "updated_at": "2026-12-04T18:22:42.971Z"
     },
     "facility_id": 4923,
-    "weight": 26.83,
+    "weight": 10.83,
     "original_weight": 46.83,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -203203,6 +205500,17 @@
           "name": "Flower - GP x CP",
           "sku": null
         }
+      },
+      {
+        "id": 35903650,
+        "tag": "1A406030005E0B2000009428",
+        "weight": 16.0,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3549068,
+          "name": "Flower - GP x CP",
+          "sku": null
+        }
       }
     ],
     "source_harvests": "GP x CB-T3-10-07-2026",
@@ -203223,7 +205531,7 @@
       "total": 0.0
     },
     "harvests": [],
-    "updated_at": "2026-12-04T01:31:27.660Z",
+    "updated_at": "2026-12-04T18:25:20.048Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -204636,6 +206944,1411 @@
     },
     "harvests": [],
     "updated_at": "2026-12-04T02:31:49.405Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35917565,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTE3NTY1",
+    "tag": "1A406030005E0B2000009321",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3548254,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDgyNTQ=",
+      "name": "Smalls - GC",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 649077,
+        "name": "GC"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-04T22:40:27.474Z"
+    },
+    "facility_id": 4923,
+    "weight": 3.99,
+    "original_weight": 3.99,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35839378,
+        "tag": "1A406030005E0B2000010923",
+        "weight": 3.99,
+        "weight_unit": "Pounds",
+        "pulled_weight": 3.99,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3544126,
+          "name": "Unfinished Smalls - Grapes N Cream",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "WLD2180-GC-T4-10-24-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": null,
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T22:40:27.536Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35911768,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTExNzY4",
+    "tag": "1A406030005E0B2000009435",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Transit",
+    "item": {
+      "id": 3543957,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDM5NTc=",
+      "name": "Flower - The Big Easy #9",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 709103,
+        "name": "The BIG Easy #9"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 23.34,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 23.34,
+      "updated_at": "2026-12-04T19:31:31.360Z"
+    },
+    "facility_id": 4923,
+    "weight": 24.0,
+    "original_weight": 24.0,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": "1197",
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35896350,
+        "tag": "1A406030005E0B2000010934",
+        "weight": 24.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 24.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3543957,
+          "name": "Flower - The Big Easy #9",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP027-TBE-T6-11-02-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": null,
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T20:31:48.337Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35910680,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTEwNjgw",
+    "tag": "1A406030005E0B2000009434",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3550432,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTA0MzI=",
+      "name": "Trim - GC",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119089,
+        "name": "Shake",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": null,
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-04T18:25:19.752Z"
+    },
+    "facility_id": 4923,
+    "weight": 8.05,
+    "original_weight": 8.05,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35399119,
+        "tag": "1A406030005E0B2000010459",
+        "weight": 8.05,
+        "weight_unit": "Pounds",
+        "pulled_weight": 8.05,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3523788,
+          "name": "Unfinished Smalls - GC",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "WC2179-GC-T5-10-15-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": null,
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T18:25:20.001Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35904705,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTA0NzA1",
+    "tag": "1A406030005E0B2000009433",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Transit",
+    "item": {
+      "id": 3536405,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MzY0MDU=",
+      "name": "Flower - Obama Runtz x Mule Fuel #23",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 17601,
+        "name": "Flower",
+        "updated_at": "2026-09-30T23:04:03.657Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 740021,
+        "name": "#23 Obama x Mule Fuel (HVN)"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 27.75,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 27.75,
+      "updated_at": "2026-12-04T18:23:05.533Z"
+    },
+    "facility_id": 4923,
+    "weight": 10.0,
+    "original_weight": 10.0,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": "1178",
+    "cultivation_tax": null,
+    "available_for_sale": true,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
+    "source_packages": [
+      {
+        "id": 35836587,
+        "tag": "1A406030005E0B2000010769",
+        "weight": 10.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 10.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3536405,
+          "name": "Flower - Obama Runtz x Mule Fuel #23",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-ORMF-T3-10-16-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T20:31:48.006Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35904570,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTA0NTcw",
+    "tag": "1A406030005E0B2000009432",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Transit",
+    "item": {
+      "id": 3506719,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MDY3MTk=",
+      "name": "Flower - Galactic Warheadz",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 17601,
+        "name": "Flower",
+        "updated_at": "2026-09-30T23:04:03.657Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 727357,
+        "name": "Galactic Warheadz"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-04T18:23:00.902Z"
+    },
+    "facility_id": 4923,
+    "weight": 22.0,
+    "original_weight": 22.0,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": "1148",
+    "cultivation_tax": null,
+    "available_for_sale": true,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35760063,
+        "tag": "1A406030005E0B2000010619",
+        "weight": 22.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 22.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3506719,
+          "name": "Flower - Galactic Warheadz",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-GW-T2-10-12-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T20:31:47.691Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35904555,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTA0NTU1",
+    "tag": "1A406030005E0B2000009431",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Transit",
+    "item": {
+      "id": 2977055,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzI5NzcwNTU=",
+      "name": "Flower - Grapes n Creme",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 17601,
+        "name": "Flower",
+        "updated_at": "2026-09-30T23:04:03.657Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 649077,
+        "name": "GC"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-04T18:22:56.453Z"
+    },
+    "facility_id": 4923,
+    "weight": 8.0,
+    "original_weight": 8.0,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": "1193",
+    "cultivation_tax": null,
+    "available_for_sale": true,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
+    "source_packages": [
+      {
+        "id": 35839377,
+        "tag": "1A406030005E0B2000010922",
+        "weight": 8.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 8.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 2977055,
+          "name": "Flower - Grapes n Creme",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "WLD2180-GC-T4-10-24-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3985,
+      "name": "AHD 2180",
+      "updated_at": "2026-11-21T00:34:25.876Z"
+    },
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T20:31:47.320Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35904526,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTA0NTI2",
+    "tag": "1A406030005E0B2000009430",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Transit",
+    "item": {
+      "id": 2977660,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzI5Nzc2NjA=",
+      "name": "Flower - Pack Mule",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 17601,
+        "name": "Flower",
+        "updated_at": "2026-09-30T23:04:03.657Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 649597,
+        "name": "Pack Mule"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.21,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.21,
+      "updated_at": "2026-12-04T18:22:52.150Z"
+    },
+    "facility_id": 4923,
+    "weight": 23.0,
+    "original_weight": 23.0,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": "1181",
+    "cultivation_tax": null,
+    "available_for_sale": true,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
+    "source_packages": [
+      {
+        "id": 35803442,
+        "tag": "1A406030005E0B2000010795",
+        "weight": 23.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 23.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 2977660,
+          "name": "Flower - Pack Mule",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-PM-T2-10-10-26",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T20:31:46.999Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35903691,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTAzNjkx",
+    "tag": "1A406030005E0B2000009429",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Transit",
+    "item": {
+      "id": 3540305,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDAzMDU=",
+      "name": "Flower Large - Permanent Marker",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 736340,
+        "name": "Permanent Marker"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-04T18:22:46.879Z"
+    },
+    "facility_id": 4923,
+    "weight": 10.0,
+    "original_weight": 10.0,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": "1171",
+    "cultivation_tax": null,
+    "available_for_sale": true,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35749650,
+        "tag": "1A406030005E0B2000010743",
+        "weight": 10.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 10.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3540305,
+          "name": "Flower Large - Permanent Marker",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0167-PM-T8-10-13-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3974,
+      "name": "AGP 0167",
+      "updated_at": "2026-11-21T00:25:16.975Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T20:31:46.623Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35903650,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTAzNjUw",
+    "tag": "1A406030005E0B2000009428",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Transit",
+    "item": {
+      "id": 3549068,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDkwNjg=",
+      "name": "Flower - GP x CP",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 709100,
+        "name": "GP x CP"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 10.83,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 10.83,
+      "updated_at": "2026-12-04T18:22:42.971Z"
+    },
+    "facility_id": 4923,
+    "weight": 16.0,
+    "original_weight": 16.0,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": true,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
+    "source_packages": [
+      {
+        "id": 35896488,
+        "tag": "1A406030005E0B2000010924",
+        "weight": 16.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 16.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3549068,
+          "name": "Flower - GP x CP",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "GP x CB-T3-10-07-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": null,
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T20:31:46.127Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35903643,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTAzNjQz",
+    "tag": "1A406030005E0B2000009427",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Transit",
+    "item": {
+      "id": 3543192,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDMxOTI=",
+      "name": "Flower - Latto #13",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 743118,
+        "name": "Latto #13"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-04T18:22:38.985Z"
+    },
+    "facility_id": 4923,
+    "weight": 29.0,
+    "original_weight": 29.0,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-04T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": "1179",
+    "cultivation_tax": null,
+    "available_for_sale": true,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
+    "source_packages": [
+      {
+        "id": 35813984,
+        "tag": "1A406030005E0B2000010767",
+        "weight": 29.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 29.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3543192,
+          "name": "Flower - Latto #13",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-LOTO-T2-10-23-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T20:31:45.795Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35896351,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1ODk2MzUx",
+    "tag": "1A406030005E0B2000010935",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3543985,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDM5ODU=",
+      "name": "Unfinished Smalls - The Big Easy #9",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 709103,
+        "name": "The BIG Easy #9"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-03T23:45:39.986Z"
+    },
+    "facility_id": 4923,
+    "weight": 20.7,
+    "original_weight": 20.7,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-03T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": "1197",
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35782375,
+        "tag": "1A406030005E0B2000010936",
+        "weight": 20.7,
+        "weight_unit": "Pounds",
+        "pulled_weight": 20.7,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3537863,
+          "name": "Dry Flower - The Big Easy #9",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP027-TBE-T6-11-02-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": null,
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T18:28:05.493Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 35896350,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1ODk2MzUw",
+    "tag": "1A406030005E0B2000010934",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "Available To Sell",
+    "item": {
+      "id": 3543957,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDM5NTc=",
+      "name": "Flower - The Big Easy #9",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 709103,
+        "name": "The BIG Easy #9"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 23.34,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 23.34,
+      "updated_at": "2026-12-04T19:31:31.360Z"
+    },
+    "facility_id": 4923,
+    "weight": 23.34,
+    "original_weight": 47.34,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-03T00:00:00.000Z",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": "1197",
+    "cultivation_tax": null,
+    "available_for_sale": true,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35782375,
+        "tag": "1A406030005E0B2000010936",
+        "weight": 47.34,
+        "weight_unit": "Pounds",
+        "pulled_weight": 47.34,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3537863,
+          "name": "Dry Flower - The Big Easy #9",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [
+      {
+        "id": 35911768,
+        "tag": "1A406030005E0B2000009435",
+        "weight": 24.0,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3543957,
+          "name": "Flower - The Big Easy #9",
+          "sku": null
+        }
+      }
+    ],
+    "source_harvests": "AGP027-TBE-T6-11-02-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": null,
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-04T19:31:31.330Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
