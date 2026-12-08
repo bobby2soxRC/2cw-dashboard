@@ -1,97 +1,97 @@
 {
-  "ref_date": "2026-12-07",
+  "ref_date": "2026-12-08",
   "current_month": "Dec 2026",
-  "days_elapsed": 7,
-  "days_remaining": 24,
+  "days_elapsed": 8,
+  "days_remaining": 23,
   "days_in_month": 31,
   "mtd": {
-    "total": 134193.86,
+    "total": 151713.63,
     "brands": {
       "Som": {
-        "rev": 111291.3,
-        "units": 8270
+        "rev": 124140.32,
+        "units": 9630
       },
       "How": {
-        "rev": 18349.94,
-        "units": 2674
+        "rev": 23346.72,
+        "units": 3320
       },
       "Men": {
-        "rev": 3651.44,
-        "units": 290
+        "rev": 3525.41,
+        "units": 293
       },
       "": {
-        "rev": 901.18,
-        "units": 190
+        "rev": 701.18,
+        "units": 174
       }
     },
     "bskus": {
       "SRF010105": {
-        "rev": 49088.0,
-        "units": 1112
+        "rev": 55080.0,
+        "units": 1272
       },
       "SRF010104": {
-        "rev": 31460.16,
-        "units": 1176
+        "rev": 31585.19,
+        "units": 1189
       },
       "SRF021004": {
-        "rev": 8522.32,
-        "units": 384
+        "rev": 13130.31,
+        "units": 591
       },
       "HWR030401": {
-        "rev": 1601.73,
-        "units": 373
+        "rev": 1601.76,
+        "units": 376
       },
       "MDO040601": {
         "rev": 750.14,
         "units": 64
       },
       "SRF020701": {
-        "rev": 3415.35,
-        "units": 2203
+        "rev": 5039.41,
+        "units": 3021
       },
       "HWR010204": {
-        "rev": 9088.62,
-        "units": 550
+        "rev": 11448.57,
+        "units": 665
       },
       "MDO021107": {
-        "rev": 1800.12,
-        "units": 132
+        "rev": 2250.11,
+        "units": 161
       },
       "MDO050102": {
-        "rev": 141.18,
-        "units": 54
+        "rev": 141.16,
+        "units": 52
       },
       "SRF010102": {
-        "rev": 18805.39,
-        "units": 3387
+        "rev": 19305.33,
+        "units": 3549
       },
       "HWR010202": {
-        "rev": 7659.59,
-        "units": 1751
+        "rev": 10296.39,
+        "units": 2279
       },
       "SRF010101": {
         "rev": 0.08,
         "units": 8
       },
       "MDO050104": {
-        "rev": 960.0,
-        "units": 40
+        "rev": 384.0,
+        "units": 16
       }
     }
   },
-  "daily_run_rate": 19170.55,
-  "projected_eom": 594287.05,
+  "daily_run_rate": 18964.2,
+  "projected_eom": 587890.2,
   "monthly": [
     {
       "month": "Dec 2025",
       "brands": {
-        "Som": {
-          "rev": 367975.87,
-          "units": 23944
-        },
         "How": {
           "rev": 183768.95,
           "units": 26623
+        },
+        "Som": {
+          "rev": 367975.87,
+          "units": 23944
         },
         "": {
           "rev": 22478.56,
@@ -103,6 +103,10 @@
         }
       },
       "bskus": {
+        "HWR010202": {
+          "rev": 91506.92,
+          "units": 20548
+        },
         "SRF010105": {
           "rev": 199169.87,
           "units": 4923
@@ -111,41 +115,25 @@
           "rev": 76136.83,
           "units": 4371
         },
-        "HWR010202": {
-          "rev": 91506.92,
-          "units": 20548
-        },
-        "SRF010104": {
-          "rev": 64598.61,
-          "units": 2711
+        "HWR030401": {
+          "rev": 3963.81,
+          "units": 805
         },
         "SRF010102": {
           "rev": 84536.11,
           "units": 13888
         },
-        "HWR030401": {
-          "rev": 3963.81,
-          "units": 805
+        "SRF010104": {
+          "rev": 64598.61,
+          "units": 2711
         },
         "MDO040601": {
           "rev": 4790.56,
           "units": 366
         },
-        "MDO050101": {
-          "rev": 4.85,
-          "units": 485
-        },
         "SRF020701": {
           "rev": 1884.56,
           "units": 998
-        },
-        "SRF030301": {
-          "rev": 17786.72,
-          "units": 1424
-        },
-        "HWR040601": {
-          "rev": 12161.39,
-          "units": 899
         },
         "MDO050102": {
           "rev": 8032.49,
@@ -154,9 +142,25 @@
         "MDO021107": {
           "rev": 4870.79,
           "units": 389
+        },
+        "MDO050101": {
+          "rev": 4.85,
+          "units": 485
+        },
+        "HWR040601": {
+          "rev": 12161.39,
+          "units": 899
+        },
+        "SRF030301": {
+          "rev": 17786.72,
+          "units": 1424
         }
       },
       "subcats": {
+        "HWR Smalls 8th": {
+          "rev": 91506.92,
+          "units": 20548
+        },
         "SRF Flower Oz": {
           "rev": 199169.87,
           "units": 4923
@@ -165,41 +169,25 @@
           "rev": 76136.83,
           "units": 4371
         },
-        "HWR Smalls 8th": {
-          "rev": 91506.92,
-          "units": 20548
-        },
-        "SRF Flower 14g": {
-          "rev": 64598.61,
-          "units": 2711
+        "HWR Live Resin Jar": {
+          "rev": 3963.81,
+          "units": 805
         },
         "SRF Flower 8th": {
           "rev": 84536.11,
           "units": 13888
         },
-        "HWR Live Resin Jar": {
-          "rev": 3963.81,
-          "units": 805
+        "SRF Flower 14g": {
+          "rev": 64598.61,
+          "units": 2711
         },
         "MDO Live Resin AIO": {
           "rev": 4790.56,
           "units": 366
         },
-        "MDO Indoor Flower 1g": {
-          "rev": 4.85,
-          "units": 485
-        },
         "SRF Preroll 1g": {
           "rev": 1884.56,
           "units": 998
-        },
-        "SRF Live Rosin Jar": {
-          "rev": 17786.72,
-          "units": 1424
-        },
-        "HWR Live Resin AIO": {
-          "rev": 12161.39,
-          "units": 899
         },
         "MDO Indoor Flower 8th": {
           "rev": 8032.49,
@@ -208,6 +196,18 @@
         "MDO Preroll 10pk": {
           "rev": 4870.79,
           "units": 389
+        },
+        "MDO Indoor Flower 1g": {
+          "rev": 4.85,
+          "units": 485
+        },
+        "HWR Live Resin AIO": {
+          "rev": 12161.39,
+          "units": 899
+        },
+        "SRF Live Rosin Jar": {
+          "rev": 17786.72,
+          "units": 1424
         }
       },
       "total": 591922.07
@@ -215,129 +215,129 @@
     {
       "month": "Jan 2026",
       "brands": {
-        "How": {
-          "rev": 139843.35,
-          "units": 18559
+        "": {
+          "rev": 13379.36,
+          "units": 67
         },
         "Som": {
           "rev": 295897.08,
           "units": 26777
         },
+        "How": {
+          "rev": 139843.35,
+          "units": 18559
+        },
         "Men": {
           "rev": 27435.25,
           "units": 2151
-        },
-        "": {
-          "rev": 13379.36,
-          "units": 67
         }
       },
       "bskus": {
+        "SRF010105": {
+          "rev": 149592.52,
+          "units": 3451
+        },
         "HWR010204": {
           "rev": 62000.72,
           "units": 3440
         },
-        "HWR010202": {
-          "rev": 61268.46,
-          "units": 13534
-        },
-        "SRF010102": {
-          "rev": 72717.75,
-          "units": 11711
-        },
-        "SRF020701": {
-          "rev": 16430.96,
-          "units": 8848
-        },
-        "HWR040601": {
-          "rev": 13321.48,
-          "units": 988
-        },
-        "SRF010104": {
-          "rev": 50488.88,
-          "units": 2038
-        },
-        "SRF030301": {
-          "rev": 6666.97,
-          "units": 729
-        },
-        "MDO050102": {
-          "rev": 13453.93,
-          "units": 929
+        "MDO040601": {
+          "rev": 5504.63,
+          "units": 413
         },
         "MDO021107": {
           "rev": 8475.88,
           "units": 728
         },
-        "SRF010105": {
-          "rev": 149592.52,
-          "units": 3451
+        "MDO050101": {
+          "rev": 0.81,
+          "units": 81
+        },
+        "SRF010104": {
+          "rev": 50488.88,
+          "units": 2038
+        },
+        "SRF010102": {
+          "rev": 72717.75,
+          "units": 11711
+        },
+        "HWR010202": {
+          "rev": 61268.46,
+          "units": 13534
+        },
+        "SRF020701": {
+          "rev": 16430.96,
+          "units": 8848
+        },
+        "SRF030301": {
+          "rev": 6666.97,
+          "units": 729
+        },
+        "HWR040601": {
+          "rev": 13321.48,
+          "units": 988
         },
         "HWR030401": {
           "rev": 3252.69,
           "units": 597
         },
-        "MDO050101": {
-          "rev": 0.81,
-          "units": 81
-        },
-        "MDO040601": {
-          "rev": 5504.63,
-          "units": 413
+        "MDO050102": {
+          "rev": 13453.93,
+          "units": 929
         }
       },
       "subcats": {
+        "SRF Flower Oz": {
+          "rev": 149592.52,
+          "units": 3451
+        },
         "HWR Smalls 14g": {
           "rev": 62000.72,
           "units": 3440
         },
-        "HWR Smalls 8th": {
-          "rev": 61268.46,
-          "units": 13534
-        },
-        "SRF Flower 8th": {
-          "rev": 72717.75,
-          "units": 11711
-        },
-        "SRF Preroll 1g": {
-          "rev": 16430.96,
-          "units": 8848
-        },
-        "HWR Live Resin AIO": {
-          "rev": 13321.48,
-          "units": 988
-        },
-        "SRF Flower 14g": {
-          "rev": 50488.88,
-          "units": 2038
-        },
-        "SRF Live Rosin Jar": {
-          "rev": 6666.97,
-          "units": 729
-        },
-        "MDO Indoor Flower 8th": {
-          "rev": 13453.93,
-          "units": 929
+        "MDO Live Resin AIO": {
+          "rev": 5504.63,
+          "units": 413
         },
         "MDO Preroll 10pk": {
           "rev": 8475.88,
           "units": 728
         },
-        "SRF Flower Oz": {
-          "rev": 149592.52,
-          "units": 3451
+        "MDO Indoor Flower 1g": {
+          "rev": 0.81,
+          "units": 81
+        },
+        "SRF Flower 14g": {
+          "rev": 50488.88,
+          "units": 2038
+        },
+        "SRF Flower 8th": {
+          "rev": 72717.75,
+          "units": 11711
+        },
+        "HWR Smalls 8th": {
+          "rev": 61268.46,
+          "units": 13534
+        },
+        "SRF Preroll 1g": {
+          "rev": 16430.96,
+          "units": 8848
+        },
+        "SRF Live Rosin Jar": {
+          "rev": 6666.97,
+          "units": 729
+        },
+        "HWR Live Resin AIO": {
+          "rev": 13321.48,
+          "units": 988
         },
         "HWR Live Resin Jar": {
           "rev": 3252.69,
           "units": 597
         },
-        "MDO Indoor Flower 1g": {
-          "rev": 0.81,
-          "units": 81
-        },
-        "MDO Live Resin AIO": {
-          "rev": 5504.63,
-          "units": 413
+        "MDO Indoor Flower 8th": {
+          "rev": 13453.93,
+          "units": 929
         }
       },
       "total": 476555.04
@@ -375,13 +375,13 @@
           "rev": 52384.38,
           "units": 2934
         },
-        "SRF010102": {
-          "rev": 49272.22,
-          "units": 7750
-        },
         "HWR010202": {
           "rev": 48844.85,
           "units": 10537
+        },
+        "SRF010102": {
+          "rev": 49272.22,
+          "units": 7750
         },
         "SRF030301": {
           "rev": 12024.29,
@@ -390,14 +390,6 @@
         "MDO050101": {
           "rev": 392.79,
           "units": 135
-        },
-        "SRF020701": {
-          "rev": 19884.18,
-          "units": 10358
-        },
-        "HWR030401": {
-          "rev": 6176.05,
-          "units": 1381
         },
         "HWR040601": {
           "rev": 7322.91,
@@ -410,6 +402,14 @@
         "MDO021107": {
           "rev": 4768.24,
           "units": 324
+        },
+        "SRF020701": {
+          "rev": 19884.18,
+          "units": 10358
+        },
+        "HWR030401": {
+          "rev": 6176.05,
+          "units": 1381
         },
         "MDO050102": {
           "rev": 11136.32,
@@ -429,13 +429,13 @@
           "rev": 52384.38,
           "units": 2934
         },
-        "SRF Flower 8th": {
-          "rev": 49272.22,
-          "units": 7750
-        },
         "HWR Smalls 8th": {
           "rev": 48844.85,
           "units": 10537
+        },
+        "SRF Flower 8th": {
+          "rev": 49272.22,
+          "units": 7750
         },
         "SRF Live Rosin Jar": {
           "rev": 12024.29,
@@ -444,14 +444,6 @@
         "MDO Indoor Flower 1g": {
           "rev": 392.79,
           "units": 135
-        },
-        "SRF Preroll 1g": {
-          "rev": 19884.18,
-          "units": 10358
-        },
-        "HWR Live Resin Jar": {
-          "rev": 6176.05,
-          "units": 1381
         },
         "HWR Live Resin AIO": {
           "rev": 7322.91,
@@ -464,6 +456,14 @@
         "MDO Preroll 10pk": {
           "rev": 4768.24,
           "units": 324
+        },
+        "SRF Preroll 1g": {
+          "rev": 19884.18,
+          "units": 10358
+        },
+        "HWR Live Resin Jar": {
+          "rev": 6176.05,
+          "units": 1381
         },
         "MDO Indoor Flower 8th": {
           "rev": 11136.32,
@@ -497,6 +497,10 @@
           "rev": 179496.48,
           "units": 4104
         },
+        "SRF010102": {
+          "rev": 62979.25,
+          "units": 9589
+        },
         "HWR010204": {
           "rev": 51128.59,
           "units": 2959
@@ -505,37 +509,13 @@
           "rev": 32109.58,
           "units": 6914
         },
-        "MDO021107": {
-          "rev": 6652.15,
-          "units": 445
-        },
-        "SRF030301": {
-          "rev": 4056.62,
-          "units": 318
-        },
-        "SRF020701": {
-          "rev": 21526.4,
-          "units": 12460
-        },
-        "SRF010104": {
-          "rev": 39565.54,
-          "units": 1533
-        },
         "SRF021004": {
           "rev": 16794.75,
           "units": 963
         },
-        "SRF010102": {
-          "rev": 62979.25,
-          "units": 9589
-        },
-        "HWR040601": {
-          "rev": 2840.42,
-          "units": 222
-        },
-        "MDO050102": {
-          "rev": 7936.4,
-          "units": 536
+        "SRF010104": {
+          "rev": 39565.54,
+          "units": 1533
         },
         "MDO050101": {
           "rev": 681.13,
@@ -545,9 +525,29 @@
           "rev": 4450.44,
           "units": 334
         },
+        "MDO050102": {
+          "rev": 7936.4,
+          "units": 536
+        },
+        "SRF020701": {
+          "rev": 21526.4,
+          "units": 12460
+        },
+        "MDO021107": {
+          "rev": 6652.15,
+          "units": 445
+        },
         "SRF010101": {
           "rev": 3.0,
           "units": 300
+        },
+        "SRF030301": {
+          "rev": 4056.62,
+          "units": 318
+        },
+        "HWR040601": {
+          "rev": 2840.42,
+          "units": 222
         },
         "HWR030401": {
           "rev": 713.2,
@@ -559,6 +559,10 @@
           "rev": 179496.48,
           "units": 4104
         },
+        "SRF Flower 8th": {
+          "rev": 62979.25,
+          "units": 9589
+        },
         "HWR Smalls 14g": {
           "rev": 51128.59,
           "units": 2959
@@ -567,37 +571,13 @@
           "rev": 32109.58,
           "units": 6914
         },
-        "MDO Preroll 10pk": {
-          "rev": 6652.15,
-          "units": 445
-        },
-        "SRF Live Rosin Jar": {
-          "rev": 4056.62,
-          "units": 318
-        },
-        "SRF Preroll 1g": {
-          "rev": 21526.4,
-          "units": 12460
-        },
-        "SRF Flower 14g": {
-          "rev": 39565.54,
-          "units": 1533
-        },
         "SRF Preroll 28pk": {
           "rev": 16794.75,
           "units": 963
         },
-        "SRF Flower 8th": {
-          "rev": 62979.25,
-          "units": 9589
-        },
-        "HWR Live Resin AIO": {
-          "rev": 2840.42,
-          "units": 222
-        },
-        "MDO Indoor Flower 8th": {
-          "rev": 7936.4,
-          "units": 536
+        "SRF Flower 14g": {
+          "rev": 39565.54,
+          "units": 1533
         },
         "MDO Indoor Flower 1g": {
           "rev": 681.13,
@@ -607,9 +587,29 @@
           "rev": 4450.44,
           "units": 334
         },
+        "MDO Indoor Flower 8th": {
+          "rev": 7936.4,
+          "units": 536
+        },
+        "SRF Preroll 1g": {
+          "rev": 21526.4,
+          "units": 12460
+        },
+        "MDO Preroll 10pk": {
+          "rev": 6652.15,
+          "units": 445
+        },
         "SRF Bigs 1g": {
           "rev": 3.0,
           "units": 300
+        },
+        "SRF Live Rosin Jar": {
+          "rev": 4056.62,
+          "units": 318
+        },
+        "HWR Live Resin AIO": {
+          "rev": 2840.42,
+          "units": 222
         },
         "HWR Live Resin Jar": {
           "rev": 713.2,
@@ -639,13 +639,17 @@
         }
       },
       "bskus": {
+        "SRF010102": {
+          "rev": 50664.02,
+          "units": 8386
+        },
+        "SRF010104": {
+          "rev": 55263.86,
+          "units": 2546
+        },
         "SRF010105": {
           "rev": 171634.45,
           "units": 4125
-        },
-        "HWR010202": {
-          "rev": 27663.3,
-          "units": 5770
         },
         "HWR010204": {
           "rev": 42864.54,
@@ -655,29 +659,13 @@
           "rev": 20531.15,
           "units": 1155
         },
-        "SRF010102": {
-          "rev": 50664.02,
-          "units": 8386
-        },
-        "SRF010104": {
-          "rev": 55263.86,
-          "units": 2546
-        },
         "SRF020701": {
           "rev": 23661.8,
           "units": 14639
         },
-        "MDO021107": {
-          "rev": 11445.31,
-          "units": 901
-        },
-        "MDO040601": {
-          "rev": 9632.28,
-          "units": 808
-        },
-        "MDO050102": {
-          "rev": 14266.73,
-          "units": 1041
+        "HWR010202": {
+          "rev": 27663.3,
+          "units": 5770
         },
         "SRF010101": {
           "rev": 34.18,
@@ -687,31 +675,47 @@
           "rev": 9997.21,
           "units": 833
         },
+        "MDO050102": {
+          "rev": 14266.73,
+          "units": 1041
+        },
         "MDO050101": {
           "rev": 512.79,
           "units": 369
         },
-        "MDO050104": {
-          "rev": 2448.0,
-          "units": 72
+        "MDO021107": {
+          "rev": 11445.31,
+          "units": 901
+        },
+        "MDO040601": {
+          "rev": 9632.28,
+          "units": 808
+        },
+        "HWR040601": {
+          "rev": 961.3,
+          "units": 190
         },
         "HWR030401": {
           "rev": 1024.24,
           "units": 128
         },
-        "HWR040601": {
-          "rev": 961.3,
-          "units": 190
+        "MDO050104": {
+          "rev": 2448.0,
+          "units": 72
         }
       },
       "subcats": {
+        "SRF Flower 8th": {
+          "rev": 50664.02,
+          "units": 8386
+        },
+        "SRF Flower 14g": {
+          "rev": 55263.86,
+          "units": 2546
+        },
         "SRF Flower Oz": {
           "rev": 171634.45,
           "units": 4125
-        },
-        "HWR Smalls 8th": {
-          "rev": 27663.3,
-          "units": 5770
         },
         "HWR Smalls 14g": {
           "rev": 42864.54,
@@ -721,29 +725,13 @@
           "rev": 20531.15,
           "units": 1155
         },
-        "SRF Flower 8th": {
-          "rev": 50664.02,
-          "units": 8386
-        },
-        "SRF Flower 14g": {
-          "rev": 55263.86,
-          "units": 2546
-        },
         "SRF Preroll 1g": {
           "rev": 23661.8,
           "units": 14639
         },
-        "MDO Preroll 10pk": {
-          "rev": 11445.31,
-          "units": 901
-        },
-        "MDO Live Resin AIO": {
-          "rev": 9632.28,
-          "units": 808
-        },
-        "MDO Indoor Flower 8th": {
-          "rev": 14266.73,
-          "units": 1041
+        "HWR Smalls 8th": {
+          "rev": 27663.3,
+          "units": 5770
         },
         "SRF Bigs 1g": {
           "rev": 34.18,
@@ -753,21 +741,33 @@
           "rev": 9997.21,
           "units": 833
         },
+        "MDO Indoor Flower 8th": {
+          "rev": 14266.73,
+          "units": 1041
+        },
         "MDO Indoor Flower 1g": {
           "rev": 512.79,
           "units": 369
         },
-        "MDO Indoor Flower 14g": {
-          "rev": 2448.0,
-          "units": 72
+        "MDO Preroll 10pk": {
+          "rev": 11445.31,
+          "units": 901
+        },
+        "MDO Live Resin AIO": {
+          "rev": 9632.28,
+          "units": 808
+        },
+        "HWR Live Resin AIO": {
+          "rev": 961.3,
+          "units": 190
         },
         "HWR Live Resin Jar": {
           "rev": 1024.24,
           "units": 128
         },
-        "HWR Live Resin AIO": {
-          "rev": 961.3,
-          "units": 190
+        "MDO Indoor Flower 14g": {
+          "rev": 2448.0,
+          "units": 72
         }
       },
       "total": 447853.87
@@ -775,10 +775,6 @@
     {
       "month": "May 2026",
       "brands": {
-        "Som": {
-          "rev": 315745.69,
-          "units": 25025
-        },
         "How": {
           "rev": 68429.93,
           "units": 7387
@@ -787,19 +783,23 @@
           "rev": 42550.52,
           "units": 3718
         },
+        "Som": {
+          "rev": 315745.69,
+          "units": 25025
+        },
         "": {
           "rev": 5929.74,
           "units": 3
         }
       },
       "bskus": {
-        "SRF010105": {
-          "rev": 170976.18,
-          "units": 3850
-        },
         "HWR010204": {
           "rev": 41392.15,
           "units": 2223
+        },
+        "MDO021107": {
+          "rev": 11954.95,
+          "units": 875
         },
         "SRF020701": {
           "rev": 16212.83,
@@ -809,45 +809,45 @@
           "rev": 57736.95,
           "units": 8887
         },
-        "MDO050102": {
-          "rev": 13887.31,
-          "units": 1371
-        },
-        "SRF010104": {
-          "rev": 43874.8,
-          "units": 1780
-        },
-        "MDO021107": {
-          "rev": 11954.95,
-          "units": 875
-        },
-        "MDO050101": {
-          "rev": 541.68,
-          "units": 348
-        },
         "SRF021004": {
           "rev": 21116.98,
           "units": 954
         },
-        "SRF030301": {
-          "rev": 5827.54,
-          "units": 722
-        },
-        "HWR010202": {
-          "rev": 24877.67,
-          "units": 5015
-        },
-        "HWR040601": {
-          "rev": 2080.11,
-          "units": 141
+        "SRF010105": {
+          "rev": 170976.18,
+          "units": 3850
         },
         "HWR030401": {
           "rev": 80.0,
           "units": 8
         },
+        "HWR010202": {
+          "rev": 24877.67,
+          "units": 5015
+        },
+        "SRF030301": {
+          "rev": 5827.54,
+          "units": 722
+        },
+        "SRF010104": {
+          "rev": 43874.8,
+          "units": 1780
+        },
+        "MDO050101": {
+          "rev": 541.68,
+          "units": 348
+        },
+        "HWR040601": {
+          "rev": 2080.11,
+          "units": 141
+        },
         "MDO040601": {
           "rev": 11815.94,
           "units": 964
+        },
+        "MDO050102": {
+          "rev": 13887.31,
+          "units": 1371
         },
         "MDO050104": {
           "rev": 4350.64,
@@ -859,13 +859,13 @@
         }
       },
       "subcats": {
-        "SRF Flower Oz": {
-          "rev": 170976.18,
-          "units": 3850
-        },
         "HWR Smalls 14g": {
           "rev": 41392.15,
           "units": 2223
+        },
+        "MDO Preroll 10pk": {
+          "rev": 11954.95,
+          "units": 875
         },
         "SRF Preroll 1g": {
           "rev": 16212.83,
@@ -875,45 +875,45 @@
           "rev": 57736.95,
           "units": 8887
         },
-        "MDO Indoor Flower 8th": {
-          "rev": 13887.31,
-          "units": 1371
-        },
-        "SRF Flower 14g": {
-          "rev": 43874.8,
-          "units": 1780
-        },
-        "MDO Preroll 10pk": {
-          "rev": 11954.95,
-          "units": 875
-        },
-        "MDO Indoor Flower 1g": {
-          "rev": 541.68,
-          "units": 348
-        },
         "SRF Preroll 28pk": {
           "rev": 21116.98,
           "units": 954
         },
-        "SRF Live Rosin Jar": {
-          "rev": 5827.54,
-          "units": 722
-        },
-        "HWR Smalls 8th": {
-          "rev": 24877.67,
-          "units": 5015
-        },
-        "HWR Live Resin AIO": {
-          "rev": 2080.11,
-          "units": 141
+        "SRF Flower Oz": {
+          "rev": 170976.18,
+          "units": 3850
         },
         "HWR Live Resin Jar": {
           "rev": 80.0,
           "units": 8
         },
+        "HWR Smalls 8th": {
+          "rev": 24877.67,
+          "units": 5015
+        },
+        "SRF Live Rosin Jar": {
+          "rev": 5827.54,
+          "units": 722
+        },
+        "SRF Flower 14g": {
+          "rev": 43874.8,
+          "units": 1780
+        },
+        "MDO Indoor Flower 1g": {
+          "rev": 541.68,
+          "units": 348
+        },
+        "HWR Live Resin AIO": {
+          "rev": 2080.11,
+          "units": 141
+        },
         "MDO Live Resin AIO": {
           "rev": 11815.94,
           "units": 964
+        },
+        "MDO Indoor Flower 8th": {
+          "rev": 13887.31,
+          "units": 1371
         },
         "MDO Indoor Flower 14g": {
           "rev": 4350.64,
@@ -933,6 +933,10 @@
           "rev": 38868.11,
           "units": 3207
         },
+        "Som": {
+          "rev": 335745.38,
+          "units": 28724
+        },
         "How": {
           "rev": 70777.32,
           "units": 8178
@@ -940,25 +944,9 @@
         "": {
           "rev": 7570.45,
           "units": 3
-        },
-        "Som": {
-          "rev": 335745.38,
-          "units": 28724
         }
       },
       "bskus": {
-        "MDO040601": {
-          "rev": 7111.08,
-          "units": 618
-        },
-        "HWR010204": {
-          "rev": 42425.66,
-          "units": 2534
-        },
-        "HWR010202": {
-          "rev": 25790.55,
-          "units": 5319
-        },
         "MDO050101": {
           "rev": 1105.5,
           "units": 364
@@ -975,6 +963,10 @@
           "rev": 69370.58,
           "units": 10858
         },
+        "HWR010202": {
+          "rev": 25790.55,
+          "units": 5319
+        },
         "SRF020701": {
           "rev": 15674.83,
           "units": 9093
@@ -987,6 +979,10 @@
           "rev": 68345.5,
           "units": 2886
         },
+        "HWR010204": {
+          "rev": 42425.66,
+          "units": 2534
+        },
         "HWR040601": {
           "rev": 1521.03,
           "units": 213
@@ -994,6 +990,10 @@
         "SRF030301": {
           "rev": 5635.4,
           "units": 908
+        },
+        "MDO040601": {
+          "rev": 7111.08,
+          "units": 618
         },
         "MDO050102": {
           "rev": 12212.26,
@@ -1013,18 +1013,6 @@
         }
       },
       "subcats": {
-        "MDO Live Resin AIO": {
-          "rev": 7111.08,
-          "units": 618
-        },
-        "HWR Smalls 14g": {
-          "rev": 42425.66,
-          "units": 2534
-        },
-        "HWR Smalls 8th": {
-          "rev": 25790.55,
-          "units": 5319
-        },
         "MDO Indoor Flower 1g": {
           "rev": 1105.5,
           "units": 364
@@ -1041,6 +1029,10 @@
           "rev": 69370.58,
           "units": 10858
         },
+        "HWR Smalls 8th": {
+          "rev": 25790.55,
+          "units": 5319
+        },
         "SRF Preroll 1g": {
           "rev": 15674.83,
           "units": 9093
@@ -1053,6 +1045,10 @@
           "rev": 68345.5,
           "units": 2886
         },
+        "HWR Smalls 14g": {
+          "rev": 42425.66,
+          "units": 2534
+        },
         "HWR Live Resin AIO": {
           "rev": 1521.03,
           "units": 213
@@ -1060,6 +1056,10 @@
         "SRF Live Rosin Jar": {
           "rev": 5635.4,
           "units": 908
+        },
+        "MDO Live Resin AIO": {
+          "rev": 7111.08,
+          "units": 618
         },
         "MDO Indoor Flower 8th": {
           "rev": 12212.26,
@@ -1121,49 +1121,49 @@
           "rev": 3672.41,
           "units": 441
         },
-        "MDO021107": {
-          "rev": 14692.29,
-          "units": 1009
-        },
-        "SRF030301": {
-          "rev": 1641.81,
-          "units": 285
+        "SRF010105": {
+          "rev": 136788.0,
+          "units": 3112
         },
         "SRF010102": {
           "rev": 49239.2,
           "units": 7240
         },
-        "MDO050101": {
-          "rev": 180.06,
-          "units": 36
+        "SRF010101": {
+          "rev": 1.94,
+          "units": 194
         },
         "HWR010202": {
           "rev": 26853.64,
           "units": 5412
         },
-        "SRF020701": {
-          "rev": 10749.18,
-          "units": 5629
-        },
         "MDO040601": {
           "rev": 9220.19,
           "units": 639
         },
-        "SRF010105": {
-          "rev": 136788.0,
-          "units": 3112
+        "MDO021107": {
+          "rev": 14692.29,
+          "units": 1009
         },
         "HWR040601": {
           "rev": 781.7,
           "units": 230
         },
-        "SRF010101": {
-          "rev": 1.94,
-          "units": 194
+        "SRF020701": {
+          "rev": 10749.18,
+          "units": 5629
         },
         "MDO050104": {
           "rev": 1200.0,
           "units": 40
+        },
+        "SRF030301": {
+          "rev": 1641.81,
+          "units": 285
+        },
+        "MDO050101": {
+          "rev": 180.06,
+          "units": 36
         }
       },
       "subcats": {
@@ -1187,49 +1187,49 @@
           "rev": 3672.41,
           "units": 441
         },
-        "MDO Preroll 10pk": {
-          "rev": 14692.29,
-          "units": 1009
-        },
-        "SRF Live Rosin Jar": {
-          "rev": 1641.81,
-          "units": 285
+        "SRF Flower Oz": {
+          "rev": 136788.0,
+          "units": 3112
         },
         "SRF Flower 8th": {
           "rev": 49239.2,
           "units": 7240
         },
-        "MDO Indoor Flower 1g": {
-          "rev": 180.06,
-          "units": 36
+        "SRF Bigs 1g": {
+          "rev": 1.94,
+          "units": 194
         },
         "HWR Smalls 8th": {
           "rev": 26853.64,
           "units": 5412
         },
-        "SRF Preroll 1g": {
-          "rev": 10749.18,
-          "units": 5629
-        },
         "MDO Live Resin AIO": {
           "rev": 9220.19,
           "units": 639
         },
-        "SRF Flower Oz": {
-          "rev": 136788.0,
-          "units": 3112
+        "MDO Preroll 10pk": {
+          "rev": 14692.29,
+          "units": 1009
         },
         "HWR Live Resin AIO": {
           "rev": 781.7,
           "units": 230
         },
-        "SRF Bigs 1g": {
-          "rev": 1.94,
-          "units": 194
+        "SRF Preroll 1g": {
+          "rev": 10749.18,
+          "units": 5629
         },
         "MDO Indoor Flower 14g": {
           "rev": 1200.0,
           "units": 40
+        },
+        "SRF Live Rosin Jar": {
+          "rev": 1641.81,
+          "units": 285
+        },
+        "MDO Indoor Flower 1g": {
+          "rev": 180.06,
+          "units": 36
         }
       },
       "total": 395770.46
@@ -1255,41 +1255,25 @@
         }
       },
       "bskus": {
-        "SRF010104": {
-          "rev": 63236.86,
-          "units": 2665
-        },
-        "HWR010204": {
-          "rev": 24280.72,
-          "units": 1360
-        },
-        "HWR010202": {
-          "rev": 21312.29,
-          "units": 4597
-        },
-        "SRF010102": {
-          "rev": 52363.65,
-          "units": 8325
-        },
         "SRF010105": {
           "rev": 136192.56,
           "units": 3176
-        },
-        "MDO040601": {
-          "rev": 8537.0,
-          "units": 670
         },
         "SRF020701": {
           "rev": 13810.58,
           "units": 7602
         },
-        "SRF030301": {
-          "rev": 3040.78,
-          "units": 1070
+        "SRF010104": {
+          "rev": 63236.86,
+          "units": 2665
         },
         "HWR030401": {
           "rev": 3298.45,
           "units": 597
+        },
+        "SRF010102": {
+          "rev": 52363.65,
+          "units": 8325
         },
         "SRF021004": {
           "rev": 32572.76,
@@ -1303,13 +1287,25 @@
           "rev": 9310.74,
           "units": 694
         },
+        "MDO040601": {
+          "rev": 8537.0,
+          "units": 670
+        },
+        "SRF030301": {
+          "rev": 3040.78,
+          "units": 1070
+        },
+        "HWR010202": {
+          "rev": 21312.29,
+          "units": 4597
+        },
+        "HWR010204": {
+          "rev": 24280.72,
+          "units": 1360
+        },
         "MDO050101": {
           "rev": 240.25,
           "units": 65
-        },
-        "MDO050104": {
-          "rev": 240.0,
-          "units": 8
         },
         "HWR040601": {
           "rev": 4.9,
@@ -1318,44 +1314,32 @@
         "SRF010101": {
           "rev": 0.04,
           "units": 4
+        },
+        "MDO050104": {
+          "rev": 240.0,
+          "units": 8
         }
       },
       "subcats": {
-        "SRF Flower 14g": {
-          "rev": 63236.86,
-          "units": 2665
-        },
-        "HWR Smalls 14g": {
-          "rev": 24280.72,
-          "units": 1360
-        },
-        "HWR Smalls 8th": {
-          "rev": 21312.29,
-          "units": 4597
-        },
-        "SRF Flower 8th": {
-          "rev": 52363.65,
-          "units": 8325
-        },
         "SRF Flower Oz": {
           "rev": 136192.56,
           "units": 3176
-        },
-        "MDO Live Resin AIO": {
-          "rev": 8537.0,
-          "units": 670
         },
         "SRF Preroll 1g": {
           "rev": 13810.58,
           "units": 7602
         },
-        "SRF Live Rosin Jar": {
-          "rev": 3040.78,
-          "units": 1070
+        "SRF Flower 14g": {
+          "rev": 63236.86,
+          "units": 2665
         },
         "HWR Live Resin Jar": {
           "rev": 3298.45,
           "units": 597
+        },
+        "SRF Flower 8th": {
+          "rev": 52363.65,
+          "units": 8325
         },
         "SRF Preroll 28pk": {
           "rev": 32572.76,
@@ -1369,13 +1353,25 @@
           "rev": 9310.74,
           "units": 694
         },
+        "MDO Live Resin AIO": {
+          "rev": 8537.0,
+          "units": 670
+        },
+        "SRF Live Rosin Jar": {
+          "rev": 3040.78,
+          "units": 1070
+        },
+        "HWR Smalls 8th": {
+          "rev": 21312.29,
+          "units": 4597
+        },
+        "HWR Smalls 14g": {
+          "rev": 24280.72,
+          "units": 1360
+        },
         "MDO Indoor Flower 1g": {
           "rev": 240.25,
           "units": 65
-        },
-        "MDO Indoor Flower 14g": {
-          "rev": 240.0,
-          "units": 8
         },
         "HWR Live Resin AIO": {
           "rev": 4.9,
@@ -1384,6 +1380,10 @@
         "SRF Bigs 1g": {
           "rev": 0.04,
           "units": 4
+        },
+        "MDO Indoor Flower 14g": {
+          "rev": 240.0,
+          "units": 8
         }
       },
       "total": 375788.5
@@ -1391,10 +1391,6 @@
     {
       "month": "Sep 2026",
       "brands": {
-        "Men": {
-          "rev": 20696.58,
-          "units": 1420
-        },
         "Som": {
           "rev": 298799.89,
           "units": 27475
@@ -1403,16 +1399,16 @@
           "rev": 63463.5,
           "units": 8086
         },
+        "Men": {
+          "rev": 20696.58,
+          "units": 1420
+        },
         "": {
           "rev": 4963.43,
           "units": 3
         }
       },
       "bskus": {
-        "MDO040601": {
-          "rev": 10214.47,
-          "units": 727
-        },
         "SRF010104": {
           "rev": 55610.07,
           "units": 2469
@@ -1421,33 +1417,33 @@
           "rev": 149496.88,
           "units": 3448
         },
-        "HWR010204": {
-          "rev": 36176.71,
-          "units": 1999
-        },
         "SRF010102": {
           "rev": 56228.12,
           "units": 8620
-        },
-        "SRF020701": {
-          "rev": 18451.81,
-          "units": 11629
         },
         "SRF021004": {
           "rev": 18634.12,
           "units": 996
         },
+        "HWR010204": {
+          "rev": 36176.71,
+          "units": 1999
+        },
         "HWR010202": {
           "rev": 24881.77,
           "units": 5321
+        },
+        "SRF020701": {
+          "rev": 18451.81,
+          "units": 11629
         },
         "MDO021107": {
           "rev": 6190.05,
           "units": 425
         },
-        "MDO050102": {
-          "rev": 3152.03,
-          "units": 195
+        "MDO040601": {
+          "rev": 10214.47,
+          "units": 727
         },
         "HWR030401": {
           "rev": 2405.02,
@@ -1456,6 +1452,10 @@
         "SRF030301": {
           "rev": 378.89,
           "units": 313
+        },
+        "MDO050102": {
+          "rev": 3152.03,
+          "units": 195
         },
         "MDO050101": {
           "rev": 180.03,
@@ -1471,10 +1471,6 @@
         }
       },
       "subcats": {
-        "MDO Live Resin AIO": {
-          "rev": 10214.47,
-          "units": 727
-        },
         "SRF Flower 14g": {
           "rev": 55610.07,
           "units": 2469
@@ -1483,33 +1479,33 @@
           "rev": 149496.88,
           "units": 3448
         },
-        "HWR Smalls 14g": {
-          "rev": 36176.71,
-          "units": 1999
-        },
         "SRF Flower 8th": {
           "rev": 56228.12,
           "units": 8620
-        },
-        "SRF Preroll 1g": {
-          "rev": 18451.81,
-          "units": 11629
         },
         "SRF Preroll 28pk": {
           "rev": 18634.12,
           "units": 996
         },
+        "HWR Smalls 14g": {
+          "rev": 36176.71,
+          "units": 1999
+        },
         "HWR Smalls 8th": {
           "rev": 24881.77,
           "units": 5321
+        },
+        "SRF Preroll 1g": {
+          "rev": 18451.81,
+          "units": 11629
         },
         "MDO Preroll 10pk": {
           "rev": 6190.05,
           "units": 425
         },
-        "MDO Indoor Flower 8th": {
-          "rev": 3152.03,
-          "units": 195
+        "MDO Live Resin AIO": {
+          "rev": 10214.47,
+          "units": 727
         },
         "HWR Live Resin Jar": {
           "rev": 2405.02,
@@ -1518,6 +1514,10 @@
         "SRF Live Rosin Jar": {
           "rev": 378.89,
           "units": 313
+        },
+        "MDO Indoor Flower 8th": {
+          "rev": 3152.03,
+          "units": 195
         },
         "MDO Indoor Flower 1g": {
           "rev": 180.03,
@@ -1563,10 +1563,6 @@
           "rev": 56822.84,
           "units": 8700
         },
-        "SRF020701": {
-          "rev": 22981.68,
-          "units": 13424
-        },
         "SRF010104": {
           "rev": 71677.06,
           "units": 3036
@@ -1579,14 +1575,6 @@
           "rev": 32370.27,
           "units": 7435
         },
-        "SRF010105": {
-          "rev": 139476.08,
-          "units": 3160
-        },
-        "MDO021107": {
-          "rev": 5110.01,
-          "units": 341
-        },
         "SRF021004": {
           "rev": 26046.29,
           "units": 1125
@@ -1595,17 +1583,29 @@
           "rev": 768.03,
           "units": 51
         },
+        "SRF010105": {
+          "rev": 139476.08,
+          "units": 3160
+        },
+        "SRF020701": {
+          "rev": 22981.68,
+          "units": 13424
+        },
+        "MDO021107": {
+          "rev": 5110.01,
+          "units": 341
+        },
         "HWR030401": {
           "rev": 2626.18,
           "units": 530
         },
-        "MDO050104": {
-          "rev": 240.08,
-          "units": 16
-        },
         "MDO050101": {
           "rev": 60.01,
           "units": 11
+        },
+        "MDO050104": {
+          "rev": 240.08,
+          "units": 16
         },
         "SRF030301": {
           "rev": 0.0,
@@ -1625,10 +1625,6 @@
           "rev": 56822.84,
           "units": 8700
         },
-        "SRF Preroll 1g": {
-          "rev": 22981.68,
-          "units": 13424
-        },
         "SRF Flower 14g": {
           "rev": 71677.06,
           "units": 3036
@@ -1641,14 +1637,6 @@
           "rev": 32370.27,
           "units": 7435
         },
-        "SRF Flower Oz": {
-          "rev": 139476.08,
-          "units": 3160
-        },
-        "MDO Preroll 10pk": {
-          "rev": 5110.01,
-          "units": 341
-        },
         "SRF Preroll 28pk": {
           "rev": 26046.29,
           "units": 1125
@@ -1657,17 +1645,29 @@
           "rev": 768.03,
           "units": 51
         },
+        "SRF Flower Oz": {
+          "rev": 139476.08,
+          "units": 3160
+        },
+        "SRF Preroll 1g": {
+          "rev": 22981.68,
+          "units": 13424
+        },
+        "MDO Preroll 10pk": {
+          "rev": 5110.01,
+          "units": 341
+        },
         "HWR Live Resin Jar": {
           "rev": 2626.18,
           "units": 530
         },
-        "MDO Indoor Flower 14g": {
-          "rev": 240.08,
-          "units": 16
-        },
         "MDO Indoor Flower 1g": {
           "rev": 60.01,
           "units": 11
+        },
+        "MDO Indoor Flower 14g": {
+          "rev": 240.08,
+          "units": 16
         },
         "SRF Live Rosin Jar": {
           "rev": 0.0,
@@ -1725,13 +1725,13 @@
           "rev": 30582.76,
           "units": 1348
         },
-        "MDO050102": {
-          "rev": 3604.7,
-          "units": 422
-        },
         "MDO021107": {
           "rev": 5700.46,
           "units": 426
+        },
+        "MDO050102": {
+          "rev": 3604.7,
+          "units": 422
         },
         "MDO040601": {
           "rev": 4980.37,
@@ -1741,13 +1741,13 @@
           "rev": 2743.95,
           "units": 715
         },
-        "MDO050104": {
-          "rev": 1920.0,
-          "units": 88
-        },
         "HWR010202": {
           "rev": 30874.03,
           "units": 6987
+        },
+        "MDO050104": {
+          "rev": 1920.0,
+          "units": 88
         },
         "MDO050101": {
           "rev": 0.05,
@@ -1791,13 +1791,13 @@
           "rev": 30582.76,
           "units": 1348
         },
-        "MDO Indoor Flower 8th": {
-          "rev": 3604.7,
-          "units": 422
-        },
         "MDO Preroll 10pk": {
           "rev": 5700.46,
           "units": 426
+        },
+        "MDO Indoor Flower 8th": {
+          "rev": 3604.7,
+          "units": 422
         },
         "MDO Live Resin AIO": {
           "rev": 4980.37,
@@ -1807,13 +1807,13 @@
           "rev": 2743.95,
           "units": 715
         },
-        "MDO Indoor Flower 14g": {
-          "rev": 1920.0,
-          "units": 88
-        },
         "HWR Smalls 8th": {
           "rev": 30874.03,
           "units": 6987
+        },
+        "MDO Indoor Flower 14g": {
+          "rev": 1920.0,
+          "units": 88
         },
         "MDO Indoor Flower 1g": {
           "rev": 0.05,
@@ -1834,135 +1834,135 @@
       "month": "Dec 2026",
       "brands": {
         "Som": {
-          "rev": 111291.3,
-          "units": 8270
+          "rev": 124140.32,
+          "units": 9630
         },
         "How": {
-          "rev": 18349.94,
-          "units": 2674
+          "rev": 23346.72,
+          "units": 3320
         },
         "Men": {
-          "rev": 3651.44,
-          "units": 290
+          "rev": 3525.41,
+          "units": 293
         },
         "": {
-          "rev": 901.18,
-          "units": 190
+          "rev": 701.18,
+          "units": 174
         }
       },
       "bskus": {
         "SRF010105": {
-          "rev": 49088.0,
-          "units": 1112
+          "rev": 55080.0,
+          "units": 1272
         },
         "SRF010104": {
-          "rev": 31460.16,
-          "units": 1176
+          "rev": 31585.19,
+          "units": 1189
         },
         "SRF021004": {
-          "rev": 8522.32,
-          "units": 384
+          "rev": 13130.31,
+          "units": 591
         },
         "HWR030401": {
-          "rev": 1601.73,
-          "units": 373
+          "rev": 1601.76,
+          "units": 376
         },
         "MDO040601": {
           "rev": 750.14,
           "units": 64
         },
         "SRF020701": {
-          "rev": 3415.35,
-          "units": 2203
+          "rev": 5039.41,
+          "units": 3021
         },
         "HWR010204": {
-          "rev": 9088.62,
-          "units": 550
+          "rev": 11448.57,
+          "units": 665
         },
         "MDO021107": {
-          "rev": 1800.12,
-          "units": 132
+          "rev": 2250.11,
+          "units": 161
         },
         "MDO050102": {
-          "rev": 141.18,
-          "units": 54
+          "rev": 141.16,
+          "units": 52
         },
         "SRF010102": {
-          "rev": 18805.39,
-          "units": 3387
+          "rev": 19305.33,
+          "units": 3549
         },
         "HWR010202": {
-          "rev": 7659.59,
-          "units": 1751
+          "rev": 10296.39,
+          "units": 2279
         },
         "SRF010101": {
           "rev": 0.08,
           "units": 8
         },
         "MDO050104": {
-          "rev": 960.0,
-          "units": 40
+          "rev": 384.0,
+          "units": 16
         }
       },
       "subcats": {
         "SRF Flower Oz": {
-          "rev": 49088.0,
-          "units": 1112
+          "rev": 55080.0,
+          "units": 1272
         },
         "SRF Flower 14g": {
-          "rev": 31460.16,
-          "units": 1176
+          "rev": 31585.19,
+          "units": 1189
         },
         "SRF Preroll 28pk": {
-          "rev": 8522.32,
-          "units": 384
+          "rev": 13130.31,
+          "units": 591
         },
         "HWR Live Resin Jar": {
-          "rev": 1601.73,
-          "units": 373
+          "rev": 1601.76,
+          "units": 376
         },
         "MDO Live Resin AIO": {
           "rev": 750.14,
           "units": 64
         },
         "SRF Preroll 1g": {
-          "rev": 3415.35,
-          "units": 2203
+          "rev": 5039.41,
+          "units": 3021
         },
         "HWR Smalls 14g": {
-          "rev": 9088.62,
-          "units": 550
+          "rev": 11448.57,
+          "units": 665
         },
         "MDO Preroll 10pk": {
-          "rev": 1800.12,
-          "units": 132
+          "rev": 2250.11,
+          "units": 161
         },
         "MDO Indoor Flower 8th": {
-          "rev": 141.18,
-          "units": 54
+          "rev": 141.16,
+          "units": 52
         },
         "SRF Flower 8th": {
-          "rev": 18805.39,
-          "units": 3387
+          "rev": 19305.33,
+          "units": 3549
         },
         "HWR Smalls 8th": {
-          "rev": 7659.59,
-          "units": 1751
+          "rev": 10296.39,
+          "units": 2279
         },
         "SRF Bigs 1g": {
           "rev": 0.08,
           "units": 8
         },
         "Unknown": {
-          "rev": 901.18,
-          "units": 190
+          "rev": 701.18,
+          "units": 174
         },
         "MDO Indoor Flower 14g": {
-          "rev": 960.0,
-          "units": 40
+          "rev": 384.0,
+          "units": 16
         }
       },
-      "total": 134193.86
+      "total": 151713.63
     }
   ]
 }
