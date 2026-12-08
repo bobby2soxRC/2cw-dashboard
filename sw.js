@@ -15,6 +15,7 @@ const APP_SHELL = [
   '/inventory.html',
   '/kss_dashboard.html',
   '/mendo.html',
+  '/esensia.html',
   '/pipeline.html',
   '/production.html',
   '/sales.html',
