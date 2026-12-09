@@ -304,6 +304,7 @@ def build_action_lists(asku_data, tsku_meta, tsku_rates, today_dt):
             "bsku_concat": meta.get("bsku_concat", ""),
             "brand": meta.get("brand", ""),
             "category": meta.get("category", ""),
+            "subcategory": meta.get("subcategory", ""),
             "type": meta.get("type", ""),
             "flavor_count": meta.get("flavor_count"),
             "flavor_goal": meta.get("flavor_goal"),
@@ -328,6 +329,9 @@ def build_action_lists(asku_data, tsku_meta, tsku_rates, today_dt):
         if r["qty_to_produce"] <= 0:
             continue
         group = PRODUCTION_GROUP.get(r["category"])
+        # Ground Flower pouches are made by the pre-roll team at Adobe
+        if r.get("subcategory") == "Ground Flower":
+            group = "prerolls"
         if not group:
             continue
         lift = (r["volume_after"] or 0) - (r["volume_now"] or 0)
@@ -502,6 +506,7 @@ def score():
                 "bsku_concat": b["bsku_concat"],
                 "brand": b["brand"],
                 "category": b["category"],
+                "subcategory": b["subcategory"],
                 "type": t["type"],
                 "flavor_count": t["flavor_count"],
                 "flavor_goal": t["flavor_goal"],

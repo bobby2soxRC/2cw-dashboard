@@ -50,15 +50,16 @@
   const HAND_OUT = [
     ['finishedFlowerLb', 'flower_a', 'product', L('Flower', 'Flor')],
     ['smallsLb', 'smalls_unfinished', 'product', L('Unfinished smalls', 'Smalls sin terminar')],
-    ['normTrimLb', 'trim', 'byproduct', L('Normal trim', 'Recorte normal')],
-    ['aPlusTrimLb', 'trim_a_plus', 'byproduct', L('A+ trim', 'Recorte A+')],
+    ['normTrimLb', 'trim', 'byproduct', L('Trim', 'Recorte')],
+    ['aPlusTrimLb', 'trim_a_plus', 'byproduct', L('Trim A', 'Recorte A')],
     ['sugarTrimLb', 'sugar_trim', 'byproduct', L('Sugar trim', 'Recorte azucarado')],
     ['kiefLb', 'kief', 'byproduct', L('Kief', 'Kief')]
   ];
   const MACHINE_OUT = [
     ['flowerALb', 'flower_a', 'product', L('Flower', 'Flor')],
     ['smallsBLb', 'smalls_b', 'product', L('Smalls', 'Smalls')],
-    ['machineShakeLb', 'shake', 'byproduct', L('Shake', 'Shake')],
+    // The Mobius's leaf is Trim (Shake until 2026-11-12: `oldCat`).
+    ['machineShakeLb', 'trim', 'byproduct', L('Mobius trim', 'Recorte de Mobius'), 'shake'],
     ['sugarTrimLb', 'sugar_trim', 'byproduct', L('Sugar trim', 'Recorte azucarado')]
   ];
   // Which pile a category sits in, for what a downstream form took — the
@@ -162,8 +163,9 @@
       if (from.noRecord) from.lb = r2(from.lb + inLb);
       link(from, bk, bucked);
       if (trimLb > 0.004) {
-        const bt = node(`bt:${b.id}`, { phase: 2, kind: 'byproduct', unit: true, uid: src, lotUid: src, cat: 'trim', strain: bk.strain,
-          date: day(b), lb: r2(trimLb), label: L('Bucking trim', 'Recorte de desvarado'), recIds: [b.id] });
+        // Bucking's leaf is Shake (`oldCat`: an older form's Normal trim still takes it).
+        const bt = node(`bt:${b.id}`, { phase: 2, kind: 'byproduct', unit: true, uid: src, lotUid: src, cat: 'shake', oldCat: 'trim', strain: bk.strain,
+          date: day(b), lb: r2(trimLb), label: L('Bucking shake', 'Shake de desvarado'), recIds: [b.id] });
         link(from, bt, trimLb);
       }
       if (smallsLb > 0.004) {
@@ -193,12 +195,12 @@
       const inLb = n(hand ? r.startingBuckedLb : r.inputBuckedLb);
       if (parent.noRecord) parent.lb = r2(parent.lb + inLb);
       let made = 0;
-      outs.forEach(([field, cat, kind, label]) => {
+      outs.forEach(([field, cat, kind, label, oldCat]) => {
         const lb = n(r[field]);
         if (!(lb > 0.004)) return;
         made += lb;
         const own = hand && tags[field] ? normUid(r[tags[field]]) : '';
-        const o = node(`o:${r.id}:${field}`, { phase: 3, kind, unit: true, cat, uid: own || src, lotUid: src, ownTag: !!own,
+        const o = node(`o:${r.id}:${field}`, { phase: 3, kind, unit: true, cat, oldCat, uid: own || src, lotUid: src, ownTag: !!own,
           strain: r.strain || parent.strain, date: day(r), lb: r2(lb), label, open: r.status === 'draft', recIds: [r.id],
           pid: parent.pid || '', cid: r.cid || parent.cid || '' });
         link(parent, o, lb);
@@ -241,7 +243,7 @@
       const also = { smalls: 'smalls_unf', smalls_unf: 'smalls' }[tab];
       units.filter((x) => (tabOf(x) === tab || (also && tabOf(x) === also)) && !x.recIds.includes(c.id) && leftOf(x) > 0.004 &&
           (uidTailMatch(x.uid, c.uid) || uidTailMatch(x.lotUid, c.uid) || uidTailMatch(x.srcUid, c.uid) || (x.parts || []).some((p) => uidTailMatch(p, c.uid))) &&
-          (tab !== 'trim' || !x.cat || !c.cat || x.cat === c.cat))
+          (tab !== 'trim' || !x.cat || !c.cat || x.cat === c.cat || (x.oldCat && x.oldCat === c.cat)))
         .sort((a, b) => (tabOf(a) === tab ? 0 : 1) - (tabOf(b) === tab ? 0 : 1) || String(a.date).localeCompare(String(b.date)))
         .forEach((x) => {
           if (left <= 0.004) return;

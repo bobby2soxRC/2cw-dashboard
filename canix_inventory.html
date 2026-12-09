@@ -539,11 +539,23 @@ function renderDrying() {
   // drying package — the search box only filters the package list below.
   const usedByRoom = {};
   const strainsByRoom = {}; // room ('' = not matched) → strain → lbs
+  // Days since packaged (≈ days in the room), as a { min, max } range per
+  // room and per room + strain.
+  const daysByRoom = {}, daysByStrain = {};
+  const addDays = (map, key, d) => {
+    if (d == null) return;
+    const r = map[key] = map[key] || { min: d, max: d };
+    r.min = Math.min(r.min, d); r.max = Math.max(r.max, d);
+  };
   const addStrain = (room, p, lbs) => {
     const strain = p.item?.strain?.name || 'Unknown strain';
     const m = strainsByRoom[room] = strainsByRoom[room] || {};
     m[strain] = (m[strain] || 0) + lbs;
+    const d = daysSince(p.packaged_date);
+    addDays(daysByRoom, room, d);
+    addDays(daysByStrain, room + '|' + strain, d);
   };
+  const fmtDays = r => !r ? '<span class="muted">—</span>' : r.min === r.max ? `${r.max} d` : `${r.min}–${r.max} d`;
   let unassignedLbs = 0;
   const unassignedLocs = new Set();
   all.forEach(p => {
@@ -579,6 +591,7 @@ function renderDrying() {
       `<tr class="exp-child"${open ? '' : ' hidden'}>
         <td>${escapeHtml(strain)}</td>
         <td class="num">${fmtNum(lbs)} lb</td>
+        <td class="num muted">${fmtDays(daysByStrain[room + '|' + strain])}</td>
         <td colspan="7" class="muted">${used ? fmtNum(lbs / used * 100, 1) + (room ? '% of the room' : '% of unmatched') : ''}</td>
       </tr>`).join('');
   };
@@ -593,6 +606,7 @@ function renderDrying() {
     return `<tbody><tr ${expRow('room', r.room, has)}>
       <td>${caret(has)}<b>Room ${r.room}</b></td>
       <td class="num">${fmtNum(used)} lb</td>
+      <td class="num">${fmtDays(daysByRoom[r.room])}</td>
       <td class="num">${fmtNum(r.lbs)} lb</td>
       <td>${bar(p)}</td>
       <td class="num">${fmtNum(p, 1)}%</td>
@@ -605,12 +619,12 @@ function renderDrying() {
 
   const capacityCard = `<div class="card">
     <div class="card-hd"><h2>Drying Room Capacity</h2><div class="rollup"><b>${fmtNum(totalUsed)}</b> / ${fmtNum(totalCap)} lb</div></div>
-    <div class="note">Capacity from the Rooms Capacity sheet (hoops-based estimate, 3–4 lb/plant). 1 truck ≈ 42 macro-bins ≈ 2,100 lb; 1 macro-bin ≈ 50 lb. Fresh Cannabis Plant packages are assigned to a room by their Canix location name, or — when Canix has no location — by the Drying Location on the package's Harvest Intake form (matched on the package UID; an intake listing several rooms is split evenly). Tap a room to see its weight by strain.</div>
+    <div class="note">Capacity from the Rooms Capacity sheet (hoops-based estimate, 3–4 lb/plant). 1 truck ≈ 42 macro-bins ≈ 2,100 lb; 1 macro-bin ≈ 50 lb. Fresh Cannabis Plant packages are assigned to a room by their Canix location name, or — when Canix has no location — by the Drying Location on the package's Harvest Intake form (matched on the package UID; an intake listing several rooms is split evenly). Days in Room is days since packaged in Canix, newest–oldest package. Tap a room to see its weight and days by strain.</div>
     <div class="scroll"><table>
-      <thead><tr><th>Room</th><th class="num">Drying</th><th class="num">Capacity</th><th>Fill</th><th class="num">Used</th><th class="num">Free</th><th class="num">Trellis (Mallas)</th><th class="num">Trucks</th><th class="num">Macro-Bins</th></tr></thead>
+      <thead><tr><th>Room</th><th class="num">Drying</th><th class="num" title="Days since packaged in Canix, newest–oldest package">Days in Room</th><th class="num">Capacity</th><th>Fill</th><th class="num">Used</th><th class="num">Free</th><th class="num">Trellis (Mallas)</th><th class="num">Trucks</th><th class="num">Macro-Bins</th></tr></thead>
       ${roomRows}
-      ${unassignedLbs ? `<tbody><tr ${expRow('room', '', true)}><td class="muted">${caret(true)}Not matched to a room</td><td class="num">${fmtNum(unassignedLbs)} lb</td><td colspan="7" class="muted" style="white-space:normal">${escapeHtml([...unassignedLocs].join(', '))}</td></tr>${strainRows('', unassignedLbs)}</tbody>` : ''}
-      <tbody><tr class="total"><td>Total</td><td class="num">${fmtNum(totalUsed)} lb</td><td class="num">${fmtNum(totalCap)} lb</td><td>${bar(pct)}</td><td class="num">${fmtNum(pct, 1)}%</td><td class="num">${fmtNum(free)} lb</td>
+      ${unassignedLbs ? `<tbody><tr ${expRow('room', '', true)}><td class="muted">${caret(true)}Not matched to a room</td><td class="num">${fmtNum(unassignedLbs)} lb</td><td class="num">${fmtDays(daysByRoom[''])}</td><td colspan="7" class="muted" style="white-space:normal">${escapeHtml([...unassignedLocs].join(', '))}</td></tr>${strainRows('', unassignedLbs)}</tbody>` : ''}
+      <tbody><tr class="total"><td>Total</td><td class="num">${fmtNum(totalUsed)} lb</td><td></td><td class="num">${fmtNum(totalCap)} lb</td><td>${bar(pct)}</td><td class="num">${fmtNum(pct, 1)}%</td><td class="num">${fmtNum(free)} lb</td>
           <td class="num muted">${DRYING_ROOMS.reduce((s, r) => s + r.trellis, 0)}</td><td class="num muted">${fmtNum(DRYING_ROOMS.reduce((s, r) => s + r.trucks, 0), 2)}</td><td class="num muted">${fmtNum(DRYING_ROOMS.reduce((s, r) => s + r.bins, 0), 1)}</td></tr>
       </tbody>
     </table></div>

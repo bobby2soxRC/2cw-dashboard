@@ -346,7 +346,7 @@ remaining in queue       = starting weight − boxes pulled on open Bucking page
           <li><b>Bucked</b> flower by person (employee # or name, lbs)</li>
           <li><b>Recovered from leaf</b> (lbs, nobody's)</li>
           <li><b>Smalls — Unfinished</b> set aside while bucking</li>
-          <li><b>Trim</b> weighed during the batch</li>
+          <li><b>Shake</b> weighed during the batch (the lowest trim grade)</li>
           <li>Close-out: <b>stems</b> log, mold, floor waste, <b>Calculate</b></li>
         </ul></div>
         <div><h4>Math</h4>
@@ -354,7 +354,7 @@ remaining in queue       = starting weight − boxes pulled on open Bucking page
 dryLeftLb      = take-down weight − Σ boxes
 buckedFlowerLb = Σ bucked + Σ recovered
 smallsLb       = Σ smalls
-totalOutputLb  = bucked + smalls + trim + stems
+totalOutputLb  = bucked + smalls + shake + stems
                  + mold + floor waste
 lossLb         = startingDryLb − totalOutputLb
 lossPct        = lossLb ÷ startingDryLb
@@ -364,7 +364,7 @@ weighed, the 3rd = boxes − everything else (loss → 0)</span></pre></div>
         <div><h4>Then</h4><ul>
           <li>Bucked flower → Raw Inventory <b>Bucked</b> (the trimming queue), under the on-stem tag, or <code>newBuckedUid</code> from the Metrc Queue when held</li>
           <li>Bucking smalls → <b>Unfinished Smalls</b> tab, for Smalls Hand Trim</li>
-          <li>Bucking trim → <b>Trim</b> tab, later into a Mixed Trim Package</li>
+          <li>Bucking shake → <b>Trim</b> tab, <b>Shake</b> section, later into a Mixed Trim Package</li>
           <li>Stems → stems; mold and floor waste → waste</li>
           <li>Recovered-from-leaf counts in yield, not in per-person pounds</li>
         </ul></div>
@@ -377,17 +377,17 @@ weighed, the 3rd = boxes − everything else (loss → 0)</span></pre></div>
       <div class="cols">
         <div><h4>On the form</h4><ul>
           <li>Bucked flower UID, strain, machine, trim style</li>
-          <li>Input bucked lbs; outputs: A-buds, smalls, machine shake, sugar trim, waste</li>
+          <li>Input bucked lbs; outputs: A-buds, smalls, <b>Trim</b> (the Mobius's leaf, mid grade), sugar trim, waste</li>
           <li>Machine run hours, crew</li>
         </ul></div>
         <div><h4>Math</h4>
-<pre class="math">totalOutputLb = A + smalls + shake + sugar + waste
+<pre class="math">totalOutputLb = A + smalls + trim + sugar + waste
 varianceLb    = totalOutputLb − inputBuckedLb
 lossPct       = (input − totalOutput) ÷ input
 aBudPct       = flowerALb ÷ inputBuckedLb
 lbPerHour     = inputBuckedLb ÷ runHours</pre></div>
         <div><h4>Then</h4><ul>
-          <li>Machine only: flower (A) → <b>Flower</b>, smalls (B) → <b>Smalls</b>, shake and sugar trim → <b>Trim</b>, waste</li>
+          <li>Machine only: flower (A) → <b>Flower</b>, smalls (B) → <b>Smalls</b>, trim and sugar trim → <b>Trim</b> tab, Trim section, waste</li>
           <li>Machine + hand finish: the machined lot goes to Hand Trim, which records the final flower, smalls, trim and waste</li>
         </ul></div>
       </div>
@@ -401,14 +401,14 @@ lbPerHour     = inputBuckedLb ÷ runHours</pre></div>
           <li>Lot, strain, grade, CID, starting bucked lbs, Machine / Hand</li>
           <li>Trimmer Rate $/lb (required to submit)</li>
           <li>Weighing worksheet: employee # and grams per bag (Bags × 454 + a partial)</li>
-          <li>End of run: unfinished smalls, Normal trim, A+ trim, waste, bag count</li>
+          <li>End of run: unfinished smalls, Trim, Trim A, waste, bag count</li>
         </ul></div>
         <div><h4>Math</h4>
 <pre class="math">totalGrams       = Σ bag grams
 finishedFlowerLb = totalGrams ÷ 454
 gramsPerTrimmer  = totalGrams ÷ distinct employees
-totalOutputLb    = flower + smalls + normal trim
-                   + A+ trim + sugar trim + waste
+totalOutputLb    = flower + smalls + trim
+                   + trim A + sugar trim + waste
 varianceLb       = totalOutputLb − startingBuckedLb
 lossPct          = (start − totalOutput) ÷ start
 trimmer pay      = pounds × trimRatePerLb</pre></div>
@@ -429,26 +429,26 @@ trimmer pay      = pounds × trimRatePerLb</pre></div>
         <div><h4>On the form</h4><ul>
           <li>Project; package picked from Raw Inventory's Unfinished Smalls (fills strain, starting lbs)</li>
           <li>Worksheet: employee #, bags × grams each, stamped with the day</li>
-          <li>End of run: shake, waste, new UID for finished smalls, back-of-form initials, team lead, labor hours</li>
+          <li>End of run: <b>Trim A</b> (top grade), waste, new UID for finished smalls, back-of-form initials, team lead, labor hours</li>
         </ul></div>
         <div><h4>Math</h4>
 <pre class="math">finishedSmallsLb = Σ grams ÷ 454
-totalOutputLb    = finished + shake + waste
+totalOutputLb    = finished + trim A + waste
 varianceLb       = totalOutputLb − startingLb
 lossPct          = (start − totalOutput) ÷ start</pre></div>
         <div><h4>Then</h4><ul>
           <li>Takes its input off Unfinished Smalls in Raw Inventory</li>
-          <li>Finished smalls listed under its new UID on <b>Smalls</b>; shake → Trim</li>
+          <li>Finished smalls listed under its new UID on <b>Smalls</b>; Trim A → <b>Trim</b> tab, Trim A section</li>
         </ul></div>
       </div>
     </article>
 
     <article class="card" id="st-trim_package">
       <div class="card-head"><h3>Mixed Trim Package</h3><span class="k">trim_package</span><span class="pill metrc">Metrc Queue</span></div>
-      <p>Every couple of days the trim on hand (Hand Trim's Normal / A+, Bucking trim, shake) is packaged together instead of one package per strain.</p>
+      <p>Every couple of days the trim on hand (Trim A from Hand Trim and Smalls Hand Trim, Trim from Hand Trim and the Mobius, Bucking's shake) is packaged together instead of one package per strain.</p>
       <div class="cols">
         <div><h4>On the form</h4><ul>
-          <li>Made by, package type (Trim / A+ / Sugar / Shake, mixed)</li>
+          <li>Made by, package type (Trim A / Trim / Sugar / Shake, mixed)</li>
           <li>Per source package: UID (strain from Canix), trim type, lbs</li>
         </ul></div>
         <div><h4>Math</h4>
@@ -499,7 +499,7 @@ labor $ / pre-roll = run's Labor Log share
       <p>Pre-Roll Production for ground flower pouches (Howie Roll 14 g for now). Shares the pre-roll queue; a request whose name says "Ground" is pouches.</p>
       <div class="cols">
         <div><h4>On the form</h4><ul>
-          <li>Material Going In: material (flower, smalls, trim A / A+ / Normal), source UID, grams</li>
+          <li>Material Going In: material (flower, smalls, Trim A / Trim), source UID, grams</li>
           <li>Pouch size (starts at 14 g)</li>
           <li>Pouch Output log: pouches, waste g</li>
           <li>End of run: <code>newPouchUid</code>, <code>newWasteUid</code>, QC (optional) — the operator submits without a verifier</li>
@@ -755,12 +755,12 @@ on hand = weight − what later forms took</pre></div>
     ['buck', 'form', 560, 680, 'Bucking', 'buck', { href: 'st-buck', m: 1 }],
     ['waste1', 'waste', 830, 680, 'Stems · mold · floor', 'Waste'],
     ['bucked', 'dry', 560, 770, 'Bucked flower', 'Raw Inv · Bucked'],
-    ['bucktrim', 'fin', 830, 770, 'Bucking trim', 'Raw Inv · Trim'],
+    ['bucktrim', 'fin', 830, 770, 'Bucking shake', 'Raw Inv · Trim · Shake'],
     ['handtrim', 'form', 560, 860, 'Hand Trim', 'hand_trim', { href: 'st-hand_trim', m: 1 }],
     ['machtrim', 'form', 330, 860, 'Machine Trim', 'machine_trim', { href: 'st-machine_trim' }],
     ['flower', 'fin', 330, 960, 'Flower (A-bud)', 'New tag · Raw Inv · Flower'],
     ['smalls', 'fin', 560, 960, 'Unfinished smalls', 'New tag · Raw Inv · Unfinished Smalls'],
-    ['trim', 'fin', 830, 960, 'Trim · Normal / A+', 'On lot tag · Raw Inv · Trim'],
+    ['trim', 'fin', 830, 960, 'Trim · Trim A', 'On lot tag · Raw Inv · Trim'],
     ['waste2', 'waste', 1015, 960, 'Waste', 'Stays on source tag', { w: 130 }],
     ['smallstrim', 'form', 560, 1060, 'Smalls Hand Trim', 'smalls_trim', { href: 'st-smalls_trim' }],
     ['mixtrim', 'form', 830, 1060, 'Mixed Trim Package', 'trim_package', { href: 'st-trim_package', m: 1 }],

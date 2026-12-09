@@ -626,7 +626,8 @@
     tabsEl.innerHTML = TABS.filter((x) => !(H() && x.k === UNIT_TAB)).map((x) => {
       const list = H() ? hist.filter((r) => inTab(r, x.k) && ownerOk(r)) : onHand(x.k);
       const est = H() ? '' : EST_TABS.includes(x.k) ? `<div class="e">${esc(t(L.estCard))} ≈ <b>${fmtNum(estOf(x.k), 0)} lb</b></div>`
-        : x.k === 'flower' ? `<div class="e" title="${esc(t(L.estPotT))}">${esc(t(L.estPot))} ≈ <b>${fmtNum(sumLb(list) + estSum, 0)} lb</b></div>` : '';
+        : x.k === 'flower' ? `<div class="e" title="${esc(t(L.estPotT))}">${esc(t(L.estPot))} ≈ <b>${fmtNum(sumLb(list) + estSum, 0)} lb</b></div>`
+        : x.k === 'trim' ? `<div class="e">${RawStock.TRIM_TIERS.map((g) => `${esc(t(g.l))} <b>${fmtNum(sumLb(list.filter((r) => RawStock.trimTier(r.cat) === g.k), H() ? 'startLb' : 'lb'), 0)}</b>`).join(' · ')}</div>` : '';
       return `<button type="button" class="tab ${tab === x.k ? 'on' : ''}" data-k="${x.k}" style="--c:${x.c}">
         <div class="l">${esc(t(L[x.k]))}</div><div class="n">${fmtNum(sumLb(list, H() ? 'startLb' : 'lb'), 0)} ${x.k === UNIT_TAB ? esc(t(L.units)) : 'lb'}</div>
         <div class="s">${list.length} ${H() ? t(list.length === 1 ? L.rec : L.recs) : list.length === 1 ? t(L.pkg) : t(L.pkgs)}</div>${est}</button>`;
@@ -694,9 +695,13 @@
     board.innerHTML = `<div class="tbl-wrap"><table class="tbl ${H() ? 'hist' : ''}"><thead><tr>
         ${cols.map((c) => `<th data-k="${c.k}" class="${c.num ? 'num' : ''} ${sortKey === c.k ? 'sorted' : ''}">${esc(t(units() && c.lUnits ? c.lUnits : c.l))}${sortKey === c.k ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}
         ${canMark && !H() ? '<th></th>' : ''}
-      </tr></thead><tbody>${tab === 'drying' ? byFarmHtml(list, cols.length + (canMark && !H() ? 1 : 0)) : list.map(H() ? histRowHtml : rowHtml).join('')}</tbody></table></div>`;
-    board.querySelectorAll('tr.grp').forEach((tr) => {
+      </tr></thead><tbody>${tab === 'drying' ? byFarmHtml(list, cols.length + (canMark && !H() ? 1 : 0))
+        : tab === 'trim' ? byTierHtml(list, cols.length + (canMark && !H() ? 1 : 0)) : list.map(H() ? histRowHtml : rowHtml).join('')}</tbody></table></div>`;
+    board.querySelectorAll('tr.grp[data-farm]').forEach((tr) => {
       tr.onclick = () => { const k = tr.dataset.farm; if (closedFarms.has(k)) closedFarms.delete(k); else closedFarms.add(k); render(); };
+    });
+    board.querySelectorAll('tr.grp[data-tier]').forEach((tr) => {
+      tr.onclick = () => { const k = tr.dataset.tier; if (closedTiers.has(k)) closedTiers.delete(k); else closedTiers.add(k); render(); };
     });
     board.querySelectorAll('th[data-k]').forEach((th) => {
       th.onclick = () => { if (sortKey === th.dataset.k) sortDir = -sortDir; else { sortKey = th.dataset.k; sortDir = ['lb', 'startLb', 'left', 'days', 'date'].includes(th.dataset.k) || th.dataset.k === 'est' ? -1 : 1; } render(); };
@@ -730,12 +735,31 @@
     }).join('');
   }
 
+  // Trim, in its three grades (RawStock.TRIM_TIERS, highest first): Trim A,
+  // Trim, Shake — a header each with its packages and pounds, folded away on
+  // a click like Drying's farms. A grade with nothing in it is left out.
+  const closedTiers = new Set();
+  function byTierHtml(list, span) {
+    const lbOf = (rs) => (H() ? sumLb(rs, 'startLb') : sumLb(rs.filter((r) => !isUsed(r))));
+    return RawStock.TRIM_TIERS.map((x) => {
+      const rs = list.filter((r) => RawStock.trimTier(r.cat) === x.k);
+      if (!rs.length) return '';
+      const closed = closedTiers.has(x.k);
+      const left = H() ? r2(rs.reduce((a, r) => a + leftOf(r), 0)) : null;
+      return `<tr class="grp" data-tier="${x.k}"><td colspan="${span}"><span class="caret">${closed ? '▸' : '▾'}</span> <b>${esc(t(x.l))}</b>
+        <span class="small">${rs.length} ${H() ? t(rs.length === 1 ? L.rec : L.recs) : t(rs.length === 1 ? L.pkg : L.pkgs)} · ${
+          H() ? `${esc(t(L.colIn))} ${fmtNum(lbOf(rs))} lb · ${esc(t(L.colLeft))} ${fmtNum(left)} lb` : `${fmtNum(lbOf(rs))} lb`}</span></td></tr>${
+        closed ? '' : rs.map(H() ? histRowHtml : rowHtml).join('')}`;
+    }).join('');
+  }
+
   // Jump to a History row (another stage's), open it and flash it.
   function go(key) {
     const r = histByKey(key);
     if (!r) return;
     tab = r.tab;
     closedFarms.delete(farmKey(r));
+    closedTiers.delete(RawStock.trimTier(r.cat));
     if (!matches(r)) { query = ''; document.getElementById('q').value = ''; }
     openRows.add(key);
     syncUrl(); render();
@@ -945,6 +969,7 @@
   }
 
   // The rows showing (this view and tab, search, used-up toggle), in the table's order.
+  const gradeOf = (r) => (r.tab === 'trim' ? t(RawStock.TRIM_TIERS.find((g) => g.k === RawStock.trimTier(r.cat)).l) : '');
   function exportCsv() {
     const list = current();
     const cell = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
@@ -954,17 +979,17 @@
     };
     const table = H()
       ? [['Category', 'Status', 'UID', 'Lot UID', 'Farm UID(s)', 'Strain', 'Farm', 'Farm Code', 'License', 'CID', 'Lbs In', 'Weight', 'Lbs Left',
-          'Shipped Lbs', 'Came From', 'Went To', 'Type', 'Location', 'Date'],
+          'Shipped Lbs', 'Came From', 'Went To', 'Type', 'Trim Grade', 'Location', 'Date'],
         ...list.map((r) => [t(L[r.tab]), statusLabel(r), r.uid, r.lotUid || '', (r.farmUids || []).join(' '), r.strain, r.farm, r.code, r.license, r.cid,
           r.startLb.toFixed(2), r.wet ? 'wet' : 'dry', leftOf(r).toFixed(2), r.shipped ? r.shipped.toFixed(2) : '',
           r.from.map((k) => { const x = histByKey(k); return x ? `${t(L[x.tab])} ${x.uid}` : ''; }).join('; '), r.to.map(edge).join('; '),
-          typeLabel(r), r.location, r.date])]
+          typeLabel(r), gradeOf(r), r.location, r.date])]
       : [['Category', 'Status', 'UID', 'UID is', 'Farm UID(s)', 'Strain', 'Farm', 'Farm Code', 'License', 'CID',
-          'Lbs', 'Weight', 'Est A Flower Lbs', 'Est Basis', 'Started Lbs', 'Taken By', 'Type', 'Location', 'Since', 'Days'],
+          'Lbs', 'Weight', 'Est A Flower Lbs', 'Est Basis', 'Started Lbs', 'Taken By', 'Type', 'Trim Grade', 'Location', 'Since', 'Days'],
         ...list.map((r) => [t(L[r.tab]), statusLabel(r), r.uid, r.ownUid ? 'package' : 'lot', (r.farmUids || []).join(' '),
           r.strain, r.farm, r.code, r.license, r.cid, r.lb.toFixed(2), r.wet ? 'wet' : 'dry',
           r.est ? r.est.lb.toFixed(1) : '', estNote(r.est, r.strain), r.startLb.toFixed(2), r.used.map(usedText).join('; '),
-          typeLabel(r), r.location, r.date, days(r) == null ? '' : days(r)])];
+          typeLabel(r), gradeOf(r), r.location, r.date, days(r) == null ? '' : days(r)])];
     const lines = table.map((row) => row.map(cell).join(','));
     const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');

@@ -351,7 +351,7 @@ a submitted form carrying the ref, as for pre-rolls (`runMade` reads
 **Work order inputs** (since 2026-10-22). Edit plan and + Add to queue
 have an **Inputs** list in place of the one Source UID: a row per material
 or package — Material, Metrc tag (optional), grams (optional) — any mix of
-flower, smalls and A / A+ / Normal trim. Saved as `inputs` jsonb on
+flower, smalls and Trim A / Trim. Saved as `inputs` jsonb on
 `preroll_plans` / `preroll_queue_items` (`workOrderInputs` in
 `preroll_queue.js`; `source_uid` keeps the first tag, and an old work order's
 `source_uid` reads as one row). Start batch (and picking the work order in the
@@ -397,8 +397,8 @@ and the customer ID, traced back through Take Down to Wet Intake. A Queue tab
 `set_sourceUid`, which is resolved against the lot list once it loads. "Other — not on the list" is for bucked
 flower brought in from elsewhere: a popup (`otherPopup`) asks for the strain
 and package UID, and the CID is entered by hand. Outputs: the weighing
-worksheet's finished flower, smalls, Normal Trim (`normTrimLb`, category
-`trim`), A+ Trim (`aPlusTrimLb`, `trim_a_plus`) and waste. Finished flower
+worksheet's finished flower, smalls, Trim (`normTrimLb`, category
+`trim`), Trim A (`aPlusTrimLb`, `trim_a_plus`) and waste. Finished flower
 and smalls each get their own new Metrc package tag, which doesn't exist
 until the package is made in Metrc, so the tags aren't on this form: the
 Metrc Queue fills them in after submit (station `metrcTags` — see Metrc
@@ -630,7 +630,7 @@ deleted (`canDelete`). The station options, all handled in `ops_form.html`:
   totals both ways. Built from every form on the station (drafts and
   submitted) with bags on the picked day, with the page you're on using its
   live values. Bags logged before day tabs count on their page's date.
-Its flow is smalls in → finished smalls + shake + waste, and
+Its flow is smalls in → finished smalls + Trim A (`shakeLb`) + waste, and
 its worksheet rows feed the Labor tab the same way Hand Trim's do.
 
 **Pre-Roll Dashboard** (`preroll_dashboard.html`, hub card `preroll_dashboard`
@@ -957,10 +957,29 @@ on an open Hand Trim page: flower, and any smalls, trim and waste; lots with a
 Machine Trim left out), **Flower**, **Unfinished Smalls** (tab `smalls_unf`:
 Hand Trim's smalls, until a Smalls Hand Trim finishes them),
 **Smalls** and **Trim** (each Hand Trim, Machine Trim and Smalls Hand Trim's
-outputs, Bucking's trim, and packages received on a Product Transfer —
+outputs, Bucking's shake, and packages received on a Product Transfer —
 Incoming; trim shows its type — Normal, A+, Sugar, Shake,
-Bucking trim), **Fresh Frozen** (fresh-frozen Wet Intakes and Fresh Frozen
+Bucking shake), **Fresh Frozen** (fresh-frozen Wet Intakes and Fresh Frozen
 forms) and **Pre-Rolls & Pouches**. Each tab shows its packages and pounds.
+
+Since 2026-11-12 trim comes in three grades, from the Bucking & Trimming
+Process Flow (v9), and the Trim tab is sectioned by them, highest first,
+each a folding section with its packages and pounds (and the three on the
+tab's card); the CSV has a Trim Grade column. `TRIM_TIERS` / `trimTier` in
+`raw_stock.js`.
+
+| Grade | Category | Comes from |
+| --- | --- | --- |
+| **Trim A** | `trim_a_plus` (was "A+"; old paper `trim_a` too) | Hand Trim's Trim A, Smalls Hand Trim's Trim A |
+| **Trim** | `trim` (also `sugar_trim`, `trim_b`, mixed / incoming with no kind) | Hand Trim's Trim (was "Normal"), Machine Trim (Mobius) |
+| **Shake** | `shake` | Bucking |
+
+Three outputs changed grade; their field keys stayed so older forms load:
+Bucking's `trimLb` is now Shake, Machine Trim's `machineShakeLb` is now
+Trim, Smalls Hand Trim's `shakeLb` is now Trim A. Each such Raw Inventory row
+keeps its old category as `oldCat`, and a Mixed Trim Package or transfer
+row from before that named the old one still takes it (`catFits`; the same
+in `ops_flow.js`).
 
 **Pre-Rolls & Pouches** (tab `finished`, since 2026-10-29; `finishedGoodsRows`
 in `raw_stock.js`) is finished units waiting to ship to Airway, counted as
@@ -1070,7 +1089,7 @@ and runs, transfers and sales show the form, date and lbs; an outgoing
 transfer shows the customer, invoice #, SO #, PO #, DCC license,
 destination, driver and plate. **Open form ↗** opens the record in the
 Metrc Queue's detail (`metrc.html?id=`) for the stations it covers. Links:
-Wet Intake → Take Down (`matchTakeDowns`) → Bucking lot and Bucking trim
+Wet Intake → Take Down (`matchTakeDowns`) → Bucking lot and Bucking shake
 (`groupOf`) → Hand / Machine Trim outputs → whatever `applyTakers`
 allocated (a Smalls Hand Trim or Mixed Trim Package links to the rows it
 made). Status says where it ended: Taken down, Bucked, Trimmed, Shipped,

@@ -109,8 +109,11 @@ const BIOMASS = {
   smalls_unfinished: { en: 'Unfinished Smalls', es: 'Smalls sin terminar' },
   sugar_trim:      { en: 'Sugar Trim',        es: 'Hoja azucarada' },
   trim:            { en: 'Trim',              es: 'Recorte' },
-  trim_a_plus:     { en: 'Trim (A+)',         es: 'Recorte (A+)' },
-  trim_a:          { en: 'Trim (A)',          es: 'Recorte (A)' },
+  // Three trim grades (Process Flow v9, 2026-11-12): Shake (Bucking), Trim
+  // (Mobius, Hand Trim), Trim A (Hand Trim, Smalls Hand Trim). Trim A is the
+  // category trim_a_plus (was "A+"); trim_a is the old paper forms' A.
+  trim_a_plus:     { en: 'Trim A',            es: 'Recorte A' },
+  trim_a:          { en: 'Trim A (old A)',    es: 'Recorte A (A antiguo)' },
   trim_b:          { en: 'Trim (B)',          es: 'Recorte (B)' },
   shake:           { en: 'Shake',             es: 'Shake' },
   big_leaf:        { en: 'Big Leaf',          es: 'Hoja grande' },
@@ -129,10 +132,9 @@ const TARE_PRESETS = [
 // Categories that are sellable / usable biomass (the rest is waste or an
 // intermediate that gets consumed by the next stage).
 // What a Ground Flower Pouches run (and a pre-roll / pouch work order) can
-// grind: flower, smalls and trim, A or A+.
+// grind: flower, smalls, Trim A or Trim.
 const POUCH_INPUTS = ['flower_a', 'smalls_b', 'trim_a', 'trim_a_plus', 'trim'];
-// Plain "Trim" is Hand Trim's Normal trim — say so next to A and A+.
-const pouchInputLabel = (v) => (v === 'trim' ? { en: 'Trim (Normal)', es: 'Recorte (normal)' } : BIOMASS[v]);
+const pouchInputLabel = (v) => BIOMASS[v];
 const SELLABLE = ['flower_a', 'smalls_b', 'sugar_trim', 'trim', 'trim_a_plus', 'trim_a', 'trim_b', 'shake', 'fresh_frozen'];
 
 const num = (x) => { const n = parseFloat(x); return Number.isFinite(n) ? n : 0; };
@@ -800,16 +802,18 @@ const OPERATIONS_STATIONS = [
         calc: (v) => (v.smalls || []).reduce((a, r) => a + num(r.weightLb), 0),
         l: { en: 'Total Unfinished Smalls (lbs)', es: 'Smalls sin terminar total (lbs)' } },
 
+      // Bucking's leaf is Shake, the lowest of the three trim grades (Shake,
+      // Trim, Trim A). The field keys stay `trim` / `trimLb` so older forms load.
       { k: 'trim', t: 'lineitems', entry: true,
-        l: { en: 'Trim', es: 'Recorte (trim)' },
-        hint: { en: 'Each bag of trim as it’s weighed.', es: 'Cada bolsa de recorte al pesarla.' },
+        l: { en: 'Shake', es: 'Shake' },
+        hint: { en: 'Each bag of shake as it’s weighed.', es: 'Cada bolsa de shake al pesarla.' },
         cols: [
           { k: 'weightLb', t: 'number', l: { en: 'Weight (lbs)', es: 'Peso (lbs)' }, min: 0, step: 0.01, req: true, dp: 2 }
         ],
         totalCol: 'weightLb' },
       { k: 'trimLb', t: 'calc',
         calc: (v) => (v.trim || []).reduce((a, r) => a + num(r.weightLb), 0),
-        l: { en: 'Total Trim (lbs)', es: 'Recorte total (lbs)' } },
+        l: { en: 'Total Shake (lbs)', es: 'Shake total (lbs)' } },
 
       // Close-out: stems, mold and floor waste — weigh two and Calculate
       // fills in the third — then the summary, then Submit. Stems are a
@@ -889,7 +893,7 @@ const OPERATIONS_STATIONS = [
             outputs: [
               { field: 'buckedFlowerLb', category: 'bucked_flower' },
               { field: 'smallsLb', category: 'smalls_unfinished' },
-              { field: 'trimLb', category: 'trim' },
+              { field: 'trimLb', category: 'shake' },
               { field: 'stemLb', category: 'stems' },
               { field: 'moldLb', category: 'waste' },
               { field: 'floorWasteLb', category: 'waste' },
@@ -929,8 +933,10 @@ const OPERATIONS_STATIONS = [
         l: { en: 'Flower — A-Buds (lbs)', es: 'Flor — Buds A (lbs)' } },
       { k: 'smallsBLb', t: 'number', min: 0, step: 0.01,
         l: { en: 'Smalls — B-Buds (lbs)', es: 'Smalls — Buds B (lbs)' } },
+      // The Mobius's leaf is Trim (mid grade); "Machine Shake" until
+      // 2026-11-12. The field key stays so older forms load.
       { k: 'machineShakeLb', t: 'number', min: 0, step: 0.01,
-        l: { en: 'Machine Shake (lbs)', es: 'Shake de máquina (lbs)' } },
+        l: { en: 'Trim (lbs)', es: 'Recorte (lbs)' } },
       { k: 'sugarTrimLb', t: 'number', min: 0, step: 0.01,
         l: { en: 'Sugar Trim (lbs)', es: 'Hoja azucarada (lbs)' } },
       F.waste(),
@@ -948,7 +954,7 @@ const OPERATIONS_STATIONS = [
             outputs: [
               { field: 'flowerALb', category: 'flower_a' },
               { field: 'smallsBLb', category: 'smalls_b' },
-              { field: 'machineShakeLb', category: 'shake' },
+              { field: 'machineShakeLb', category: 'trim' },
               { field: 'sugarTrimLb', category: 'sugar_trim' },
               { field: 'wasteLb', category: 'waste' }
             ] }
@@ -1069,9 +1075,9 @@ const OPERATIONS_STATIONS = [
         hint: { en: 'Smalls pulled off this lot. They’re finished later on Smalls Hand Trim.',
                 es: 'Smalls separados de este lote. Se terminan después en Corte a mano — smalls.' } },
       { k: 'normTrimLb', t: 'number', min: 0, step: 0.01,
-        l: { en: 'Normal Trim (lbs)', es: 'Recorte normal (lbs)' } },
+        l: { en: 'Trim (lbs)', es: 'Recorte (lbs)' } },
       { k: 'aPlusTrimLb', t: 'number', min: 0, step: 0.01,
-        l: { en: 'A+ Trim (lbs)', es: 'Recorte A+ (lbs)' } },
+        l: { en: 'Trim A (lbs)', es: 'Recorte A (lbs)' } },
       F.waste(),
       { k: 'bagCount', t: 'number', min: 0, step: 1, dp: 0,
         l: { en: 'Finished Bag Count', es: 'Conteo de bolsas terminadas' } },
@@ -1095,8 +1101,8 @@ const OPERATIONS_STATIONS = [
     metrcTags: [
       { k: 'newFinishedUid', from: 'finishedFlowerLb', l: { en: 'Finished Flower', es: 'Flor terminada' } },
       { k: 'newSmallsUid', from: 'smallsLb', l: { en: 'Unfinished Smalls', es: 'Smalls sin terminar' } },
-      { k: 'newTrimUid', from: 'normTrimLb', when: () => false, l: { en: 'Normal Trim', es: 'Recorte normal' } },
-      { k: 'newAPlusTrimUid', from: 'aPlusTrimLb', when: () => false, l: { en: 'A+ Trim', es: 'Recorte A+' } },
+      { k: 'newTrimUid', from: 'normTrimLb', when: () => false, l: { en: 'Trim', es: 'Recorte' } },
+      { k: 'newAPlusTrimUid', from: 'aPlusTrimLb', when: () => false, l: { en: 'Trim A', es: 'Recorte A' } },
       { k: 'newSugarTrimUid', from: 'sugarTrimLb', when: () => false, l: { en: 'Sugar Trim', es: 'Recorte azucarado' } }
     ],
     // sugarTrimLb isn't on the form any more (Normal / A+ Trim replaced it),
@@ -1186,8 +1192,10 @@ const OPERATIONS_STATIONS = [
         l: { en: 'End of Run', es: 'Fin de la corrida' },
         hint: { en: 'Fill these in on the last day of the run, then submit.',
                 es: 'Llene esto el último día de la corrida y luego envíe.' } },
+      // What comes off cleaning smalls is Trim A (top grade); "Shake" until
+      // 2026-11-12. The field key stays so older forms load.
       { k: 'shakeLb', t: 'number', min: 0, step: 0.01,
-        l: { en: 'Shake (lbs)', es: 'Shake (lbs)' } },
+        l: { en: 'Trim A (lbs)', es: 'Recorte A (lbs)' } },
       F.waste(),
       ...totalsBlock('startingLb', ['finishedSmallsLb', 'shakeLb', 'wasteLb']),
       { k: 'newFinishedUid', t: 'uid', l: { en: 'New UID — Finished Smalls', es: 'UID nuevo — smalls terminados' },
@@ -1205,14 +1213,14 @@ const OPERATIONS_STATIONS = [
             input: { field: 'startingLb', category: 'smalls_unfinished' },
             outputs: [
               { field: 'finishedSmallsLb', category: 'smalls_b' },
-              { field: 'shakeLb', category: 'shake' },
+              { field: 'shakeLb', category: 'trim_a_plus' },
               { field: 'wasteLb', category: 'waste' }
             ] }
   },
 
   // ── PROCESSING: MIXED TRIM PACKAGE ────────────────────────────────────────
   // Trim isn't packaged per strain: every couple of days the trim on hand
-  // (Hand Trim's Normal / A+, Bucking's trim, …) goes into one "mixed"
+  // (Hand Trim's Trim / Trim A, Bucking's shake, …) goes into one "mixed"
   // package. A row per source package going in; the new package's tag is
   // made in Metrc and entered from the Metrc Queue (`metrcTags`). Raw
   // Inventory takes each row off its source and lists the mixed package
@@ -1233,8 +1241,8 @@ const OPERATIONS_STATIONS = [
       { k: 'packageType', t: 'select', req: true, def: 'trim',
         l: { en: 'New Package Is', es: 'El paquete nuevo es' },
         opts: [
+          { v: 'trim_a_plus', l: { en: 'Trim A (mixed)', es: 'Recorte A (mixto)' } },
           { v: 'trim', l: { en: 'Trim (mixed)', es: 'Recorte (mixto)' } },
-          { v: 'trim_a_plus', l: { en: 'A+ Trim (mixed)', es: 'Recorte A+ (mixto)' } },
           { v: 'sugar_trim', l: { en: 'Sugar Trim (mixed)', es: 'Recorte azucarado (mixto)' } },
           { v: 'shake', l: { en: 'Shake (mixed)', es: 'Shake (mixto)' } }
         ] },
@@ -1248,8 +1256,8 @@ const OPERATIONS_STATIONS = [
           { k: 'trimType', t: 'select', carry: true,
             l: { en: 'Trim', es: 'Recorte' },
             opts: [
-              { v: 'trim', l: { en: 'Normal', es: 'Normal' } },
-              { v: 'trim_a_plus', l: { en: 'A+', es: 'A+' } },
+              { v: 'trim_a_plus', l: { en: 'Trim A', es: 'Recorte A' } },
+              { v: 'trim', l: { en: 'Trim', es: 'Recorte' } },
               { v: 'sugar_trim', l: { en: 'Sugar', es: 'Azucarado' } },
               { v: 'shake', l: { en: 'Shake', es: 'Shake' } }
             ] },
@@ -1801,8 +1809,8 @@ const OPERATIONS_STATIONS = [
           { k: 'trimType', t: 'select', l: { en: 'Trim Type', es: 'Tipo de recorte' },
             opts: [
               { v: '', l: { en: '', es: '' } },
-              { v: 'trim', l: { en: 'Normal', es: 'Normal' } },
-              { v: 'trim_a_plus', l: { en: 'A+', es: 'A+' } },
+              { v: 'trim_a_plus', l: { en: 'Trim A', es: 'Recorte A' } },
+              { v: 'trim', l: { en: 'Trim', es: 'Recorte' } },
               { v: 'sugar_trim', l: { en: 'Sugar', es: 'Azucarado' } },
               { v: 'shake', l: { en: 'Shake', es: 'Shake' } }
             ] },

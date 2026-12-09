@@ -65,7 +65,7 @@
     { k: 'lead', l: { en: 'Flower — 5-day lead', es: 'Flor — 5 días' }, menu: 'Flower · {d}-Day Lead',
       desc: 'Estimated A flower, trimmed to order from bucked and on-stem stock and ready in about {d} days. Final weight confirmed at trim.' },
     { k: 'smalls', l: { en: 'Smalls', es: 'Smalls' }, menu: 'Smalls', desc: 'Small buds, trimmed' },
-    { k: 'trim', l: { en: 'Trim', es: 'Recorte' }, menu: 'Trim & Shake', desc: 'Trim, sugar trim and shake' },
+    { k: 'trim', l: { en: 'Trim', es: 'Recorte' }, menu: 'Trim & Shake', desc: 'Trim A, trim and shake' },
     { k: 'bucked', l: { en: 'Bucked', es: 'Desvarado' }, menu: 'Bucked Flower', desc: 'Bucked off the stem, untrimmed' },
     { k: 'onstem', l: { en: 'On-Stem', es: 'En tallo' }, menu: 'On-Stem', desc: 'Dried on the stem' },
     { k: 'frozen', l: { en: 'Fresh Frozen', es: 'Fresco congelado' }, menu: 'Fresh Frozen', desc: 'Fresh frozen — wet weight' },
@@ -75,16 +75,15 @@
 
   // Price categories: a section, except trim, which is priced by kind.
   const GROUPS = {
-    'trim:trim': { l: { en: 'Trim — Normal', es: 'Recorte — normal' }, menu: 'Trim' },
-    'trim:bucking': { l: { en: 'Bucking trim', es: 'Recorte de desvarado' }, menu: 'Bucking Trim' },
-    'trim:trim_a_plus': { l: { en: 'A+ trim', es: 'Recorte A+' }, menu: 'A+ Trim' },
+    'trim:trim': { l: { en: 'Trim', es: 'Recorte' }, menu: 'Trim' },
+    'trim:trim_a_plus': { l: { en: 'Trim A', es: 'Recorte A' }, menu: 'Trim A' },
     'trim:sugar_trim': { l: { en: 'Sugar trim', es: 'Recorte azucarado' }, menu: 'Sugar Trim' },
     'trim:shake': { l: { en: 'Shake', es: 'Shake' }, menu: 'Shake' }
   };
   const leadDays = () => (Number(s.leadDays) > 0 ? Number(s.leadDays) : 5);
   const secMenu = (x) => x.menu.replace('{d}', leadDays());
   const secDesc = (x) => x.desc.replace('{d}', leadDays());
-  const groupOf = (r) => (r.tab !== 'trim' ? r.tab : r.type === 'tBuck' ? 'trim:bucking' : `trim:${r.cat || 'trim'}`);
+  const groupOf = (r) => (r.tab !== 'trim' ? r.tab : `trim:${r.cat || 'trim'}`);
   const groupLabel = (g) => (GROUPS[g] ? t(GROUPS[g].l) : SECTION[g] ? t(SECTION[g].l) : g.replace(/^trim:/, '').replace(/_/g, ' '));
   const groupMenu = (g) => (GROUPS[g] ? GROUPS[g].menu : SECTION[g] ? secMenu(SECTION[g]) : g.replace(/^trim:/, '').replace(/_/g, ' '));
 

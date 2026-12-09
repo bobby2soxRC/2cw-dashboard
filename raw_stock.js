@@ -18,6 +18,21 @@ const RawStock = (function () {
   // Trim finishes them into Smalls.
   const CAT_TAB = { flower_a: 'flower', smalls_b: 'smalls', smalls_unfinished: 'smalls_unf', trim: 'trim', trim_a_plus: 'trim', trim_a: 'trim', trim_b: 'trim',
                     sugar_trim: 'trim', shake: 'trim', fresh_frozen: 'frozen' };
+  // The Trim tab's three grades, highest first (Process Flow v9): Trim A
+  // (Hand Trim's and Smalls Hand Trim's, category trim_a_plus, and the old
+  // paper A), Trim (Hand Trim's and the Mobius's, sugar, B, mixed or incoming
+  // trim of no kind), Shake (Bucking's). raw_inventory.html sections the tab by it.
+  const TRIM_TIERS = [
+    { k: 'trim_a', l: { en: 'Trim A', es: 'Recorte A' } },
+    { k: 'trim', l: { en: 'Trim', es: 'Recorte' } },
+    { k: 'shake', l: { en: 'Shake', es: 'Shake' } }
+  ];
+  const trimTier = (cat) => (cat === 'shake' ? 'shake' : cat === 'trim_a_plus' || cat === 'trim_a' ? 'trim_a' : 'trim');
+  // Outputs whose grade changed on 2026-11-12 keep the category they had as
+  // `oldCat`, so a Mixed Trim Package or transfer row from before that still
+  // takes them: Bucking's trim (now Shake), Machine Trim's shake (now Trim),
+  // Smalls Hand Trim's shake (now Trim A).
+  const catFits = (r, c) => !r.cat || !c.cat || r.cat === c.cat || (!!r.oldCat && r.oldCat === c.cat);
 
   // Used-up marks: one shared operations_forms row (station_key
   // 'raw_inventory_marks', fixed id). Raw Inventory writes them.
@@ -161,8 +176,8 @@ const RawStock = (function () {
   });
 
   const HAND_OUT = [
-    ['finishedFlowerLb', 'flower_a'], ['smallsLb', 'smalls_unfinished'], ['normTrimLb', 'trim', { en: 'Normal', es: 'Normal' }],
-    ['aPlusTrimLb', 'trim_a_plus', { en: 'A+', es: 'A+' }], ['sugarTrimLb', 'sugar_trim', { en: 'Sugar', es: 'Azucarada' }]];
+    ['finishedFlowerLb', 'flower_a'], ['smallsLb', 'smalls_unfinished'], ['normTrimLb', 'trim', { en: 'Trim', es: 'Recorte' }],
+    ['aPlusTrimLb', 'trim_a_plus', { en: 'Trim A', es: 'Recorte A' }], ['sugarTrimLb', 'sugar_trim', { en: 'Sugar', es: 'Azucarada' }]];
   // Open Hand Trim pages, shaped like submitted records (finished flower from
   // the bags weighed so far).
   const handDrafts = (d) => ((d.tq && d.tq.openTrims) || []).filter((x) => x.fields && x.fields.sourceUid).map((x) => {
@@ -178,12 +193,12 @@ const RawStock = (function () {
     const outputs = (rec, typeKey, list, ownTag, wip) => {
       const lotUid = normUid(rec.sourceUid);
       const o = tr.origin(rec, rec.sourceUid);
-      list.forEach(([field, cat, label]) => {
+      list.forEach(([field, cat, label, oldCat]) => {
         const lb = Number(rec[field]);
         if (!(lb > 0.005)) return;
         const tagged = ownTag && ownTag[field] && rec[ownTag[field]];
         add(CAT_TAB[cat], rec, { key: `${rec.id}:${field}`, uid: tagged ? normUid(tagged) : lotUid, lotUid, ownUid: !!tagged,
-          lb, cat, catLabel: label, type: typeKey, ...(wip ? { wip: true } : {}), ...o });
+          lb, cat, catLabel: label, type: typeKey, ...(oldCat ? { oldCat } : {}), ...(wip ? { wip: true } : {}), ...o });
       });
     };
     d.hand.forEach((r) => outputs(r, 'tHand', HAND_OUT,
@@ -196,11 +211,11 @@ const RawStock = (function () {
     handDrafts(d).forEach((r) => outputs(r, 'tHand', HAND_OUT, null, true));
     d.machine.forEach((r) => outputs(r, 'tMachine', [
       ['flowerALb', 'flower_a'], ['smallsBLb', 'smalls_b'], ['sugarTrimLb', 'sugar_trim', { en: 'Sugar', es: 'Azucarada' }],
-      ['machineShakeLb', 'shake', { en: 'Shake', es: 'Shake' }]]));
+      ['machineShakeLb', 'trim', { en: 'Mobius trim', es: 'Recorte de Mobius' }, 'shake']]));
     d.smallsT.forEach((r) => outputs(r, 'tSmalls', [
-      ['finishedSmallsLb', 'smalls_b', { en: 'Finished', es: 'Terminados' }], ['shakeLb', 'shake', { en: 'Shake', es: 'Shake' }]], { finishedSmallsLb: 'newFinishedUid' }));
+      ['finishedSmallsLb', 'smalls_b', { en: 'Finished', es: 'Terminados' }], ['shakeLb', 'trim_a_plus', { en: 'Smalls Trim A', es: 'Recorte A de smalls' }, 'shake']], { finishedSmallsLb: 'newFinishedUid' }));
     d.bucks.forEach((r) => outputs(r, 'tBuck', [['smallsLb', 'smalls_unfinished', { en: 'Bucking smalls', es: 'Smalls de desvarado' }],
-      ['trimLb', 'trim', { en: 'Bucking trim', es: 'Recorte de desvarado' }]]));
+      ['trimLb', 'shake', { en: 'Bucking shake', es: 'Shake de desvarado' }, 'trim']]));
     // Mixed Trim Packages: one package of many lots' trim, under its new tag
     // (blank until the Metrc Queue fills it in).
     const pkgType = STATION_BY_KEY.trim_package.fields.find((f) => f.k === 'packageType');
@@ -318,7 +333,7 @@ const RawStock = (function () {
       const tab = c.tab || CAT_TAB[c.cat];
       if (!(left > 0) || !tab || !c.uid) return;
       const fits = (r, tb) => r.tab === tb && r.recId !== c.id && r.lb > 0 && (uidTailMatch(r.uid, c.uid) || uidTailMatch(r.lotUid, c.uid)) &&
-        (!r.cat || !c.cat || r.cat === c.cat || tb !== 'trim') && !(c.station === 'smalls_trim' && r.station === 'smalls_trim');
+        (tb !== 'trim' || catFits(r, c)) && !(c.station === 'smalls_trim' && r.station === 'smalls_trim');
       const byDate = (a, b) => a.date.localeCompare(b.date);
       [...out.filter((r) => fits(r, tab)).sort(byDate), ...(ALSO_TAB[tab] ? out.filter((r) => fits(r, ALSO_TAB[tab])).sort(byDate) : [])]
         .forEach((r) => {
@@ -482,6 +497,6 @@ const RawStock = (function () {
     return { d, rows, marks, takeovers, locations, paperIds, handPast, ref };
   }
 
-  return { ADJ_STATION, applyAdjusted, applyLine, CAT_TAB, MARKS_ID, getMarks, LOCATIONS_ID, getLocations, applyLocations, OWN_CIDS, isClientRow, OWNERSHIP_ID, getTakeovers, takeUid, takeoverOf, load, build, tracer, adder, finishedRows, finishedGoodsRows, takersOf, applyTakers };
+  return { TRIM_TIERS, trimTier, ADJ_STATION, applyAdjusted, applyLine, CAT_TAB, MARKS_ID, getMarks, LOCATIONS_ID, getLocations, applyLocations, OWN_CIDS, isClientRow, OWNERSHIP_ID, getTakeovers, takeUid, takeoverOf, load, build, tracer, adder, finishedRows, finishedGoodsRows, takersOf, applyTakers };
 })();
 if (typeof module !== 'undefined') module.exports = RawStock;

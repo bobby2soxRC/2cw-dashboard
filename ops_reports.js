@@ -148,7 +148,7 @@
       wetLb: r2(wet) || null, dryLb: r2(dry) || null, waterPct: wet && dry ? (wet - dry) / wet : null,
       buckInLb: r2(n((st.buck || {}).inputLb)) || null, buckedLb: r2(bucked) || null,
       stemsLb: r2(o('buck', 'stems')) || null, buckWasteLb: r2(o('buck', 'waste')) || null,
-      buckTrimLb: r2(o('buck', 'trim', 'trim_a_plus', 'trim_a', 'trim_b')) || null,
+      buckTrimLb: r2(o('buck', 'shake', 'trim', 'trim_a_plus', 'trim_a', 'trim_b')) || null,
       buckedPct: dry && bucked ? bucked / dry : null,
       trimInLb: r2(trimIn) || null, flowerLb: r2(flower) || null, smallsLb: r2(smalls) || null, trimLb: r2(trim) || null,
       trimWasteLb: r2(trimKeys.reduce((a, k) => a + o(k, 'waste'), 0)) || null,
@@ -173,7 +173,7 @@
     C('uid', 'Lot UID', 'UID del lote', 'uid'), C('strain', 'Strain', 'Variedad'), C('farm', 'Farm', 'Rancho'), C('cid', 'CID', 'CID'),
     C('start', 'In', 'Entró', 'date'), C('wetLb', 'Wet lb', 'Húmedo lb', 'lb'), C('dryLb', 'Dry lb', 'Seco lb', 'lb'),
     C('waterPct', 'Water lost', 'Agua perdida', 'pct'), C('buckedLb', 'Bucked lb', 'Desvarado lb', 'lb'), C('stemsLb', 'Stems lb', 'Tallos lb', 'lb'),
-    C('buckWasteLb', 'Buck waste lb', 'Desecho desv. lb', 'lb'), C('buckTrimLb', 'Buck trim lb', 'Recorte desv. lb', 'lb'),
+    C('buckWasteLb', 'Buck waste lb', 'Desecho desv. lb', 'lb'), C('buckTrimLb', 'Buck shake lb', 'Shake desv. lb', 'lb'),
     C('buckedPct', 'Bucked % of dry', 'Desv. % del seco', 'pct'), C('trimInLb', 'Into trim lb', 'A corte lb', 'lb'),
     C('flowerLb', 'Flower lb', 'Flor lb', 'lb'), C('smallsLb', 'Smalls lb', 'Smalls lb', 'lb'), C('trimLb', 'Trim lb', 'Recorte lb', 'lb'),
     C('trimWasteLb', 'Trim waste lb', 'Desecho corte lb', 'lb'), C('flowerPct', 'Flower % of trim in', 'Flor % de lo cortado', 'pct'),
@@ -215,8 +215,8 @@
         { l: L('Trim', 'Recorte'), v: t.trimLb, t: 'lb' }
       ],
       sections: [{ key: 'lots', title: L('Lots', 'Lotes'), cols: LOT_COLS, rows, total: t }],
-      notes: [OPEN_NOTE, L('Water lost is wet minus dry at Take Down. Bucked % is bucked flower over the dry weight. Trim is normal, A+, sugar trim and shake.',
-                           'Agua perdida es húmedo menos seco en la bajada. Desvarado % es flor desvarada entre el peso seco. Recorte es normal, A+, azucarado y shake.')]
+      notes: [OPEN_NOTE, L('Water lost is wet minus dry at Take Down. Bucked % is bucked flower over the dry weight. Trim is Trim A, Trim, sugar trim and Mobius trim.',
+                           'Agua perdida es húmedo menos seco en la bajada. Desvarado % es flor desvarada entre el peso seco. Recorte es recorte A, recorte, azucarado y de Mobius.')]
     };
   };
 
