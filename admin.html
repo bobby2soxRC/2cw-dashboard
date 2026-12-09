@@ -34,7 +34,7 @@
   .gate-title{font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
   .gate-hint{color:var(--subtext);font-size:.85rem;margin-bottom:1.75rem;line-height:1.5}
   .field-label{display:block;font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem}
-  input[type=password],input[type=text],input[type=tel],input[type=email]{width:100%;background:#0c0d0f;border:1px solid var(--border);color:var(--text);padding:.7rem .85rem;border-radius:8px;font-size:1rem;font-family:'DM Mono',monospace;outline:none}
+  input[type=password],input[type=text],input[type=tel],input[type=email]{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.7rem .85rem;border-radius:8px;font-size:1rem;font-family:'DM Mono',monospace;outline:none}
   input:focus{border-color:var(--gold)}
   .btn{padding:.7rem 1.1rem;border:1px solid var(--border);border-radius:8px;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;cursor:pointer;background:transparent;color:var(--text)}
   .btn-gold{background:var(--gold);color:#000;border-color:var(--gold)}
@@ -83,7 +83,7 @@
   .station-row label{display:flex;align-items:center;gap:5px;color:var(--subtext);font-family:'DM Mono',monospace;font-size:.68rem;text-transform:uppercase}
   .editor-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
   .active-toggle{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-top:2px}
-  .import-log{font-family:'DM Mono',monospace;font-size:.72rem;line-height:1.7;max-height:220px;overflow-y:auto;background:#0c0d0f;border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-top:12px}
+  .import-log{font-family:'DM Mono',monospace;font-size:.72rem;line-height:1.7;max-height:220px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-top:12px}
   .empty-note{color:var(--subtext);font-size:.85rem;padding:24px;text-align:center}
 
   /* top-level panel tabs (Users / Org Chart / Responsibilities) */
@@ -92,8 +92,8 @@
   .top-tabs button.on{background:var(--gold);border-color:var(--gold);color:#000;font-weight:700}
   .view{display:none}
   .view.on{display:block}
-  td input[type=text]{width:100%;background:#0c0d0f;border:1px solid var(--border);color:var(--text);padding:.4rem .55rem;border-radius:6px;font-size:.82rem;font-family:inherit}
-  td select{background:#0c0d0f;border:1px solid var(--border);color:var(--text);padding:.4rem .5rem;border-radius:6px;font-size:.8rem;font-family:inherit}
+  td input[type=text]{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.4rem .55rem;border-radius:6px;font-size:.82rem;font-family:inherit}
+  td select{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.4rem .5rem;border-radius:6px;font-size:.8rem;font-family:inherit}
   td.muted{color:var(--muted);font-size:.78rem}
   .row-saved{color:var(--green);font-size:.7rem;font-family:'DM Mono',monospace;margin-left:6px}
   .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -110,16 +110,16 @@
 
   /* Responsibilities tab */
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-  select{background:#0c0d0f;border:1px solid var(--border);color:var(--text);padding:.55rem .7rem;border-radius:8px;font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none}
+  select{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.55rem .7rem;border-radius:8px;font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none}
   select:focus{border-color:var(--gold)}
-  textarea{width:100%;background:#0c0d0f;border:1px solid var(--border);color:var(--text);padding:.6rem .75rem;border-radius:8px;font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:64px}
+  textarea{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.6rem .75rem;border-radius:8px;font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:64px}
   textarea:focus{border-color:var(--gold)}
   .form-row.full{grid-template-columns:1fr}
   .hint{font-size:.72rem;color:var(--muted);margin:-8px 0 14px}
   .search-wrap{flex:1;min-width:180px}
   .search-wrap input{width:100%}
   .rate-in{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .rate-in input{background:#0c0d0f;border:1px solid var(--border);color:var(--text);padding:.4rem .55rem;border-radius:6px;font-size:.85rem;font-family:'DM Mono',monospace;outline:none}
+  .rate-in input{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.4rem .55rem;border-radius:6px;font-size:.85rem;font-family:'DM Mono',monospace;outline:none}
   .rate-in input[type=number]{width:90px}
   .rate-in input.badge-in{width:80px}
   .rate-hist{font-family:'DM Mono',monospace;font-size:.75rem;color:var(--subtext)}

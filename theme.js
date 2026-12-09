@@ -31,7 +31,7 @@
     '--orange:#c0661c', '--orange2:rgba(192,102,28,.12)', '--yellow:#9a6f0c', '--warn:#b8660a', '--bad:#c62828',
     '--bg2:#ffffff', '--bg3:#f0f2f5', '--bg4:#e6e9ee',
     '--text2:#4b5563', '--text3:#6b7280',
-    '--accent:#9a6f0c', '--accent2:rgba(154,111,12,.13)',
+    '--src-bg:#ffffff', '--accent:#9a6f0c', '--accent2:rgba(154,111,12,.13)',
     'color-scheme:light'
   ].join(';');
 
@@ -49,6 +49,7 @@
     'html[data-theme="light"] .blue .card-label{color:#2a5a80}',
     'html[data-theme="light"] .purple .card-label,html[data-theme="light"] .mendo .card-label{color:#5a3a90}',
     'html[data-theme="light"] .red .card-label{color:#8a3230}',
+    'html[data-theme="light"] .actions{background:rgba(255,255,255,.97)}',
     'html[data-theme="light"] .card{box-shadow:0 1px 3px rgba(0,0,0,.06)}',
     'html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{color-scheme:light}'
   ].join('\n');

@@ -52,11 +52,11 @@
   .status-line b{color:var(--text)}
   .csv-hint{font-size:.72rem;color:var(--subtext);line-height:1.5;margin-bottom:14px}
   .csv-hint code{font-family:'DM Mono',monospace;font-size:.7rem;background:var(--surface2);padding:1px 5px;border-radius:4px}
-  .import-log{font-family:'DM Mono',monospace;font-size:.72rem;line-height:1.7;max-height:220px;overflow-y:auto;background:#0c0d0f;border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:12px 0}
+  .import-log{font-family:'DM Mono',monospace;font-size:.72rem;line-height:1.7;max-height:220px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:12px 0}
   #csv-input{display:none}
 
   select, input[type=text], input[type=date], textarea{
-    background:#0c0d0f;border:1px solid var(--border);color:var(--text);
+    background:var(--bg);border:1px solid var(--border);color:var(--text);
     padding:.55rem .7rem;border-radius:8px;font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none;
   }
   select:focus, input:focus, textarea:focus{border-color:var(--blue)}
@@ -122,7 +122,7 @@
   .form-row.full{grid-template-columns:1fr}
   .form-row select, .form-row input, .form-row textarea{width:100%}
   textarea{resize:vertical;min-height:64px;font-family:'DM Sans',sans-serif}
-  .check-list{max-height:180px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:#0c0d0f}
+  .check-list{max-height:180px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--bg)}
   .check-item{display:block;font-size:.85rem;padding:4px 0;cursor:pointer}
   .check-item input{margin-right:8px}
   .editor-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
@@ -152,7 +152,7 @@
   .resp-pair b{color:var(--text)}
   .resp-notes-wrap{margin-top:8px}
   .resp-notes-wrap label{display:block;font-size:.62rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
-  textarea.notes-field{width:100%;background:#0c0d0f;border:1px solid var(--border);color:var(--text);padding:.5rem .6rem;border-radius:8px;font-size:.8rem;font-family:'DM Sans',sans-serif;resize:vertical;min-height:44px;outline:none}
+  textarea.notes-field{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.5rem .6rem;border-radius:8px;font-size:.8rem;font-family:'DM Sans',sans-serif;resize:vertical;min-height:44px;outline:none}
   textarea.notes-field:focus{border-color:var(--blue)}
   .notes-save-hint{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted);margin-top:4px;min-height:1em}
   .resp-link{display:inline-block;margin-top:8px;font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);text-decoration:none}
