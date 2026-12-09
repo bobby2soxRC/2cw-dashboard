@@ -2595,3 +2595,18 @@ ones are left out), in English and Spanish.
   (writes `dcc_regs.json`, which the page loads), run the test, bump
   `CACHE_VERSION` in `sw.js`. The page footer shows the copy date. Last copy:
   2026-12-03. No SQL.
+## Adobe Inventory (Executive Dashboard)
+
+**Adobe Inventory** tab on `executive.html`: the Raw Materials Inventory
+layout (category cards, search, sortable table, CSV) built from the
+"Inventory_Master_DB" Google Sheet, tab *Inventory* (the most accurate count).
+The sheet is private, so the page reads a snapshot, `data/adobe_inventory.json`
+(fetched from GitHub like the other Executive data). Refresh: download the
+Inventory tab as CSV and run
+`python scripts/adobe_inventory_import.py Inventory.csv`, then commit and push.
+Sheet Item codes → cards are mapped in `AI_TABS` in `executive.html`: FCP
+Drying, FOS On-Stem, BKF Bucked, FLG Flower, SUF Unfinished Smalls, FSM Smalls,
+TRM / TRMA Trim, SHK Shake, BMB Bulk Biomass, FFC Fresh Frozen, PRF1 / PRF5 /
+FWP Pre-Rolls & Pouches (pieces and pounds never added together). Cards show
+Available; On hand, Reserved and In process are in the table. No Est. A Flower
+or History (the sheet has neither). No SQL.

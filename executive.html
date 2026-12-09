@@ -143,6 +143,29 @@
   .score-fill{height:6px;border-radius:3px}
   .score-num{font-family:var(--mono);font-size:13px;font-weight:700;min-width:24px;text-align:right}
   .grow{color:var(--green)}.shrink{color:var(--red)}.flat{color:var(--muted)}
+
+  /* ADOBE INVENTORY */
+  .ai-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+  .ai-tab{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c,var(--border));border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+  .ai-tab:hover{border-color:var(--c)}
+  .ai-tab.on{background:var(--surface2);border-color:var(--c)}
+  .ai-tab .l{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .ai-tab .n{font-size:24px;font-weight:700;line-height:1.1;margin-top:4px;color:var(--c,var(--text));font-variant-numeric:tabular-nums}
+  .ai-tab .s{font-size:11px;color:var(--muted);margin-top:2px}
+  .ai-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  .ai-filters input[type=search],.ai-filters select{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:13px;outline:none;font-family:inherit}
+  .ai-filters input[type=search]{flex:1 1 260px;min-width:0}
+  .ai-filters input:focus,.ai-filters select:focus{border-color:var(--accent)}
+  .ai-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer}
+  .ai-btn:hover{border-color:var(--accent)}
+  .ai-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer}
+  .ai-totals{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12px;color:var(--muted);margin-bottom:12px}
+  .ai-totals b{color:var(--text);font-weight:600}
+  #ai-table th{cursor:pointer;user-select:none}
+  #ai-table th.num,#ai-table td.num{text-align:right}
+  #ai-table tr.grp td{background:var(--surface2);font-weight:600;cursor:pointer;color:var(--text)}
+  #ai-table .neg{color:var(--red)}
+  #ai-table .dim{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -153,6 +176,7 @@
   <div class="nav-tab active" onclick="showPage('sales',this)">Sales</div>
   <div class="nav-tab" onclick="showPage('inventory',this)">Inventory</div>
   <div class="nav-tab" onclick="showPage('leaderboard',this)">Leaderboard</div>
+  <div class="nav-tab" onclick="showPage('adobe',this)">Adobe Inventory</div>
   <div class="nav-right">
     <span class="ref-date" id="ref-date">Loading…</span>
     <button class="refresh-btn" onclick="loadAll()">↻ Refresh</button>
@@ -270,6 +294,23 @@
   </div>
 </div>
 
+<!-- ==================== TAB 4: ADOBE INVENTORY ==================== -->
+<div id="page-adobe" class="page">
+  <div class="page-header">
+    <div class="page-title">Adobe Inventory</div>
+    <div class="page-sub" id="ai-sub"></div>
+  </div>
+  <div class="ai-tabs" id="ai-tabs"></div>
+  <div class="ai-filters">
+    <input type="search" id="ai-q" placeholder="Search UID, strain, batch, property…" oninput="aiQuery=this.value.trim();aiRender()">
+    <select id="ai-prop" onchange="aiProp=this.value;aiRender()"></select>
+    <label class="ai-chk"><input type="checkbox" id="ai-zero" onchange="aiZero=this.checked;aiRender()"> Show zero available</label>
+    <button class="ai-btn" onclick="aiCsv()">⇩ Export CSV</button>
+  </div>
+  <div class="ai-totals" id="ai-totals"></div>
+  <div class="table-wrap"><div class="table-scroll"><table id="ai-table"></table></div></div>
+</div>
+
 <script>
 // ─── CONFIG ────────────────────────────────────────────────────────────────
 const BASE = 'https://raw.githubusercontent.com/bobby2soxRC/2cw-dashboard/main/data/';
@@ -337,6 +378,114 @@ function showPage(id, el) {
   if (el) el.classList.add('active');
 }
 
+
+// ─── ADOBE INVENTORY ───────────────────────────────────────────────────
+// Snapshot of the "Inventory_Master_DB" sheet (data/adobe_inventory.json,
+// made by scripts/adobe_inventory_import.py). Tabs mirror Raw Materials
+// Inventory; the sheet's Item codes are mapped to them here.
+const ADOBE_URL = BASE + 'adobe_inventory.json';
+const AI_TABS = [
+  { k:'drying',    l:'Drying',            c:'#60a5fa', items:['FCP'] },
+  { k:'onstem',    l:'On-Stem',           c:'#f5c518', items:['FOS'] },
+  { k:'bucked',    l:'Bucked',            c:'#a78bfa', items:['BKF'] },
+  { k:'flower',    l:'Flower',            c:'#4ade80', items:['FLG'] },
+  { k:'smalls_unf',l:'Unfinished Smalls', c:'#c0ca33', items:['SUF'] },
+  { k:'smalls',    l:'Smalls',            c:'#8bc34a', items:['FSM'] },
+  { k:'trim',      l:'Trim',              c:'#c48b5a', items:['TRM','TRMA'], group:'item' },
+  { k:'shake',     l:'Shake',             c:'#e57373', items:['SHK'] },
+  { k:'biomass',   l:'Bulk Biomass',      c:'#90a4ae', items:['BMB'] },
+  { k:'frozen',    l:'Fresh Frozen',      c:'#4fc3d9', items:['FFC'] },
+  { k:'finished',  l:'Pre-Rolls & Pouches', c:'#e0864a', items:['PRF1','PRF5','FWP'] }
+];
+const AI_ITEM_NAME = { FCP:'Drying', FOS:'On-Stem', BKF:'Bucked', FLG:'Flower', SUF:'Unfinished smalls', FSM:'Smalls',
+  TRM:'Normal trim', TRMA:'A+ trim', SHK:'Shake', BMB:'Bulk biomass', FFC:'Fresh frozen',
+  PRF1:'Pre-roll 1 g', PRF5:'Pre-roll 5-pack', FWP:'Flower pouch' };
+let aiRows = [], aiUpdated = '', aiTab = 'drying', aiQuery = '', aiProp = '', aiZero = false;
+let aiSort = { k:'available', dir:-1 };
+const aiClosed = new Set();
+const aiEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const aiN = (n, d=2) => (Math.round(n * 10**d) / 10**d).toLocaleString(undefined, { maximumFractionDigits:d });
+const aiTabOf = r => (AI_TABS.find(t => t.items.includes(r.item)) || { k:'other' }).k;
+const aiAll = () => AI_TABS.concat(aiRows.some(r => aiTabOf(r) === 'other') ? [{ k:'other', l:'Other', c:'#7b8099', items:[] }] : []);
+const aiSum = (list, f) => list.reduce((a, r) => a + (+r[f] || 0), 0);
+// units of a list: pounds and pieces are never added together
+const aiAmt = (list, f='available') => {
+  const lb = aiSum(list.filter(r => r.uom !== 'EA'), f), ea = aiSum(list.filter(r => r.uom === 'EA'), f);
+  return [lb ? aiN(lb) + ' lb' : '', ea ? aiN(ea, 0) + ' ea' : ''].filter(Boolean).join(' · ') || '0 lb';
+};
+const aiInScope = r => (!aiProp || (r.property || '—') === aiProp) && (aiZero || r.available > 0.005 || r.onHand > 0.005);
+
+function aiBuild(d) {
+  aiRows = d.rows || [];
+  aiUpdated = d.updated || '';
+  const props = [...new Set(aiRows.map(r => r.property || '—'))].sort();
+  $('ai-prop').innerHTML = '<option value="">All properties</option>' + props.map(p => `<option>${aiEsc(p)}</option>`).join('');
+  const when = aiUpdated ? new Date(aiUpdated).toLocaleString('en-US', { timeZone:'America/Los_Angeles', dateStyle:'medium', timeStyle:'short' }) : 'unknown';
+  $('ai-sub').textContent = `From the Inventory master sheet · snapshot ${when} PT · ${aiRows.length} packages`;
+  aiRender();
+}
+
+function aiRender() {
+  const tabs = aiAll();
+  if (!tabs.some(t => t.k === aiTab)) aiTab = 'drying';
+  $('ai-tabs').innerHTML = tabs.map(t => {
+    const l = aiRows.filter(r => aiTabOf(r) === t.k && aiInScope(r));
+    return `<button class="ai-tab ${t.k === aiTab ? 'on' : ''}" style="--c:${t.c}" onclick="aiTab='${t.k}';aiRender()">
+      <div class="l">${aiEsc(t.l)}</div><div class="n">${aiEsc(aiAmt(l))}</div>
+      <div class="s">${l.length} package${l.length === 1 ? '' : 's'}</div></button>`;
+  }).join('');
+  const tab = tabs.find(t => t.k === aiTab);
+  const q = aiQuery.toLowerCase();
+  const list = aiRows.filter(r => aiTabOf(r) === aiTab && aiInScope(r) &&
+    (!q || [r.uid, r.strain, r.batch, r.property, r.cid, r.item].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => {
+      const x = a[aiSort.k], y = b[aiSort.k];
+      const c = typeof x === 'number' || typeof y === 'number' ? (x || 0) - (y || 0) : String(x || '').localeCompare(String(y || ''), undefined, { numeric:true });
+      return c * aiSort.dir || String(a.strain).localeCompare(b.strain);
+    });
+  $('ai-totals').innerHTML = `<span>Available: <b>${aiEsc(aiAmt(list))}</b></span><span>On hand: <b>${aiEsc(aiAmt(list, 'onHand'))}</b></span>`
+    + (aiSum(list, 'reserved') ? `<span>Reserved: <b>${aiEsc(aiAmt(list, 'reserved'))}</b></span>` : '')
+    + (aiSum(list, 'inProcess') ? `<span>In process: <b>${aiEsc(aiAmt(list, 'inProcess'))}</b></span>` : '');
+  const cols = [['strain','Strain'],['batch','Harvest batch'],['property','Property'],['cid','CID'],['item','Item'],['uid','UID'],
+    ['onHand','On hand',1],['reserved','Reserved',1],['inProcess','In process',1],['available','Available',1],['uom','UOM']];
+  const rowHtml = r => `<tr>${cols.map(([k,, num]) => {
+    const v = r[k];
+    if (num) return `<td class="num ${k === 'available' && v < 0 ? 'neg' : v === 0 ? 'dim' : ''}">${aiN(v)}</td>`;
+    if (k === 'item') return `<td>${aiEsc(AI_ITEM_NAME[v] || v)} <span class="dim">${aiEsc(v)}</span></td>`;
+    if (k === 'batch') return `<td title="${aiEsc(v)}" style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${aiEsc(v)}</td>`;
+    return `<td>${aiEsc(v)}</td>`;
+  }).join('')}</tr>`;
+  let body = '';
+  if (!list.length) body = `<tr><td colspan="${cols.length}" class="dim" style="padding:24px;text-align:center">Nothing on hand here.</td></tr>`;
+  else if (tab && (aiTab === 'drying' || tab.group)) {
+    const gk = tab.group || 'property';
+    const groups = {};
+    list.forEach(r => (groups[r[gk] || '—'] = groups[r[gk] || '—'] || []).push(r));
+    body = Object.entries(groups).sort((a, b) => aiSum(b[1], 'available') - aiSum(a[1], 'available')).map(([g, l]) =>
+      `<tr class="grp" onclick="aiToggle('${aiEsc(g).replace(/'/g, '&#39;')}')"><td colspan="${cols.length}">${aiClosed.has(g) ? '▸' : '▾'} ${aiEsc(gk === 'item' ? (AI_ITEM_NAME[g] || g) : g)} — ${l.length} package${l.length === 1 ? '' : 's'} · ${aiEsc(aiAmt(l))}</td></tr>`
+      + (aiClosed.has(g) ? '' : l.map(rowHtml).join(''))).join('');
+  } else body = list.map(rowHtml).join('');
+  $('ai-table').innerHTML = `<thead><tr>${cols.map(([k, l, num]) =>
+    `<th class="${num ? 'num' : ''}" onclick="aiSortBy('${k}')">${l}${aiSort.k === k ? (aiSort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
+  aiCurrent = list;
+}
+let aiCurrent = [];
+function aiToggle(g) { if (aiClosed.has(g)) aiClosed.delete(g); else aiClosed.add(g); aiRender(); }
+function aiSortBy(k) {
+  aiSort = aiSort.k === k ? { k, dir:-aiSort.dir } : { k, dir:['onHand','reserved','inProcess','available'].includes(k) ? -1 : 1 };
+  aiRender();
+}
+function aiCsv() {
+  const head = ['Category','Item','Strain','Harvest batch','Property','CID','UID','On hand','Reserved','In process','Available','UOM'];
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const lines = [head.map(q).join(',')].concat(aiCurrent.map(r => [aiAll().find(t => t.k === aiTabOf(r)).l, r.item, r.strain, r.batch,
+    r.property, r.cid, r.uid, r.onHand, r.reserved, r.inProcess, r.available, r.uom].map(q).join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' }));
+  a.download = `adobe_inventory_${aiTab}_${new Date().toLocaleDateString('en-CA', { timeZone:'America/Los_Angeles' })}.csv`;
+  a.click();
+}
+
 // ─── LOAD ALL ──────────────────────────────────────────────────────────────
 let salesData = null, invData = null, kssData = null, twocwData = null;
 
@@ -366,6 +515,13 @@ async function loadAll() {
     buildSales(salesData);
     buildInventory(invData);
     buildLeaderboards(kssData, twocwData);
+    try {  // the Adobe view loads on its own: a missing file shouldn't blank the other tabs
+      const aiRes = await fetch(ADOBE_URL + '?t=' + Date.now());
+      if (!aiRes.ok) throw new Error('adobe_inventory.json: HTTP ' + aiRes.status);
+      aiBuild(await aiRes.json());
+    } catch (e) {
+      $('ai-sub').textContent = 'Could not load the Adobe inventory snapshot: ' + e.message;
+    }
   } catch (err) {
     console.error('Data load failed:', err);
     $('global-error').textContent = 'Failed to load live data: ' + err.message;
