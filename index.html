@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/theme.js"></script>
 <script src="/session_share.js"></script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
@@ -67,7 +68,7 @@
       .hub-topbar-actions .logout-btn{padding:.3rem .5rem;letter-spacing:.05em}
       .lang button{padding:.3rem .45rem}
     }
-    .login-lang{position:absolute;top:calc(1rem + env(safe-area-inset-top));right:1.25rem}
+    .login-lang{position:absolute;top:calc(1rem + env(safe-area-inset-top));right:1.25rem;display:flex;gap:.5rem}
     #customize-btn.active{border-color:var(--green);color:var(--green)}
 
     /* ── CUSTOMIZE MODE ── */
@@ -156,7 +157,7 @@
 
 <!-- ── LOGIN SCREEN ── -->
 <div id="login-screen">
-  <div class="lang login-lang" id="login-lang"></div>
+  <div class="login-lang"><div class="lang" id="login-theme"></div><div class="lang" id="login-lang"></div></div>
   <div class="login-wordmark">2CW Productions</div>
   <div class="login-sub" data-i18n="suite">Internal Dashboard Suite</div>
   <div class="login-card">
@@ -188,6 +189,7 @@
   <div class="hub-topbar">
     <div class="hub-user"><div class="user-dot"></div><span id="user-label">—</span></div>
     <div class="hub-topbar-actions">
+      <div class="lang" id="hub-theme"></div>
       <div class="lang" id="hub-lang"></div>
       <button class="logout-btn" id="customize-btn" onclick="toggleCustomize()">Customize</button>
       <a class="logout-btn" href="/admin.html" style="text-decoration:none;display:inline-block" data-i18n="admin">Admin</a>
@@ -286,6 +288,8 @@ function cardText(key, def){
   return { title: (es && es.title) || def.title, desc: (es && es.desc) || def.desc };
 }
 function applyStaticLang(){
+  mountThemeToggle('login-theme');
+  mountThemeToggle('hub-theme');
   mountLangToggle('login-lang');
   mountLangToggle('hub-lang');
   if(!HUB_ES) return;
