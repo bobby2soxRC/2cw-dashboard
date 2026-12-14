@@ -159,6 +159,10 @@
   .ai-filters input:focus,.ai-filters select:focus{border-color:var(--accent)}
   .ai-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer}
   .ai-btn:hover{border-color:var(--accent)}
+  .ai-own{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .ai-own button{background:var(--surface);border:0;border-right:1px solid var(--border);color:var(--muted);padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+  .ai-own button:last-child{border-right:0}
+  .ai-own button.on{background:var(--accent);color:#000}
   .ai-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer}
   .ai-totals{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12px;color:var(--muted);margin-bottom:12px}
   .ai-totals b{color:var(--text);font-weight:600}
@@ -304,6 +308,7 @@
   <div class="ai-tabs" id="ai-tabs"></div>
   <div class="ai-filters">
     <input type="search" id="ai-q" placeholder="Search UID, strain, batch, property…" oninput="aiQuery=this.value.trim();aiRender()">
+    <div class="ai-own" id="ai-own" title="Whose material: 2CW (CID AGP) or outside groups (any other CID)"></div>
     <select id="ai-prop" onchange="aiProp=this.value;aiRender()"></select>
     <label class="ai-chk"><input type="checkbox" id="ai-zero" onchange="aiZero=this.checked;aiRender()"> Show zero available</label>
     <button class="ai-btn" onclick="aiCsv()">⇩ Export CSV</button>
@@ -414,10 +419,30 @@ const aiAmt = (list, f='available') => {
   const lb = aiSum(list.filter(r => r.uom !== 'EA'), f), ea = aiSum(list.filter(r => r.uom === 'EA'), f);
   return [lb ? aiN(lb) + ' lb' : '', ea ? aiN(ea, 0) + ' ea' : ''].filter(Boolean).join(' · ') || '0 lb';
 };
-const aiInScope = r => (!aiProp || (r.property || '—') === aiProp) && (aiZero || r.available > 0.005 || r.onHand > 0.005);
+// Whose material a row is, like Raw Inventory's 2CW / Client switch: a CID
+// decides (AGP is 2CW, any other CID an outside group). Rows with no CID go by
+// property: blank, AGP, or a property the sheet also shows under CID AGP is
+// 2CW's; any other property code is an outside group's.
+let aiOwn = 'all';
+const AI_OWN_CIDS = ['AGP'];
+let aiOwnProps = new Set(['AGP']);
+const aiIsOutside = r => {
+  const cid = String(r.cid || '').trim().toUpperCase();
+  if (cid) return !AI_OWN_CIDS.includes(cid);
+  const p = String(r.property || '').trim();
+  return !!p && !aiOwnProps.has(p);
+};
+const aiOwnOk = r => aiOwn === 'all' || (aiOwn === 'outside') === aiIsOutside(r);
+const aiInScope = r => aiOwnOk(r) && (!aiProp || (r.property || '—') === aiProp) && (aiZero || r.available > 0.005 || r.onHand > 0.005);
+function aiOwnDraw() {
+  const n = f => aiRows.filter(r => (aiZero || r.available > 0.005 || r.onHand > 0.005) && f(r)).length;
+  const opts = [['all', 'All', n(() => true)], ['outside', 'Outside groups', n(aiIsOutside)], ['2cw', '2CW (AGP)', n(r => !aiIsOutside(r))]];
+  $('ai-own').innerHTML = opts.map(([k, l, c]) => `<button type="button" class="${k === aiOwn ? 'on' : ''}" onclick="aiOwn='${k}';aiRender()">${l} · ${c}</button>`).join('');
+}
 
 function aiBuild(d) {
   aiRows = d.rows || [];
+  aiOwnProps = new Set(['AGP', ...aiRows.filter(r => AI_OWN_CIDS.includes(String(r.cid || '').toUpperCase()) && r.property).map(r => r.property)]);
   aiUpdated = d.updated || '';
   const props = [...new Set(aiRows.map(r => r.property || '—'))].sort();
   $('ai-prop').innerHTML = '<option value="">All properties</option>' + props.map(p => `<option>${aiEsc(p)}</option>`).join('');
@@ -427,6 +452,7 @@ function aiBuild(d) {
 }
 
 function aiRender() {
+  aiOwnDraw();
   const tabs = aiAll();
   if (!tabs.some(t => t.k === aiTab)) aiTab = 'drying';
   $('ai-tabs').innerHTML = tabs.map(t => {

@@ -2629,3 +2629,9 @@ TRM / TRMA Trim, SHK Shake, BMB Bulk Biomass, FFC Fresh Frozen, PRF1 / PRF5 /
 FWP Pre-Rolls & Pouches (pieces and pounds never added together). Cards show
 Available; On hand, Reserved and In process are in the table. No Est. A Flower
 or History (the sheet has neither). No SQL.
+
+An **All / Outside groups / 2CW (AGP)** switch (`aiOwn`, `aiIsOutside`) works like Raw
+Inventory's 2CW / Client one: a CID decides (AGP = 2CW, any other CID = outside
+group); a row with no CID goes by property: blank, AGP, or a property the sheet
+also shows under CID AGP is 2CW's, any other property code is outside. The cards,
+totals and CSV follow it.
