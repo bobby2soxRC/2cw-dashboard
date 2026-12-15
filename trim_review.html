@@ -356,7 +356,7 @@
       msg.style.display = 'flex'; msg.textContent = tr('Cargando imagen… / Loading image…');
       try {
         if (!imgUrls[im.id]) {
-          const res = await fetch('/api/trim-image/' + im.id, { headers: { 'x-2cw-pin': PIN } });
+          const res = await fetch('/.netlify/functions/trim-image?id=' + encodeURIComponent(im.id), { headers: { 'x-2cw-pin': PIN } });
           if (!res.ok) throw new Error(await res.text());
           imgUrls[im.id] = URL.createObjectURL(await res.blob());
         }

@@ -12,7 +12,9 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'GET') return text(405, 'Method not allowed');
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return text(500, 'Server missing Supabase configuration');
   const pin = String((event.headers || {})['x-2cw-pin'] || '').trim();
-  const id = String((event.queryStringParameters || {}).id || '');
+  // ?id= (direct call, or the /api/trim-image/:id redirect); falls back to the last path segment.
+  let id = String((event.queryStringParameters || {}).id || '');
+  if (!/^[0-9a-f-]{36}$/i.test(id)) id = String(event.path || '').split('/').filter(Boolean).pop() || id;
   if (!pin) return text(401, 'Not logged in');
   if (!/^[0-9a-f-]{36}$/i.test(id)) return text(400, 'Invalid image id');
   try {
