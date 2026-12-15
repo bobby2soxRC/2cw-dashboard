@@ -47,3 +47,18 @@ The Drive file id is the part of the file's link between `/d/` and `/view`.
 ## Notes
 - WO number isn't a field on the form; the list reads it from "WO ####" in the form notes (blank if absent).
 - Pay periods are two weeks, anchored on Monday 2026-12-14.
+
+## Needs re-review flag (for the Adobe Paperwork bot)
+`trim_form_reviews.needs_rereview` (+ `rereview_reason`, `rereview_at`), migration
+`20261215b_trim_rereview_flag.sql`. The bot raises it when a page arrives for a form that
+was already reviewed / approved:
+
+    insert into trim_form_reviews (form_id, needs_rereview, rereview_reason, rereview_at)
+    values ('<form id>', true, 'page 3 added', now())
+    on conflict (form_id) do update
+      set needs_rereview = true, rereview_reason = excluded.rereview_reason, rereview_at = now();
+
+(only those three columns; never review_status). The list shows a "Re-review" badge and keeps the
+form in the default view even if approved. An approved form can't be approved again while flagged;
+Lupita's next Submit review clears it (a manager un-approves first if it was approved), or
+anyone with access can Dismiss it.

@@ -39,7 +39,7 @@
     #list tbody tr{cursor:pointer} #list tbody tr:hover{background:var(--surface2)}
     .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-family:'DM Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--border)}
     .pill.not_reviewed{color:var(--red);border-color:var(--red)} .pill.reviewed{color:var(--gold);border-color:var(--gold)} .pill.approved{color:var(--green);border-color:var(--green)}
-    .pill.draft{color:var(--muted)} .pill.submitted{color:var(--blue);border-color:var(--blue)}
+    .pill.rereview{color:var(--purple);border-color:var(--purple)} .pill.draft{color:var(--muted)} .pill.submitted{color:var(--blue);border-color:var(--blue)}
     .empty{padding:40px;text-align:center;color:var(--muted)}
     /* review screen */
     .rv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
@@ -128,13 +128,14 @@
   }
   function drawList() {
     const periods = [...new Set(forms.map((f) => periodOf(f.date)).filter(Boolean))].sort().reverse();
-    const rows = forms.filter((f) => (fStatus === 'all' || (fStatus === 'open' ? f.review !== 'approved' : f.review === fStatus)) && (!fPeriod || periodOf(f.date) === fPeriod));
+    const rows = forms.filter((f) => (fStatus === 'all' || (fStatus === 'open' ? (f.review !== 'approved' || f.rereview) : fStatus === 'rereview' ? f.rereview : f.review === fStatus)) && (!fPeriod || periodOf(f.date) === fPeriod));
     app.innerHTML = `
       <div class="title">Revisión de formularios / Form Review</div>
       <div class="sub">Corte a mano y máquina · Hand &amp; machine trim</div>
       <div class="bar">
         <select id="fs" aria-label="Estado">
           <option value="open">No aprobados / Not approved</option>
+          <option value="rereview">Revisar de nuevo / Needs re-review</option>
           <option value="not_reviewed">No revisados / Not reviewed</option>
           <option value="reviewed">Revisados / Reviewed</option>
           <option value="approved">Aprobados / Approved</option>
@@ -149,7 +150,7 @@
         ${rows.map((f) => `<tr data-id="${esc(f.id)}"><td>${esc(f.date)}</td><td>${esc(f.strain)}</td><td>${esc(f.wo)}</td><td>${esc(f.uid6)}</td>
           <td class="num">${f.pages || '<span style="color:var(--red)">0</span>'}</td><td class="num">${f.bags}</td><td class="num">${fmt(f.lb, 2)}</td><td class="num">${f.corrections || ''}</td>
           <td><span class="pill ${f.formStatus}">${f.formStatus === 'draft' ? 'borrador / draft' : 'enviado / submitted'}</span></td>
-          <td><span class="pill ${f.review}">${STATUS[f.review]}</span></td></tr>`).join('') || ''}
+          <td><span class="pill ${f.review}">${STATUS[f.review]}</span>${f.rereview ? ' <span class="pill rereview">Revisar de nuevo / Re-review</span>' : ''}</td></tr>`).join('') || ''}
         </tbody></table>${rows.length ? '' : '<div class="empty">Nada aquí / Nothing here</div>'}</div>`;
     document.getElementById('fs').value = fStatus; document.getElementById('fp').value = fPeriod;
     document.getElementById('fs').onchange = (e) => { fStatus = e.target.value; drawList(); };
@@ -217,6 +218,7 @@
         <span><span class="pill ${f.status}">${f.status === 'draft' ? 'borrador / draft' : 'enviado / submitted'}</span></span>
         <span><span class="pill ${rv.review_status}" id="stpill">${STATUS[rv.review_status]}</span></span>
         ${rv.reviewed_by ? `<span>Revisó / Reviewed by <b>${esc(rv.reviewed_by)}</b></span>` : ''}${rv.approved_by ? `<span>Aprobó / Approved by <b>${esc(rv.approved_by)}</b></span>` : ''}</div>
+      ${rv.needs_rereview ? `<div class="banner" style="border-color:var(--purple);color:var(--purple)">Revisar de nuevo / Needs re-review: ${esc(rv.rereview_reason || 'se agregó una página / a page was added')} <button class="btn" id="dismiss" style="margin-left:10px">Descartar / Dismiss</button></div>` : ''}
       ${ro ? '<div class="banner">Aprobado: solo lectura. / Approved: read-only.</div>' : ''}
       <div class="rv">
         <div>
@@ -267,6 +269,7 @@
       };
     });
     document.getElementById('submit').onclick = submitReview;
+    const dm = document.getElementById('dismiss'); if (dm) dm.onclick = async () => { try { await api({ action: 'dismiss_rereview', id: D.form.id }); await openForm(D.form.id); } catch (e) { setMsg(e.message, true); } };
     const ap = document.getElementById('appr'); if (ap) ap.onchange = () => toggleApprove(ap);
     setupViewer();
   }

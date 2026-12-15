@@ -62,6 +62,15 @@ const call = async (pin, b) => { const r = await handler({ httpMethod: 'POST', b
   assert.strictEqual((await call('2222', { action: 'approve', id: F1, approved: true })).review.review_status, 'approved');
   assert.strictEqual((await call('1111', { action: 'save', id: F1, corrections: [] })).s, 409, 'read-only once approved');
   assert.strictEqual((await call('2222', { action: 'approve', id: F1, approved: false })).review.review_status, 'reviewed');
+  // bot raises the re-review flag (direct upsert, as the bot does)
+  db.trim_form_reviews.find((r) => r.form_id === F1).needs_rereview = true;
+  db.trim_form_reviews.find((r) => r.form_id === F1).rereview_reason = 'page 3 added';
+  l = await call('1111', { action: 'list' }); assert.strictEqual(l.forms[0].rereview, true);
+  assert.strictEqual((await call('2222', { action: 'approve', id: F1, approved: true })).s, 409, 'flagged form cannot be approved');
+  await call('1111', { action: 'save', id: F1, submit: true, corrections: [] });
+  assert.strictEqual(db.trim_form_reviews[0].needs_rereview, false, 'new review clears the flag');
+  db.trim_form_reviews[0].needs_rereview = true;
+  assert.strictEqual((await call('1111', { action: 'dismiss_rereview', id: F1 })).review.needs_rereview, false);
   // csv import
   const imp = await call('2222', { action: 'import_images', rows: [{ form_id: F1, drive_file_id: 'abcdefghijklmnop', page_label: 'TR-1214-35-p1', page_order: '1' }, { form_id: F2, drive_file_id: 'abcdefghijklmnop' }] });
   assert.strictEqual(imp.imported, 1); assert.strictEqual(imp.errors.length, 1);

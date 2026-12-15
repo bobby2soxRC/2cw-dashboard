@@ -8,6 +8,7 @@
 //        writes corrected values into the form's bag rows (fields.weights[], row.corrected
 //        marks them), logs each in trim_form_corrections, and with submit sets 'reviewed'.
 // POST {pin, action: 'approve', id, approved: true|false}   (manager only)
+// POST {pin, action: 'dismiss_rereview', id}   clears a "needs re-review" flag the bot raised in error
 // POST {pin, action: 'import_images', rows:[{form_id, drive_file_id, page_label, page_order}]}
 // Only hand_trim forms (never smalls_trim, never bucking).
 const { supaFetch, userForPin } = require('../lib/trim_auth.js');
@@ -62,7 +63,7 @@ exports.handler = async (event) => {
     if (action === 'list') {
       const [forms, reviews, corr, imgs] = await Promise.all([
         getJson(`operations_forms?station_key=eq.${STATION}&select=id,status,work_date,strain,fields&order=work_date.desc,created_at.desc`),
-        getJson('trim_form_reviews?select=form_id,review_status,reviewed_by,reviewed_at,approved_by,approved_at'),
+        getJson('trim_form_reviews?select=form_id,review_status,reviewed_by,reviewed_at,approved_by,approved_at,needs_rereview'),
         getJson('trim_form_corrections?select=form_id,bag_row_key,field'),
         getJson('trim_form_images?select=form_id')
       ]);
@@ -76,7 +77,7 @@ exports.handler = async (event) => {
         return { id: f.id, date: f.work_date, strain: f.strain || f.fields.strain || '', wo: woFrom(f.fields || {}),
           uid6: String((f.fields || {}).sourceUid || '').slice(-6), pages: ic.get(f.id) || 0, bags: rows.length,
           lb: grams / G_PER_LB, corrections: (cc.get(f.id) || new Set()).size, formStatus: f.status,
-          review: r ? r.review_status : 'not_reviewed', reviewedBy: r && r.reviewed_by, approvedBy: r && r.approved_by };
+          review: r ? r.review_status : 'not_reviewed', rereview: !!(r && r.needs_rereview), reviewedBy: r && r.reviewed_by, approvedBy: r && r.approved_by };
       });
       return json(200, { ok: true, forms: out, me });
     }
@@ -165,7 +166,8 @@ exports.handler = async (event) => {
       const note = typeof body.note === 'string' ? body.note.trim().slice(0, 2000) : review.note;
       const next = { form_id: id, review_status: body.submit ? 'reviewed' : review.review_status, note: note || null,
         reviewed_by: body.submit ? user.name : review.reviewed_by || null, reviewed_at: body.submit ? now : review.reviewed_at || null,
-        approved_by: null, approved_at: null };
+        approved_by: null, approved_at: null,
+        ...(body.submit ? { needs_rereview: false, rereview_reason: null, rereview_at: null } : {}) };
       const up = await supaFetch('trim_form_reviews?on_conflict=form_id', { method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify(next) });
       if (!up.ok) throw new Error(`review save failed: ${up.status} ${await up.text()}`);
@@ -176,11 +178,19 @@ exports.handler = async (event) => {
       if (!user.canApprove) return json(403, { ok: false, error: 'Only a manager can approve.' });
       const now = new Date().toISOString();
       let next;
+      if (body.approved && review.needs_rereview) return json(409, { ok: false, error: 'This form needs a new review first (a page was added). Submit the review, then approve.' });
       if (body.approved) next = { ...review, review_status: 'approved', approved_by: user.name, approved_at: now };
       else { if (review.review_status !== 'approved') return json(200, { ok: true, review }); next = { ...review, review_status: 'reviewed', approved_by: null, approved_at: null }; }
       const up = await supaFetch('trim_form_reviews?on_conflict=form_id', { method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify(next) });
       if (!up.ok) throw new Error(`approve failed: ${up.status} ${await up.text()}`);
+      return json(200, { ok: true, review: (await up.json())[0] });
+    }
+    if (action === 'dismiss_rereview') {
+      const up = await supaFetch('trim_form_reviews?on_conflict=form_id', { method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify({ ...review, needs_rereview: false, rereview_reason: null, rereview_at: null }) });
+      if (!up.ok) throw new Error(`dismiss failed: ${up.status} ${await up.text()}`);
       return json(200, { ok: true, review: (await up.json())[0] });
     }
     return json(400, { ok: false, error: 'Unknown action' });
