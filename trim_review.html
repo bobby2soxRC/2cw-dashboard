@@ -20,7 +20,9 @@
     .hdr{min-height:calc(54px + env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;padding-top:env(safe-area-inset-top);gap:12px;position:sticky;top:0;z-index:30}
     .hdr a{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--subtext);text-decoration:none;white-space:nowrap}
     .hdr-div{width:1px;height:18px;background:var(--border)}
-    .hdr-brand{font-family:'DM Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green);flex:1}
+    .hdr-brand{font-family:'DM Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hdr{gap:8px;padding-left:10px;padding-right:10px}
+    .hdr .lang button{padding:8px 9px}
     main{padding:20px 16px 80px;max-width:1700px;margin:0 auto}
     .title{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,42px);letter-spacing:.04em;line-height:1}
     .sub{margin-top:4px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
@@ -29,6 +31,12 @@
     select,input[type=text],input[type=number],textarea{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.6rem .8rem;min-height:44px;outline:none}
     select:focus,input:focus,textarea:focus{border-color:var(--blue)}
     .btn{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.6rem 1rem;min-height:44px;cursor:pointer;font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+    .btn{color:var(--text);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    a.btn:visited{color:var(--text)}
+    .lang{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:0 0 auto}
+    .lang button{background:transparent;border:none;color:var(--subtext);font-family:'DM Mono',monospace;font-size:12px;font-weight:600;padding:8px 12px;cursor:pointer;min-height:36px}
+    .lang button.on{background:var(--blue);color:#000}
+    html[data-theme=light] .lang button.on{color:#fff}
     .btn.pri{background:var(--green);border-color:var(--green);color:#000;font-weight:700}
     .btn:disabled{opacity:.45;cursor:default}
     .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
@@ -79,7 +87,9 @@
 <header class="hdr">
   <a href="/index.html" id="back">← Hub</a>
   <div class="hdr-div"></div>
-  <div class="hdr-brand">Revisión de recorte · Trim Review</div>
+  <div class="hdr-brand" id="brand">Revisión de recorte · Trim Review</div>
+  <div class="lang" id="themeToggle"></div>
+  <div class="lang" id="lang"></div>
 </header>
 <main id="app"></main>
 
@@ -97,6 +107,27 @@
   const PIN = sessionStorage.getItem('2cw_pin') || '';
   const app = document.getElementById('app');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Language: shared with the rest of the app ('2cw_lang'). Strings are written "Español / English"
+  // and tr() keeps one side, so switching is instant (no reload, nothing typed is lost).
+  const LANG = { v: (function(){ try { const s = localStorage.getItem('2cw_lang'); return s ? s : ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'); } catch (e) { return 'en'; } })() };
+  const PH = [['Gafete<br>Badge','Gafete','Badge'],['Gramos<br>Grams','Gramos','Grams'],['Día<br>Day','Día','Day'],['Fecha<br>Date','Fecha','Date'],['Variedad<br>Strain','Variedad','Strain'],['OT<br>WO','OT','WO'],
+    ['Págs<br>Pages','Págs','Pages'],['Bolsas<br>Bags','Bolsas','Bags'],['Correc.<br>Corrections','Correc.','Corrections'],['Formulario<br>Form','Formulario','Form'],['Revisión<br>Review','Revisión','Review'],
+    ['Corregido / Corrected<br>Gafete / Badge','Corregido<br>Gafete','Corrected<br>Badge'],['Corregido / Corrected<br>Gramos / Grams','Corregido<br>Gramos','Corrected<br>Grams'],
+    ['(gerente / manager)','(gerente)','(manager)'],['Metrc UID<br>(last 6)','UID de Metrc<br>(últimos 6)','Metrc UID<br>(last 6)']];
+  [...s0()].forEach((x) => PH.push([x[0] + ' / ' + x[1], x[0], x[1]]));
+  function s0() { return [
+    ['Importar páginas','Import pages'],['Importar páginas CSV','Import pages CSV'],['Importar','Import'],['Cerrar','Close'],['No revisado','Not reviewed'],['Revisado','Reviewed'],['Aprobado','Approved'],
+    ['Revisión de formularios','Form Review'],['Cargando…','Loading…'],['No aprobados','Not approved'],['Revisar de nuevo','Needs re-review'],['No revisados','Not reviewed'],['Revisados','Reviewed'],
+    ['Aprobados','Approved'],['Todos','All'],['Todos los periodos','All pay periods'],['borrador','draft'],['enviado','submitted'],['Revisar de nuevo','Re-review'],['Nada aquí','Nothing here'],
+    ['Elija un archivo','Choose a file'],['Importadas','Imported'],['← Lista','← List'],['Revisó','Reviewed by'],['Aprobó','Approved by'],['se agregó una página','a page was added'],
+    ['Aprobado: solo lectura.','Approved: read-only.'],['Gafete desconocido','Unknown badge'],['era','was'],['Inicio','Start'],['Recorte','Trim'],['Recorte A','Trim A'],['Desecho','Waste'],
+    ['Notas del formulario','Form notes'],['Nota (opcional)','Note (optional)'],['Enviar revisión','Submit review'],['Bolsas','Bags'],['Gramos','Grams'],['Libras','Lb'],['Guardando…','Saving…'],
+    ['Guardado','Saved'],['Primero envíe la revisión.','Submit the review first.'],['¿Quitar la aprobación?','Un-approve this form?'],['Sin imágenes todavía','No page images linked yet'],
+    ['Cargando imagen…','Loading image…'],['Imagen no válida','Bad image'],['No se pudo cargar','Could not load'],['Descartar','Dismiss'],['Aprobado','Approved'],
+    ['Cargando…','Loading…']]; }
+  PH.push(['← Lista / List','← Lista','← List']);
+  const localize = () => { app.innerHTML = tr(app.innerHTML); };
+  const tr = (str) => { let o = String(str); PH.forEach(([f, es, en]) => { if (o.indexOf(f) >= 0) o = o.split(f).join(LANG.v === 'es' ? es : en); }); return o; };
   const G = 454;
   const badgeKey = (v) => { const s = String(v == null ? '' : v).trim(); return /^\d+$/.test(s) ? s.replace(/^0+(?=.)/, '') : s; };
   const fmt = (n, d) => (n == null || n === '' || !isFinite(n)) ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -122,7 +153,7 @@
   let forms = [], me = {}, fStatus = 'open', fPeriod = '';
   async function showList() {
     history.replaceState(null, '', location.pathname);
-    app.innerHTML = '<div class="title">Revisión de formularios / Form Review</div><div class="sub">Corte a mano y máquina · Hand &amp; machine trim</div><div class="empty">Cargando… / Loading…</div>';
+    app.innerHTML = '<div class="title">Revisión de formularios / Form Review</div><div class="sub">Corte a mano y máquina · Hand &amp; machine trim</div><div class="empty">Cargando… / Loading…</div>'; localize();
     try { const j = await api({ action: 'list' }); forms = j.forms; me = j.me; } catch (e) { app.innerHTML = '<div class="err">' + esc(e.message) + '</div>'; return; }
     drawList();
   }
@@ -152,6 +183,7 @@
           <td><span class="pill ${f.formStatus}">${f.formStatus === 'draft' ? 'borrador / draft' : 'enviado / submitted'}</span></td>
           <td><span class="pill ${f.review}">${STATUS[f.review]}</span>${f.rereview ? ' <span class="pill rereview">Revisar de nuevo / Re-review</span>' : ''}</td></tr>`).join('') || ''}
         </tbody></table>${rows.length ? '' : '<div class="empty">Nada aquí / Nothing here</div>'}</div>`;
+    localize();
     document.getElementById('fs').value = fStatus; document.getElementById('fp').value = fPeriod;
     document.getElementById('fs').onchange = (e) => { fStatus = e.target.value; drawList(); };
     document.getElementById('fp').onchange = (e) => { fPeriod = e.target.value; drawList(); };
@@ -176,11 +208,11 @@
   document.getElementById('impx').onclick = () => document.getElementById('imp').close();
   document.getElementById('impgo').onclick = async () => {
     const res = document.getElementById('impres'), file = document.getElementById('impfile').files[0];
-    if (!file) { res.textContent = 'Elija un archivo / Choose a file'; return; }
+    if (!file) { res.textContent = tr('Elija un archivo / Choose a file'); return; }
     const rows = parseCsv(await file.text());
     if (rows.length && /form_id/i.test(rows[0][0])) rows.shift();
     const payload = rows.map((r) => ({ form_id: (r[0] || '').trim(), drive_file_id: (r[1] || '').trim(), page_label: (r[2] || '').trim(), page_order: (r[3] || '').trim() }));
-    try { const j = await api({ action: 'import_images', rows: payload }); res.textContent = `Importadas / Imported: ${j.imported}` + (j.errors.length ? ' · ' + j.errors.slice(0, 5).join('; ') : ''); showList(); }
+    try { const j = await api({ action: 'import_images', rows: payload }); res.textContent = tr('Importadas / Imported') + `: ${j.imported}` + (j.errors.length ? ' · ' + j.errors.slice(0, 5).join('; ') : ''); showList(); }
     catch (e) { res.textContent = e.message; }
   };
 
@@ -189,8 +221,8 @@
 
   async function openForm(id) {
     history.replaceState(null, '', '?id=' + encodeURIComponent(id));
-    app.innerHTML = '<div class="empty">Cargando… / Loading…</div>';
-    try { D = await api({ action: 'get', id }); } catch (e) { app.innerHTML = '<a href="" class="btn" onclick="return false" id="bk">← Lista / List</a><div class="err">' + esc(e.message) + '</div>'; document.getElementById('bk').onclick = showList; return; }
+    app.innerHTML = '<div class="empty">Cargando… / Loading…</div>'; localize();
+    try { D = await api({ action: 'get', id }); } catch (e) { app.innerHTML = '<a href="" class="btn" onclick="return false" id="bk">← Lista / List</a><div class="err">' + esc(e.message) + '</div>'; localize(); document.getElementById('bk').onclick = showList; return; }
     pend = {}; page = 0; Object.values(imgUrls).forEach((u) => URL.revokeObjectURL(u)); imgUrls = {};
     drawReview();
   }
@@ -256,6 +288,7 @@
           <div class="vstage" id="stage"><div class="vmsg" id="vmsg"></div></div>
         </div>
       </div>`;
+    localize();
     document.getElementById('bk').onclick = (e) => { e.preventDefault(); showList(); };
     drawTotals();
     app.querySelectorAll('.bags input').forEach((inp) => {
@@ -275,9 +308,9 @@
   }
   function drawTotals() {
     const t = totals();
-    document.getElementById('tot').innerHTML = `<div><span>Bolsas / Bags</span><b>${t.bags}</b></div><div><span>Gramos / Grams</span><b>${fmt(t.g, 0)}</b></div><div><span>Libras / Lb</span><b>${fmt(t.lb, 2)}</b></div>`;
+    document.getElementById('tot').innerHTML = tr(`<div><span>Bolsas / Bags</span><b>${t.bags}</b></div><div><span>Gramos / Grams</span><b>${fmt(t.g, 0)}</b></div><div><span>Libras / Lb</span><b>${fmt(t.lb, 2)}</b></div>`);
   }
-  function setMsg(t, bad) { const m = document.getElementById('msg'); if (m) { m.textContent = t; m.style.color = bad ? 'var(--red)' : 'var(--green)'; } }
+  function setMsg(t, bad) { const m = document.getElementById('msg'); if (m) { m.textContent = tr(t); m.style.color = bad ? 'var(--red)' : 'var(--green)'; } }
 
   async function submitReview() {
     const corrections = [];
@@ -292,7 +325,7 @@
   async function toggleApprove(box) {
     const want = box.checked;
     if (want && Object.keys(pend).length) { box.checked = false; setMsg('Primero envíe la revisión. / Submit the review first.', true); return; }
-    if (!want && !confirm('¿Quitar la aprobación? / Un-approve this form?')) { box.checked = true; return; }
+    if (!want && !confirm(tr('¿Quitar la aprobación? / Un-approve this form?'))) { box.checked = true; return; }
     try { await api({ action: 'approve', id: D.form.id, approved: want }); await openForm(D.form.id); }
     catch (e) { box.checked = !want; setMsg(e.message, true); }
   }
@@ -318,9 +351,9 @@
     async function load() {
       if (img) { img.remove(); img = null; }
       lbl.textContent = imgs.length ? `${esc(imgs[page].page_label || 'p' + (page + 1))}  (${page + 1}/${imgs.length})` : '';
-      if (!imgs.length) { msg.style.display = 'flex'; msg.innerHTML = 'Sin imágenes todavía / No page images linked yet'; return; }
+      if (!imgs.length) { msg.style.display = 'flex'; msg.innerHTML = tr('Sin imágenes todavía / No page images linked yet'); return; }
       const im = imgs[page];
-      msg.style.display = 'flex'; msg.textContent = 'Cargando imagen… / Loading image…';
+      msg.style.display = 'flex'; msg.textContent = tr('Cargando imagen… / Loading image…');
       try {
         if (!imgUrls[im.id]) {
           const res = await fetch('/api/trim-image/' + im.id, { headers: { 'x-2cw-pin': PIN } });
@@ -328,10 +361,10 @@
           imgUrls[im.id] = URL.createObjectURL(await res.blob());
         }
         const el = new Image(); el.draggable = false;
-        await new Promise((ok, no) => { el.onload = ok; el.onerror = () => no(new Error('Imagen no válida / Bad image')); el.src = imgUrls[im.id]; });
+        await new Promise((ok, no) => { el.onload = ok; el.onerror = () => no(new Error(tr('Imagen no válida / Bad image'))); el.src = imgUrls[im.id]; });
         if (page !== imgs.indexOf(im)) return;
         img = el; nat = { w: el.naturalWidth, h: el.naturalHeight }; stage.appendChild(el); msg.style.display = 'none'; view.r = 0; fit();
-      } catch (e) { msg.textContent = 'No se pudo cargar / Could not load: ' + e.message; }
+      } catch (e) { msg.textContent = tr('No se pudo cargar / Could not load') + ': ' + e.message; }
     }
     const go = (d) => { if (imgs.length) { page = (page + d + imgs.length) % imgs.length; load(); } };
     document.getElementById('pp').onclick = () => go(-1); document.getElementById('pn').onclick = () => go(1);
@@ -355,6 +388,22 @@
     load();
   }
 
+  function mountToggles() {
+    const L = document.getElementById('lang');
+    L.innerHTML = ['en', 'es'].map((l) => `<button type="button" data-lang="${l}" class="${l === LANG.v ? 'on' : ''}">${l.toUpperCase()}</button>`).join('');
+    L.querySelectorAll('button').forEach((b) => { b.onclick = () => {
+      LANG.v = b.dataset.lang; try { localStorage.setItem('2cw_lang', LANG.v); } catch (e) {}
+      document.documentElement.lang = LANG.v; mountToggles(); staticText();
+      if (D && new URLSearchParams(location.search).get('id')) drawReview(); else if (forms.length) drawList(); }; });
+    if (window.mountThemeToggle) window.mountThemeToggle('themeToggle');
+  }
+  const ORIG = new WeakMap();
+  function staticText() {
+    const w = document.createTreeWalker(document.getElementById('imp'), NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) { if (!ORIG.has(n)) ORIG.set(n, n.nodeValue); n.nodeValue = tr(ORIG.get(n)); }
+    document.getElementById('brand').textContent = LANG.v === 'es' ? 'Revisión de recorte' : 'Trim Review';
+  }
+  mountToggles(); staticText(); document.documentElement.lang = LANG.v;
   const qid = new URLSearchParams(location.search).get('id');
   if (qid) openForm(qid); else showList();
 })();
