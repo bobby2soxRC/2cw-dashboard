@@ -164,6 +164,8 @@
   .ai-own button:last-child{border-right:0}
   .ai-own button.on{background:var(--accent);color:#000}
   .ai-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer}
+  .ai-tab .e{font-size:11px;color:var(--green);margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+  .ai-tab .e b{font-weight:600}
   .ai-totals{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12px;color:var(--muted);margin-bottom:12px}
   .ai-totals b{color:var(--text);font-weight:600}
   #ai-table th{cursor:pointer;user-select:none}
@@ -315,6 +317,7 @@
   </div>
   <div class="ai-totals" id="ai-totals"></div>
   <div class="table-wrap"><div class="table-scroll"><table id="ai-table"></table></div></div>
+  <iframe id="ai-yield" src="/adobe_yield_frame.html" hidden></iframe>
 </div>
 
 <script>
@@ -406,6 +409,10 @@ const AI_TABS = [
 const AI_ITEM_NAME = { FCP:'Drying', FOS:'On-Stem', BKF:'Bucked', FLG:'Flower', SUF:'Unfinished smalls', FSM:'Smalls',
   TRM:'Normal trim', TRMA:'A+ trim', SHK:'Shake', BMB:'Bulk biomass', FFC:'Fresh frozen',
   PRF1:'Pre-roll 1 g', PRF5:'Pre-roll 5-pack', FWP:'Flower pouch' };
+// Drying, On-Stem and Bucked get an Est. A Flower (flower_yield.js, via the hidden
+// adobe_yield_frame.html): yields learned from the submitted Take Down, Bucking and
+// Hand Trim forms, the same model Raw Materials Inventory uses.
+const AI_EST_TABS = ['drying','onstem','bucked'];
 let aiRows = [], aiUpdated = '', aiTab = 'drying', aiQuery = '', aiProp = '', aiZero = false;
 let aiSort = { k:'available', dir:-1 };
 const aiClosed = new Set();
@@ -449,7 +456,24 @@ function aiBuild(d) {
   const when = aiUpdated ? new Date(aiUpdated).toLocaleString('en-US', { timeZone:'America/Los_Angeles', dateStyle:'medium', timeStyle:'short' }) : 'unknown';
   $('ai-sub').textContent = `From the Inventory master sheet · snapshot ${when} PT · ${aiRows.length} packages`;
   aiRender();
+  aiEstimate();
 }
+
+// Fills r.est on the Drying / On-Stem / Bucked rows, then redraws. If the model
+// can't load (offline, no Supabase) the view just has no estimates.
+async function aiEstimate() {
+  try {
+    const f = $('ai-yield');
+    if (!f.contentWindow.adobeEstimate) await new Promise((res, rej) => { f.addEventListener('load', res, { once:true }); setTimeout(() => rej(new Error('timeout')), 15000); });
+    const rows = aiRows.filter(r => AI_EST_TABS.includes(aiTabOf(r)) && r.uom !== 'EA');
+    const out = await f.contentWindow.adobeEstimate(rows.map(r => ({ stage:aiTabOf(r), strain:r.strain, uid:r.uid, lb:Math.max(0, r.available) })));
+    rows.forEach((r, i) => { r.est = out[i]; });
+    aiRender();
+  } catch (e) { console.warn('Est. A Flower unavailable:', e); }
+}
+const aiEstOf = list => Math.round(list.reduce((a, r) => a + (r.est ? r.est.lb : 0), 0) * 10) / 10;
+const aiEstNote = r => !r.est ? '' : r.est.steps.map(x => `${{dry:'Drying',buck:'Bucking',trim:'Trim'}[x.stage]} ${Math.round(x.pct * 100)}% (${
+  x.basis === 'batch' ? 'this lot' : x.basis === 'strain' ? `${r.strain}, ${x.lots} lot${x.lots === 1 ? '' : 's'}` : x.basis === 'all' ? `all lots, ${x.lots}` : 'standard, no data yet'})`).join(' × ');
 
 function aiRender() {
   aiOwnDraw();
@@ -459,14 +483,17 @@ function aiRender() {
     const l = aiRows.filter(r => aiTabOf(r) === t.k && aiInScope(r));
     return `<button class="ai-tab ${t.k === aiTab ? 'on' : ''}" style="--c:${t.c}" onclick="aiTab='${t.k}';aiRender()">
       <div class="l">${aiEsc(t.l)}</div><div class="n">${aiEsc(aiAmt(l))}</div>
-      <div class="s">${l.length} package${l.length === 1 ? '' : 's'}</div></button>`;
+      <div class="s">${l.length} package${l.length === 1 ? '' : 's'}</div>${
+        AI_EST_TABS.includes(t.k) ? `<div class="e">Est. A flower ≈ <b>${aiN(aiEstOf(l), 0)} lb</b></div>`
+        : t.k === 'flower' ? `<div class="e" title="Flower available plus the estimated A flower from everything drying, on-stem and bucked.">If all processed ≈ <b>${
+            aiN(aiSum(l, 'available') + AI_EST_TABS.reduce((a, k) => a + aiEstOf(aiRows.filter(r => aiTabOf(r) === k && aiInScope(r))), 0), 0)} lb</b></div>` : ''}</button>`;
   }).join('');
   const tab = tabs.find(t => t.k === aiTab);
   const q = aiQuery.toLowerCase();
   const list = aiRows.filter(r => aiTabOf(r) === aiTab && aiInScope(r) &&
     (!q || [r.uid, r.strain, r.batch, r.property, r.cid, r.item].join(' ').toLowerCase().includes(q)))
     .sort((a, b) => {
-      const x = a[aiSort.k], y = b[aiSort.k];
+      const x = aiSort.k === 'est' ? (a.est ? a.est.lb : 0) : a[aiSort.k], y = aiSort.k === 'est' ? (b.est ? b.est.lb : 0) : b[aiSort.k];
       const c = typeof x === 'number' || typeof y === 'number' ? (x || 0) - (y || 0) : String(x || '').localeCompare(String(y || ''), undefined, { numeric:true });
       return c * aiSort.dir || String(a.strain).localeCompare(b.strain);
     });
@@ -474,9 +501,11 @@ function aiRender() {
     + (aiSum(list, 'reserved') ? `<span>Reserved: <b>${aiEsc(aiAmt(list, 'reserved'))}</b></span>` : '')
     + (aiSum(list, 'inProcess') ? `<span>In process: <b>${aiEsc(aiAmt(list, 'inProcess'))}</b></span>` : '');
   const cols = [['strain','Strain'],['batch','Harvest batch'],['property','Property'],['cid','CID'],['item','Item'],['uid','UID'],
-    ['onHand','On hand',1],['reserved','Reserved',1],['inProcess','In process',1],['available','Available',1],['uom','UOM']];
+    ['onHand','On hand',1],['reserved','Reserved',1],['inProcess','In process',1],['available','Available',1]]
+    .concat(AI_EST_TABS.includes(aiTab) ? [['est','Est. A Flower',1]] : []).concat([['uom','UOM']]);
   const rowHtml = r => `<tr>${cols.map(([k,, num]) => {
-    const v = r[k];
+    const v = k === 'est' ? (r.est ? r.est.lb : null) : r[k];
+    if (k === 'est') return v == null ? '<td class="num dim">…</td>' : `<td class="num" title="${aiEsc(aiEstNote(r))}">≈ ${aiN(v, 1)} <span class="dim">${Math.round(r.est.pct * 100)}%</span></td>`;
     if (num) return `<td class="num ${k === 'available' && v < 0 ? 'neg' : v === 0 ? 'dim' : ''}">${aiN(v)}</td>`;
     if (k === 'item') return `<td>${aiEsc(AI_ITEM_NAME[v] || v)} <span class="dim">${aiEsc(v)}</span></td>`;
     if (k === 'batch') return `<td title="${aiEsc(v)}" style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${aiEsc(v)}</td>`;
@@ -499,14 +528,14 @@ function aiRender() {
 let aiCurrent = [];
 function aiToggle(g) { if (aiClosed.has(g)) aiClosed.delete(g); else aiClosed.add(g); aiRender(); }
 function aiSortBy(k) {
-  aiSort = aiSort.k === k ? { k, dir:-aiSort.dir } : { k, dir:['onHand','reserved','inProcess','available'].includes(k) ? -1 : 1 };
+  aiSort = aiSort.k === k ? { k, dir:-aiSort.dir } : { k, dir:['onHand','reserved','inProcess','available','est'].includes(k) ? -1 : 1 };
   aiRender();
 }
 function aiCsv() {
-  const head = ['Category','Item','Strain','Harvest batch','Property','CID','UID','On hand','Reserved','In process','Available','UOM'];
+  const head = ['Category','Item','Strain','Harvest batch','Property','CID','UID','On hand','Reserved','In process','Available','Est. A flower','UOM'];
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   const lines = [head.map(q).join(',')].concat(aiCurrent.map(r => [aiAll().find(t => t.k === aiTabOf(r)).l, r.item, r.strain, r.batch,
-    r.property, r.cid, r.uid, r.onHand, r.reserved, r.inProcess, r.available, r.uom].map(q).join(',')));
+    r.property, r.cid, r.uid, r.onHand, r.reserved, r.inProcess, r.available, r.est ? r.est.lb : '', r.uom].map(q).join(',')));
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' }));
   a.download = `adobe_inventory_${aiTab}_${new Date().toLocaleDateString('en-CA', { timeZone:'America/Los_Angeles' })}.csv`;

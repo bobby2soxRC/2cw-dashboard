@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Adobe Inventory — A-flower model</title>
+<!-- No UI. executive.html embeds this hidden so the Adobe Inventory view can
+     show Est. A Flower with the same model as Raw Materials Inventory
+     (flower_yield.js, learned from the submitted Take Down, Bucking and Hand
+     Trim forms) without loading the station-form scripts into its own page,
+     whose names clash with it. The parent awaits `adobeModel` and then calls
+     `adobeEstimate(items)`. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/config/supabase_config.js"></script>
+<script src="/operations_stations.js"></script>
+<script src="/ops_common.js"></script>
+<script src="/ops_data.js"></script>
+<script src="/flower_yield.js"></script>
+<script>
+  // Same inputs as raw_inventory.html: every Take Down, Bucking and Hand Trim
+  // so far, Past Records included, and the Strain Library for aliases.
+  window.adobeModel = (async () => {
+    const [downs, bucks, hand, handPast, ref] = await Promise.all([
+      loadSubmitted('dry_check'), loadSubmitted('buck'), loadSubmitted('hand_trim'),
+      loadSubmitted('hand_trim_history'), loadReference()
+    ]);
+    return FlowerYield.buildModel({ downs, bucks, trims: [...hand, ...handPast], strains: (ref && ref.strains) || [] });
+  })();
+  // items: [{ stage: 'drying' | 'onstem' | 'bucked', strain, uid, lb }] → [{ lb, pct, steps } | null]
+  window.adobeEstimate = async (items) => {
+    const model = await window.adobeModel;
+    return items.map((x) => FlowerYield.estimate(model, x));
+  };
+</script>
+</head>
+<body></body>
+</html>
