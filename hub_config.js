@@ -270,6 +270,18 @@ const CARD_DEFS = [
     href: '/metrc.html'
   },
   {
+    key: 'trim_review',
+    color: 'purple',
+    label: 'Operations',
+    dept: 'operations',
+    // Gated by the admin panel's "Trim Review" checkboxes ('trim_review' /
+    // 'trim review' = review, 'trim review approve' = manager sign-off, which
+    // implies review; see buildHub in index.html).
+    title: 'Trim Review',
+    desc: 'Check each hand / machine trim form against the page photo, correct badges and gram weights, and submit the review; a manager signs off.',
+    href: '/trim_review.html'
+  },
+  {
     key: 'material_flow',
     color: 'gold',
     label: 'Operations',

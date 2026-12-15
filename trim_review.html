@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/theme.js"></script>
+<script src="/session_share.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Trim Review — 2CW Operations</title>
+  <script>
+    (function(){ if (!sessionStorage.getItem('2cw_pin')) window.location.replace('/index.html'); })();
+  </script>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0c0d0f">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0c0d0f;--surface:#13151a;--surface2:#181b21;--border:#1e2129;--green:#3db87a;--gold:#d4a843;--blue:#5a9fd4;--purple:#9b7fd4;--red:#ef5350;--text:#e8eaf0;--muted:#5a6070;--subtext:#9aa0b0}
+    html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;-webkit-text-size-adjust:100%}
+    .hdr{min-height:calc(54px + env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;padding-top:env(safe-area-inset-top);gap:12px;position:sticky;top:0;z-index:30}
+    .hdr a{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--subtext);text-decoration:none;white-space:nowrap}
+    .hdr-div{width:1px;height:18px;background:var(--border)}
+    .hdr-brand{font-family:'DM Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green);flex:1}
+    main{padding:20px 16px 80px;max-width:1700px;margin:0 auto}
+    .title{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,42px);letter-spacing:.04em;line-height:1}
+    .sub{margin-top:4px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+    .bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}
+    select,input,textarea,button{font:inherit;color:var(--text)}
+    select,input[type=text],input[type=number],textarea{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.6rem .8rem;min-height:44px;outline:none}
+    select:focus,input:focus,textarea:focus{border-color:var(--blue)}
+    .btn{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.6rem 1rem;min-height:44px;cursor:pointer;font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+    .btn.pri{background:var(--green);border-color:var(--green);color:#000;font-weight:700}
+    .btn:disabled{opacity:.45;cursor:default}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+    table{width:100%;border-collapse:collapse;font-size:.88rem}
+    th{background:var(--surface2);color:var(--muted);font-family:'DM Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:10px;border-bottom:1px solid var(--border);white-space:nowrap}
+    td{padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+    td.num,th.num{text-align:right}
+    #list tbody tr{cursor:pointer} #list tbody tr:hover{background:var(--surface2)}
+    .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-family:'DM Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--border)}
+    .pill.not_reviewed{color:var(--red);border-color:var(--red)} .pill.reviewed{color:var(--gold);border-color:var(--gold)} .pill.approved{color:var(--green);border-color:var(--green)}
+    .pill.draft{color:var(--muted)} .pill.submitted{color:var(--blue);border-color:var(--blue)}
+    .empty{padding:40px;text-align:center;color:var(--muted)}
+    /* review screen */
+    .rv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+    .viewer{position:sticky;top:64px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;height:calc(100vh - 84px);display:flex;flex-direction:column}
+    .vtools{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--border);align-items:center}
+    .vtools .btn{min-height:40px;min-width:40px;padding:.3rem .7rem}
+    .vtools .lbl{flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:.75rem;color:var(--subtext)}
+    .vstage{flex:1;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:#000}
+    .vstage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+    .vmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--subtext);padding:20px;font-size:.9rem}
+    .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 0;color:var(--subtext);font-size:.85rem}
+    .meta b{color:var(--text);font-weight:500}
+    .bags td.cin{padding:4px 6px} .bags input{width:100%;min-width:74px;min-height:42px;padding:.3rem .5rem}
+    .bags tr.corr td{background:rgba(212,168,67,.12)} .bags .was{color:var(--gold);font-size:.72rem;display:block}
+    .bags .name{color:var(--subtext);font-size:.78rem;display:block}
+    .bags .bad{color:var(--red);font-weight:700} .bags .unk{color:var(--red);font-size:.72rem;display:block}
+    .bags tr.pend td{background:rgba(90,159,212,.12)}
+    .tot{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+    .tot div span{display:block;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .tot div b{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;font-weight:400}
+    .foot{margin-top:16px;display:grid;gap:12px}
+    .foot textarea{width:100%;min-height:80px}
+    .approve{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:1rem}
+    .approve input{width:28px;height:28px;accent-color:var(--green)}
+    .banner{padding:10px 14px;border-radius:10px;border:1px solid var(--green);color:var(--green);margin-top:12px}
+    .err{color:var(--red);margin-top:8px}
+    dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:20px;max-width:560px;width:92vw}
+    dialog::backdrop{background:rgba(0,0,0,.6)} dialog p{margin:8px 0;color:var(--subtext);font-size:.9rem} dialog code{font-family:'DM Mono',monospace;color:var(--text)}
+    @media (max-width:980px){
+      .rv{grid-template-columns:1fr}
+      .viewer{position:sticky;top:54px;height:42vh;z-index:10;order:-1}
+      main{padding:12px 10px 80px}
+    }
+  </style>
+</head>
+<body>
+<header class="hdr">
+  <a href="/index.html" id="back">← Hub</a>
+  <div class="hdr-div"></div>
+  <div class="hdr-brand">Revisión de recorte · Trim Review</div>
+</header>
+<main id="app"></main>
+
+<dialog id="imp">
+  <div class="title" style="font-size:28px">Importar páginas / Import pages</div>
+  <p>CSV: <code>form_id, drive_file_id, page_label, page_order</code></p>
+  <input type="file" id="impfile" accept=".csv,text/csv"/>
+  <p id="impres"></p>
+  <div class="bar"><button class="btn pri" id="impgo">Importar / Import</button><button class="btn" id="impx">Cerrar / Close</button></div>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  const PIN = sessionStorage.getItem('2cw_pin') || '';
+  const app = document.getElementById('app');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const G = 454;
+  const badgeKey = (v) => { const s = String(v == null ? '' : v).trim(); return /^\d+$/.test(s) ? s.replace(/^0+(?=.)/, '') : s; };
+  const fmt = (n, d) => (n == null || n === '' || !isFinite(n)) ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const STATUS = { not_reviewed: 'No revisado / Not reviewed', reviewed: 'Revisado / Reviewed', approved: 'Aprobado / Approved' };
+
+  async function api(body) {
+    const res = await fetch('/.netlify/functions/trim-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: PIN, ...body }) });
+    const j = await res.json().catch(() => ({ ok: false, error: 'Bad response' }));
+    if (!j.ok) throw new Error(j.error || ('Error ' + res.status));
+    return j;
+  }
+
+  // Pay periods: two weeks, starting Monday 2026-12-14 (Pacific dates as stored).
+  const ANCHOR = Date.UTC(2026, 11, 14, 12);
+  function periodOf(d) {
+    const t = Date.parse(d + 'T12:00:00Z'); if (isNaN(t)) return '';
+    const s = ANCHOR + Math.floor((t - ANCHOR) / (14 * 864e5)) * 14 * 864e5;
+    return new Date(s).toISOString().slice(0, 10);
+  }
+  const periodLabel = (s) => s + ' → ' + new Date(Date.parse(s + 'T12:00:00Z') + 13 * 864e5).toISOString().slice(0, 10);
+
+  // ───────────────────────── Screen 1: list ─────────────────────────
+  let forms = [], me = {}, fStatus = 'open', fPeriod = '';
+  async function showList() {
+    history.replaceState(null, '', location.pathname);
+    app.innerHTML = '<div class="title">Revisión de formularios / Form Review</div><div class="sub">Corte a mano y máquina · Hand &amp; machine trim</div><div class="empty">Cargando… / Loading…</div>';
+    try { const j = await api({ action: 'list' }); forms = j.forms; me = j.me; } catch (e) { app.innerHTML = '<div class="err">' + esc(e.message) + '</div>'; return; }
+    drawList();
+  }
+  function drawList() {
+    const periods = [...new Set(forms.map((f) => periodOf(f.date)).filter(Boolean))].sort().reverse();
+    const rows = forms.filter((f) => (fStatus === 'all' || (fStatus === 'open' ? f.review !== 'approved' : f.review === fStatus)) && (!fPeriod || periodOf(f.date) === fPeriod));
+    app.innerHTML = `
+      <div class="title">Revisión de formularios / Form Review</div>
+      <div class="sub">Corte a mano y máquina · Hand &amp; machine trim</div>
+      <div class="bar">
+        <select id="fs" aria-label="Estado">
+          <option value="open">No aprobados / Not approved</option>
+          <option value="not_reviewed">No revisados / Not reviewed</option>
+          <option value="reviewed">Revisados / Reviewed</option>
+          <option value="approved">Aprobados / Approved</option>
+          <option value="all">Todos / All</option></select>
+        <select id="fp"><option value="">Todos los periodos / All pay periods</option>${periods.map((p) => `<option value="${p}">${periodLabel(p)}</option>`).join('')}</select>
+        <span style="color:var(--subtext)">${rows.length} / ${forms.length}</span>
+        <span style="flex:1"></span>
+        ${me.canApprove ? '<button class="btn" id="imp-open">Importar páginas CSV / Import pages CSV</button>' : ''}
+      </div>
+      <div class="tbl-wrap"><table id="list"><thead><tr>
+        <th>Fecha<br>Date</th><th>Variedad<br>Strain</th><th>OT<br>WO</th><th>Metrc UID<br>(last 6)</th><th class="num">Págs<br>Pages</th><th class="num">Bolsas<br>Bags</th><th class="num">Total lb</th><th class="num">Correc.<br>Corrections</th><th>Formulario<br>Form</th><th>Revisión<br>Review</th></tr></thead><tbody>
+        ${rows.map((f) => `<tr data-id="${esc(f.id)}"><td>${esc(f.date)}</td><td>${esc(f.strain)}</td><td>${esc(f.wo)}</td><td>${esc(f.uid6)}</td>
+          <td class="num">${f.pages || '<span style="color:var(--red)">0</span>'}</td><td class="num">${f.bags}</td><td class="num">${fmt(f.lb, 2)}</td><td class="num">${f.corrections || ''}</td>
+          <td><span class="pill ${f.formStatus}">${f.formStatus === 'draft' ? 'borrador / draft' : 'enviado / submitted'}</span></td>
+          <td><span class="pill ${f.review}">${STATUS[f.review]}</span></td></tr>`).join('') || ''}
+        </tbody></table>${rows.length ? '' : '<div class="empty">Nada aquí / Nothing here</div>'}</div>`;
+    document.getElementById('fs').value = fStatus; document.getElementById('fp').value = fPeriod;
+    document.getElementById('fs').onchange = (e) => { fStatus = e.target.value; drawList(); };
+    document.getElementById('fp').onchange = (e) => { fPeriod = e.target.value; drawList(); };
+    app.querySelectorAll('#list tbody tr').forEach((tr) => { tr.onclick = () => openForm(tr.dataset.id); });
+    const io = document.getElementById('imp-open'); if (io) io.onclick = () => { document.getElementById('impres').textContent = ''; document.getElementById('imp').showModal(); };
+  }
+
+  // CSV import
+  function parseCsv(text) {
+    const out = []; let row = [], cur = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some((x) => x.trim())) out.push(row); row = []; }
+      else cur += c;
+    }
+    row.push(cur); if (row.some((x) => x.trim())) out.push(row);
+    return out;
+  }
+  document.getElementById('impx').onclick = () => document.getElementById('imp').close();
+  document.getElementById('impgo').onclick = async () => {
+    const res = document.getElementById('impres'), file = document.getElementById('impfile').files[0];
+    if (!file) { res.textContent = 'Elija un archivo / Choose a file'; return; }
+    const rows = parseCsv(await file.text());
+    if (rows.length && /form_id/i.test(rows[0][0])) rows.shift();
+    const payload = rows.map((r) => ({ form_id: (r[0] || '').trim(), drive_file_id: (r[1] || '').trim(), page_label: (r[2] || '').trim(), page_order: (r[3] || '').trim() }));
+    try { const j = await api({ action: 'import_images', rows: payload }); res.textContent = `Importadas / Imported: ${j.imported}` + (j.errors.length ? ' · ' + j.errors.slice(0, 5).join('; ') : ''); showList(); }
+    catch (e) { res.textContent = e.message; }
+  };
+
+  // ───────────────────────── Screen 2: review ─────────────────────────
+  let D = null, pend = {}, page = 0, imgUrls = {}, view = { z: 1, x: 0, y: 0, r: 0 };
+
+  async function openForm(id) {
+    history.replaceState(null, '', '?id=' + encodeURIComponent(id));
+    app.innerHTML = '<div class="empty">Cargando… / Loading…</div>';
+    try { D = await api({ action: 'get', id }); } catch (e) { app.innerHTML = '<a href="" class="btn" onclick="return false" id="bk">← Lista / List</a><div class="err">' + esc(e.message) + '</div>'; document.getElementById('bk').onclick = showList; return; }
+    pend = {}; page = 0; Object.values(imgUrls).forEach((u) => URL.revokeObjectURL(u)); imgUrls = {};
+    drawReview();
+  }
+  const locked = () => D.review.review_status === 'approved';
+  const nameOf = (b) => D.names[badgeKey(b)] || '';
+
+  function effective(r) {
+    const p = pend[r.key] || {};
+    const badge = p.badge ? p.badge : r.badge;
+    const grams = p.grams !== undefined && p.grams !== '' && isFinite(Number(p.grams)) ? Number(p.grams) : r.grams;
+    return { badge, grams };
+  }
+  function totals() {
+    let g = 0; D.rows.forEach((r) => { g += Number(effective(r).grams) || 0; });
+    return { bags: D.rows.length, g, lb: g / G };
+  }
+
+  function drawReview() {
+    const f = D.form, rv = D.review, c = D.closeout, ro = locked();
+    const t = totals();
+    app.innerHTML = `
+      <a class="btn" id="bk" href="#">← Lista / List</a>
+      <div class="title" style="margin-top:14px">${esc(f.strain)} · ${esc(f.date)}</div>
+      <div class="meta"><span>OT/WO <b>${esc(f.wo || '—')}</b></span><span>UID <b>${esc(f.uid || '—')}</b></span>
+        <span><span class="pill ${f.status}">${f.status === 'draft' ? 'borrador / draft' : 'enviado / submitted'}</span></span>
+        <span><span class="pill ${rv.review_status}" id="stpill">${STATUS[rv.review_status]}</span></span>
+        ${rv.reviewed_by ? `<span>Revisó / Reviewed by <b>${esc(rv.reviewed_by)}</b></span>` : ''}${rv.approved_by ? `<span>Aprobó / Approved by <b>${esc(rv.approved_by)}</b></span>` : ''}</div>
+      ${ro ? '<div class="banner">Aprobado: solo lectura. / Approved: read-only.</div>' : ''}
+      <div class="rv">
+        <div>
+          <div class="tbl-wrap"><table class="bags"><thead><tr>
+            <th>#</th><th>Gafete<br>Badge</th><th class="num">Gramos<br>Grams</th><th>Día<br>Day</th><th>Corregido / Corrected<br>Gafete / Badge</th><th>Corregido / Corrected<br>Gramos / Grams</th></tr></thead><tbody>
+            ${D.rows.map((r, i) => {
+              const was = r.corrected || {}, p = pend[r.key] || {};
+              const unknown = r.badge !== '' && !nameOf(r.badge);
+              return `<tr data-k="${esc(r.key)}" class="${(was.badge !== undefined || was.grams !== undefined) ? 'corr' : ''}">
+                <td>${i + 1}</td>
+                <td><span class="${unknown ? 'bad' : ''}">${esc(r.badge || '?')}</span>${nameOf(r.badge) ? `<span class="name">${esc(nameOf(r.badge))}</span>` : ''}${unknown ? '<span class="unk">Gafete desconocido / Unknown badge</span>' : ''}${was.badge !== undefined ? `<span class="was">era / was ${esc(was.badge)}</span>` : ''}</td>
+                <td class="num">${fmt(r.grams, 0)}${was.grams !== undefined ? `<span class="was">era / was ${esc(was.grams)}</span>` : ''}</td>
+                <td>${esc(r.day)}</td>
+                <td class="cin"><input type="text" inputmode="numeric" data-f="badge" value="${esc(p.badge || '')}" ${ro ? 'disabled' : ''} aria-label="Corrected badge"/></td>
+                <td class="cin"><input type="number" inputmode="numeric" min="0" step="1" data-f="grams" value="${esc(p.grams === undefined ? '' : p.grams)}" ${ro ? 'disabled' : ''} aria-label="Corrected grams"/></td></tr>`;
+            }).join('')}
+          </tbody></table></div>
+          <div class="tot" id="tot"></div>
+          <div class="tot">
+            ${[['startingBuckedLb', 'Inicio / Start'], ['smallsLb', 'Smalls'], ['normTrimLb', 'Recorte / Trim'], ['aPlusTrimLb', 'Recorte A / Trim A'], ['kiefLb', 'Kief'], ['wasteLb', 'Desecho / Waste']]
+              .map(([k, l]) => `<div><span>${l} (lb)</span><b>${fmt(c[k], 2)}</b></div>`).join('')}
+          </div>
+          ${f.notes ? `<details><summary style="cursor:pointer;color:var(--subtext)">Notas del formulario / Form notes</summary><p style="white-space:pre-wrap;color:var(--subtext);font-size:.85rem;margin-top:6px">${esc(f.notes)}</p></details>` : ''}
+          <div class="foot">
+            <textarea id="note" placeholder="Nota (opcional) / Note (optional)" ${ro ? 'disabled' : ''}>${esc(rv.note || '')}</textarea>
+            <div class="bar" style="margin:0"><button class="btn pri" id="submit" ${ro ? 'disabled' : ''}>Enviar revisión / Submit review</button><span id="msg"></span></div>
+            ${me.canApprove ? `<label class="approve"><input type="checkbox" id="appr" ${ro ? 'checked' : ''}/> Aprobado / Approved <span style="color:var(--muted);font-size:.8rem">(gerente / manager)</span></label>` : ''}
+          </div>
+        </div>
+        <div class="viewer">
+          <div class="vtools">
+            <button class="btn" id="pp">‹</button><span class="lbl" id="plbl"></span><button class="btn" id="pn">›</button>
+            <button class="btn" id="zo">−</button><button class="btn" id="zi">+</button><button class="btn" id="rot">⟳</button><button class="btn" id="fit">⤢</button>
+          </div>
+          <div class="vstage" id="stage"><div class="vmsg" id="vmsg"></div></div>
+        </div>
+      </div>`;
+    document.getElementById('bk').onclick = (e) => { e.preventDefault(); showList(); };
+    drawTotals();
+    app.querySelectorAll('.bags input').forEach((inp) => {
+      inp.oninput = () => {
+        const k = inp.closest('tr').dataset.k, fld = inp.dataset.f;
+        (pend[k] = pend[k] || {})[fld] = inp.value.trim();
+        if (pend[k][fld] === '') delete pend[k][fld];
+        if (!Object.keys(pend[k]).length) delete pend[k];
+        inp.closest('tr').classList.toggle('pend', !!pend[k]);
+        drawTotals();
+      };
+    });
+    document.getElementById('submit').onclick = submitReview;
+    const ap = document.getElementById('appr'); if (ap) ap.onchange = () => toggleApprove(ap);
+    setupViewer();
+  }
+  function drawTotals() {
+    const t = totals();
+    document.getElementById('tot').innerHTML = `<div><span>Bolsas / Bags</span><b>${t.bags}</b></div><div><span>Gramos / Grams</span><b>${fmt(t.g, 0)}</b></div><div><span>Libras / Lb</span><b>${fmt(t.lb, 2)}</b></div>`;
+  }
+  function setMsg(t, bad) { const m = document.getElementById('msg'); if (m) { m.textContent = t; m.style.color = bad ? 'var(--red)' : 'var(--green)'; } }
+
+  async function submitReview() {
+    const corrections = [];
+    Object.entries(pend).forEach(([key, o]) => Object.entries(o).forEach(([field, value]) => corrections.push({ key, field, value })));
+    const btn = document.getElementById('submit'); btn.disabled = true; setMsg('Guardando… / Saving…');
+    try {
+      const j = await api({ action: 'save', id: D.form.id, corrections, note: document.getElementById('note').value, submit: true });
+      setMsg('Guardado / Saved ✓ (' + j.saved + ')');
+      await openForm(D.form.id); setMsg('Guardado / Saved ✓');
+    } catch (e) { setMsg(e.message, true); btn.disabled = false; }
+  }
+  async function toggleApprove(box) {
+    const want = box.checked;
+    if (want && Object.keys(pend).length) { box.checked = false; setMsg('Primero envíe la revisión. / Submit the review first.', true); return; }
+    if (!want && !confirm('¿Quitar la aprobación? / Un-approve this form?')) { box.checked = true; return; }
+    try { await api({ action: 'approve', id: D.form.id, approved: want }); await openForm(D.form.id); }
+    catch (e) { box.checked = !want; setMsg(e.message, true); }
+  }
+
+  // Image viewer: zoom (buttons, wheel, pinch), pan (drag), rotate, pages.
+  function setupViewer() {
+    const stage = document.getElementById('stage'), msg = document.getElementById('vmsg'), imgs = D.images;
+    const lbl = document.getElementById('plbl');
+    let img = null, nat = { w: 0, h: 0 };
+    const apply = () => { if (img) img.style.transform = `translate(${view.x}px,${view.y}px) rotate(${view.r}deg) scale(${view.z})`; };
+    function fit() {
+      const W = stage.clientWidth, H = stage.clientHeight, rot = view.r % 180 !== 0;
+      const w = rot ? nat.h : nat.w, h = rot ? nat.w : nat.h;
+      view.z = Math.min(W / w, H / h) || 1;
+      const cx = (W - w * view.z) / 2, cy = (H - h * view.z) / 2;
+      // rotate about the image's top-left, then shift it back into view
+      view.x = cx + (view.r === 90 ? h * view.z : view.r === 180 ? w * view.z : 0) + (view.r === 180 ? 0 : 0);
+      view.y = cy + (view.r === 180 ? h * view.z : view.r === 270 ? w * view.z : 0);
+      if (view.r === 90) { view.x = cx + nat.h * view.z; view.y = cy; }
+      if (view.r === 270) { view.x = cx; view.y = cy + nat.w * view.z; }
+      apply();
+    }
+    async function load() {
+      if (img) { img.remove(); img = null; }
+      lbl.textContent = imgs.length ? `${esc(imgs[page].page_label || 'p' + (page + 1))}  (${page + 1}/${imgs.length})` : '';
+      if (!imgs.length) { msg.style.display = 'flex'; msg.innerHTML = 'Sin imágenes todavía / No page images linked yet'; return; }
+      const im = imgs[page];
+      msg.style.display = 'flex'; msg.textContent = 'Cargando imagen… / Loading image…';
+      try {
+        if (!imgUrls[im.id]) {
+          const res = await fetch('/api/trim-image/' + im.id, { headers: { 'x-2cw-pin': PIN } });
+          if (!res.ok) throw new Error(await res.text());
+          imgUrls[im.id] = URL.createObjectURL(await res.blob());
+        }
+        const el = new Image(); el.draggable = false;
+        await new Promise((ok, no) => { el.onload = ok; el.onerror = () => no(new Error('Imagen no válida / Bad image')); el.src = imgUrls[im.id]; });
+        if (page !== imgs.indexOf(im)) return;
+        img = el; nat = { w: el.naturalWidth, h: el.naturalHeight }; stage.appendChild(el); msg.style.display = 'none'; view.r = 0; fit();
+      } catch (e) { msg.textContent = 'No se pudo cargar / Could not load: ' + e.message; }
+    }
+    const go = (d) => { if (imgs.length) { page = (page + d + imgs.length) % imgs.length; load(); } };
+    document.getElementById('pp').onclick = () => go(-1); document.getElementById('pn').onclick = () => go(1);
+    const zoomAt = (f, cx, cy) => { const nz = Math.max(.05, Math.min(12, view.z * f)); const k = nz / view.z; view.x = cx - (cx - view.x) * k; view.y = cy - (cy - view.y) * k; view.z = nz; apply(); };
+    document.getElementById('zi').onclick = () => zoomAt(1.4, stage.clientWidth / 2, stage.clientHeight / 2);
+    document.getElementById('zo').onclick = () => zoomAt(1 / 1.4, stage.clientWidth / 2, stage.clientHeight / 2);
+    document.getElementById('rot').onclick = () => { view.r = (view.r + 90) % 360; fit(); };
+    document.getElementById('fit').onclick = fit;
+    stage.addEventListener('wheel', (e) => { e.preventDefault(); const b = stage.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+    const ptrs = new Map(); let last = null, pinch = 0;
+    stage.onpointerdown = (e) => { stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, e); last = { x: e.clientX, y: e.clientY }; pinch = 0; };
+    stage.onpointermove = (e) => {
+      if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, e);
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), r = stage.getBoundingClientRect();
+        if (pinch) zoomAt(d / pinch, (a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top); pinch = d;
+      } else if (ptrs.size === 1 && last) { view.x += e.clientX - last.x; view.y += e.clientY - last.y; last = { x: e.clientX, y: e.clientY }; apply(); }
+    };
+    stage.onpointerup = stage.onpointercancel = (e) => { ptrs.delete(e.pointerId); pinch = 0; last = ptrs.size === 1 ? { x: [...ptrs.values()][0].clientX, y: [...ptrs.values()][0].clientY } : null; };
+    window.onresize = () => { if (img) fit(); };
+    load();
+  }
+
+  const qid = new URLSearchParams(location.search).get('id');
+  if (qid) openForm(qid); else showList();
+})();
+</script>
+</body>
+</html>

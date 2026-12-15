@@ -518,6 +518,8 @@ function cardSummary(u){
   if((cols['metrc queue edit']||'').toUpperCase()==='TRUE') pills.push('Metrc Queue: edit' + mqConfirm);
   else if(mqConfirm) pills.push('Metrc Queue: view' + mqConfirm);
   else if((cols['metrc_queue']||'').toUpperCase()==='TRUE') pills.push('Metrc Queue: view');
+  if((cols['trim review approve']||'').toUpperCase()==='TRUE') pills.push('Trim Review: approve');
+  else if((cols['trim review']||'').toUpperCase()==='TRUE') pills.push('Trim Review');
   if((cols['material flow manage']||'').toUpperCase()==='TRUE') pills.push('Material Flow: manage');
   else if((cols['material flow requests']||'').toUpperCase()==='TRUE') pills.push('Material Flow: requests');
   else if((cols['material_flow']||'').toUpperCase()==='TRUE') pills.push('Material Flow: view');
@@ -1591,6 +1593,12 @@ function openEditor(id){
       <label class="check-item"><input type="checkbox" data-card="harvest intakes history" id="hi-history" ${(cols['harvest intakes history']||'').toUpperCase()==='TRUE'?'checked':''}/> See edit history (who changed what, and deleted intakes)</label>
     </div>
 
+    <div class="section-hd">Trim Review</div>
+    <div class="check-grid">
+      <label class="check-item"><input type="checkbox" data-card="trim review" id="tr-review" ${['trim review','trim review approve'].some(c => (cols[c]||'').toUpperCase()==='TRUE') ?'checked':''}/> Review (correct badges and grams against the page photo, submit the review)</label>
+      <label class="check-item"><input type="checkbox" data-card="trim review approve" id="tr-approve" ${(cols['trim review approve']||'').toUpperCase()==='TRUE'?'checked':''}/> Approve (manager sign-off; also link page images)</label>
+    </div>
+
     <div class="section-hd">Metrc Queue</div>
     <div class="check-grid">
       <label class="check-item"><input type="checkbox" data-card="metrc_queue" id="mq-view" ${['metrc_queue','metrc queue edit','metrc confirm weights'].some(c => (cols[c]||'').toUpperCase()==='TRUE') ?'checked':''}/> View</label>
@@ -1666,6 +1674,8 @@ function openEditor(id){
   // Edit, Delete and See edit history each imply View.
   ['hi-edit', 'hi-delete', 'hi-history'].forEach(id => document.getElementById(id).addEventListener('change', e => { if(e.target.checked) document.getElementById('hi-view').checked = true; }));
   document.getElementById('hi-view').addEventListener('change', e => { if(!e.target.checked) ['hi-edit', 'hi-delete', 'hi-history'].forEach(id => document.getElementById(id).checked = false); });
+  document.getElementById('tr-approve').addEventListener('change', e => { if(e.target.checked) document.getElementById('tr-review').checked = true; });
+  document.getElementById('tr-review').addEventListener('change', e => { if(!e.target.checked) document.getElementById('tr-approve').checked = false; });
   document.getElementById('mq-edit').addEventListener('change', e => { if(e.target.checked) document.getElementById('mq-view').checked = true; });
   document.getElementById('mq-confirm').addEventListener('change', e => { if(e.target.checked) document.getElementById('mq-view').checked = true; });
   document.getElementById('mq-view').addEventListener('change', e => { if(!e.target.checked){ document.getElementById('mq-edit').checked = false; document.getElementById('mq-confirm').checked = false; } });

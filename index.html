@@ -673,6 +673,12 @@ async function buildHub(user){
   user.metrc_queue = metrcView ? 'TRUE' : 'FALSE';
   sessionStorage.setItem('2cw_metrc_access', metrcEdit ? 'edit' : metrcView ? 'view' : '');
   sessionStorage.setItem('2cw_metrc_confirm', metrcConfirm ? 'true' : 'false');
+  // Trim Review (trim_review.html): 'trim review' reviews, 'trim review approve'
+  // (a manager's sign-off) also implies it; netlify/functions/trim-review.js
+  // re-checks both from the PIN.
+  const trimApprove = (user['trim review approve'] || '').toUpperCase() === 'TRUE';
+  const trimReview = trimApprove || (user['trim review'] || '').toUpperCase() === 'TRUE' || (user['trim_review'] || '').toUpperCase() === 'TRUE';
+  user.trim_review = trimReview ? 'TRUE' : 'FALSE';
 
   // Material Flow (material_flow.html): view; change requests (make them,
   // see the log, comment); manage (set a request's status and how it was
