@@ -3,9 +3,20 @@
 // column shows. Three yields, each learned from the submitted forms:
 //   dry:  Take Down's dryWeightLb ÷ wetIntakeLb       (drying → on-stem)
 //   buck: Bucking's buckedFlowerLb ÷ startingDryLb   (on-stem → bucked)
-//   trim: Hand Trim's finishedFlowerLb ÷ startingBuckedLb (bucked → A flower)
+//   trim: Hand Trim's finishedFlowerLb ÷ the lot's Bucking buckedFlowerLb
+//         (bucked → A flower, end to end)
 // Drying material gets all three (dry × buck × trim), on-stem buck × trim,
 // bucked just trim. Take Downs are keyed by their farm UID (incomingUid).
+//
+// The trim yield is measured against what Bucking made, not against what
+// reached the Hand Trim table: until about Dec 1 2026 bucked flower went through
+// a machine light trim first, and that trim (30-45% of the weight, never
+// weighed on a form) was split off before Hand Trim. Flower ÷ Hand Trim start
+// (~57%) applied to the full bucked weight overstated A flower by about 60%;
+// flower ÷ bucked (~31-35%) holds before and after the process change. So a
+// lot counts for trim only when both its Bucking and its Hand Trim records
+// are there, and Hand Trim started with at least MIN_SHARE of what was bucked
+// (otherwise it's a part-trimmed lot and its flower is only part of the total).
 //
 // The forms (paper imports especially) often split one lot over several
 // records — inputs on one, outputs on another — or repeat one, so records
@@ -20,10 +31,11 @@
 // of it was already bucked or trimmed. Strains match through the Strain
 // Library's names and aliases ("Gelato #41" = "Gelato 41" = "G41").
 (function (root) {
-  const DEFAULT = { dry: 0.25, buck: 0.55, trim: 0.65 };   // until there's any data at all
-  const OK = { dry: [0.1, 0.6], buck: [0.2, 0.9], trim: [0.25, 0.95] };
+  const DEFAULT = { dry: 0.25, buck: 0.55, trim: 0.33 };   // until there's any data at all
+  const OK = { dry: [0.1, 0.6], buck: [0.2, 0.9], trim: [0.1, 0.7] };   // trim: A flower ÷ bucked lb
   const PRIOR_LB = 100;
   const BATCH_PRIOR_LB = 20;
+  const MIN_SHARE = 0.4, MAX_SHARE = 1.1;   // Hand Trim start ÷ bucked lb for a lot counted as fully trimmed
   const FIELDS = { dry: ['wetIntakeLb', 'dryWeightLb'], buck: ['startingDryLb', 'buckedFlowerLb'], trim: ['startingBuckedLb', 'finishedFlowerLb'] };
 
   const num = (x) => { const n = Number(x); return Number.isFinite(n) ? n : 0; };
@@ -42,7 +54,7 @@
   const lotTail = (uid) => { const d = String(uid || '').replace(/\D/g, ''); return d.length >= 3 ? d.slice(-4).padStart(4, '0') : ''; };
 
   // Records → lots: { key, strain, in, out } per lot, summed.
-  function lotsOf(records, stage, keyOf) {
+  function lotsOf(records, stage, keyOf, keep) {
     const [inF, outF] = FIELDS[stage];
     const lots = new Map();
     (records || []).forEach((r, i) => {
@@ -59,8 +71,24 @@
       lot.in += inLb; lot.out += outLb;
     });
     const [lo, hi] = OK[stage];
-    return [...lots.values()].filter((l) => l.in > 0 && l.out > 0 && l.out / l.in >= lo && l.out / l.in <= hi)
+    const ok = keep || ((l) => l.in > 0 && l.out > 0 && l.out / l.in >= lo && l.out / l.in <= hi);
+    return [...lots.values()].filter(ok)
       .map(({ key, strain, in: i, out }) => ({ key, strain, in: i, out }));
+  }
+
+  // Trim lots, end to end: { key, strain, in: the lot's Bucking buckedFlowerLb,
+  // out: its Hand Trim finishedFlowerLb }. Lots with no Bucking record, no
+  // lot number to join on, or only part trimmed are left out.
+  function trimLots(trims, bucks, keyOf) {
+    const bucked = new Map(lotsOf(bucks, 'buck', keyOf, (l) => l.out > 0).map((l) => [l.key, l]));
+    const [lo, hi] = OK.trim;
+    return lotsOf(trims, 'trim', keyOf, (l) => l.in > 0 && l.out > 0).flatMap((h) => {
+      const b = !h.key.startsWith('#') && bucked.get(h.key);
+      if (!b) return [];
+      const share = h.in / b.out, yld = h.out / b.out;
+      if (share < MIN_SHARE || share > MAX_SHARE || yld < lo || yld > hi) return [];
+      return [{ key: h.key, strain: h.strain, in: b.out, out: h.out }];
+    });
   }
 
   function stageModel(lots, stage) {
@@ -84,7 +112,7 @@
       keyOf,
       dry: stageModel(lotsOf(downs, 'dry', keyOf), 'dry'),
       buck: stageModel(lotsOf(bucks, 'buck', keyOf), 'buck'),
-      trim: stageModel(lotsOf(trims, 'trim', keyOf), 'trim')
+      trim: stageModel(trimLots(trims, bucks, keyOf), 'trim')
     };
   }
 
@@ -114,7 +142,7 @@
     return { lb: Math.round(out * 10) / 10, pct, steps };
   }
 
-  const api = { DEFAULT, OK, PRIOR_LB, BATCH_PRIOR_LB, squash, lotTail, lotsOf, buildModel, rate, estimate };
+  const api = { DEFAULT, OK, PRIOR_LB, BATCH_PRIOR_LB, MIN_SHARE, MAX_SHARE, squash, lotTail, lotsOf, trimLots, buildModel, rate, estimate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.FlowerYield = api;
 })(this);

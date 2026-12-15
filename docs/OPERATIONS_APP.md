@@ -1189,19 +1189,30 @@ Bucked tabs and in the CSV) is the finished A flower a batch should give.
 Three yields are learned from every submitted Take Down (`dryWeightLb ÷
 wetIntakeLb`, keyed by the farm UID; believable at 10–60 %, 25 % until there's
 data), Bucking (`buckedFlowerLb ÷ startingDryLb`) and Hand Trim / Hand Trim —
-Past Records (`finishedFlowerLb ÷ startingBuckedLb`), paper imports included;
+Past Records (`finishedFlowerLb ÷ the lot's Bucking buckedFlowerLb`, end to
+end, since 2026-12-15 — see below), paper imports included;
 drying (wet lb) gets all three, on-stem buck × trim, bucked just trim (from the bucked weight, less flower already
 weighed on an open Hand Trim page). Records are added up per lot first
 (strain + the UID's last 4 digits — paper records often split one lot over
 several forms or repeat one) and a lot only counts with both weights and a
-believable yield (bucking 20–90 %, trim 25–95 %). Each yield starts from the
+believable yield (bucking 20–90 %, trim 10–70 % of bucked). Each yield starts from the
 all-lots average (pooled by pounds), moves toward the strain's own lots as
 they add up (its lbs vs 100 lb of the average; Strain Library aliases
 match), and toward this very lot's earlier records when part of it was
 already bucked or trimmed (its lbs vs 20 lb of the strain figure). Hover the
 number for how it was worked out. With October 2026's data: bucking ≈ 55 %
 (22 lots), trim ≈ 64 % (16 lots), so ≈ 35 lb of A flower per 100 lb
-on-stem. Tests: `node scripts/test_flower_yield.js`. The preview
+on-stem. **Trim is measured against what Bucking made, not Hand Trim's start
+weight** (changed 2026-12-15): until about Dec 1 2026 bucked flower went
+through a machine light trim first, which took 30–45 % of the weight and was
+never recorded on a form, so flower ÷ Hand Trim start (~57 %) applied to the
+full bucked weight overstated A flower by ~60 %. Flower ÷ bucked (~34 % over
+65 lots, 12,324 lb) is the same before and after the process change. A lot
+counts for trim only with both a Bucking and a Hand Trim record (joined by
+lot number) and Hand Trim starting with at least 40 % of the bucked weight
+(a part-trimmed lot's flower is only part of the total); default 33 %. So
+on-stem ≈ 17 lb of A flower per 100 lb and drying ≈ 4.6 lb per 100 lb wet.
+Tests: `node scripts/test_flower_yield.js`. The preview
 updates as you type; **Generate PDF** draws one tall page (html2canvas +
 jsPDF, like `menu.html`) — the share sheet on phones, a download elsewhere.
 Everything but the sections is saved as you type to one shared
