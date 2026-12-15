@@ -49,3 +49,7 @@ alter table trim_form_images      enable row level security;
 alter table trim_form_reviews     enable row level security;
 alter table trim_form_corrections enable row level security;
 revoke all on trim_form_images, trim_form_reviews, trim_form_corrections from anon, authenticated;
+
+-- The revoke above also stripped service_role on Supabase; give it back (applied 2026-12-15).
+grant select, insert, update, delete on trim_form_images, trim_form_reviews, trim_form_corrections to service_role;
+grant usage, select on all sequences in schema public to service_role;
