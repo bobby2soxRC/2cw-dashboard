@@ -113,7 +113,8 @@
   const PH = [['Gafete<br>Badge','Gafete','Badge'],['Gramos<br>Grams','Gramos','Grams'],['Día<br>Day','Día','Day'],['Fecha<br>Date','Fecha','Date'],['Variedad<br>Strain','Variedad','Strain'],['OT<br>WO','OT','WO'],
     ['Págs<br>Pages','Págs','Pages'],['Bolsas<br>Bags','Bolsas','Bags'],['Correc.<br>Corrections','Correc.','Corrections'],['Formulario<br>Form','Formulario','Form'],['Revisión<br>Review','Revisión','Review'],
     ['Corregido / Corrected<br>Gafete / Badge','Corregido<br>Gafete','Corrected<br>Badge'],['Corregido / Corrected<br>Gramos / Grams','Corregido<br>Gramos','Corrected<br>Grams'],
-    ['(gerente / manager)','(gerente)','(manager)'],['Metrc UID<br>(last 6)','UID de Metrc<br>(últimos 6)','Metrc UID<br>(last 6)']];
+    ['(gerente / manager)','(gerente)','(manager)'],
+    ['Corte a mano y máquina · Hand &amp; machine trim','Corte a mano y máquina','Hand &amp; machine trim'],['Metrc UID<br>(last 6)','UID de Metrc<br>(últimos 6)','Metrc UID<br>(last 6)']];
   [...s0()].forEach((x) => PH.push([x[0] + ' / ' + x[1], x[0], x[1]]));
   function s0() { return [
     ['Importar páginas','Import pages'],['Importar páginas CSV','Import pages CSV'],['Importar','Import'],['Cerrar','Close'],['No revisado','Not reviewed'],['Revisado','Reviewed'],['Aprobado','Approved'],
@@ -223,6 +224,7 @@
     history.replaceState(null, '', '?id=' + encodeURIComponent(id));
     app.innerHTML = '<div class="empty">Cargando… / Loading…</div>'; localize();
     try { D = await api({ action: 'get', id }); } catch (e) { app.innerHTML = '<a href="" class="btn" onclick="return false" id="bk">← Lista / List</a><div class="err">' + esc(e.message) + '</div>'; localize(); document.getElementById('bk').onclick = showList; return; }
+    me = D.me || me;
     pend = {}; page = 0; Object.values(imgUrls).forEach((u) => URL.revokeObjectURL(u)); imgUrls = {};
     drawReview();
   }
