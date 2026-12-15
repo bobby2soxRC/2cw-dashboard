@@ -62,6 +62,16 @@ const call = async (pin, b) => { const r = await handler({ httpMethod: 'POST', b
   assert.strictEqual((await call('2222', { action: 'approve', id: F1, approved: true })).review.review_status, 'approved');
   assert.strictEqual((await call('1111', { action: 'save', id: F1, corrections: [] })).s, 409, 'read-only once approved');
   assert.strictEqual((await call('2222', { action: 'approve', id: F1, approved: false })).review.review_status, 'reviewed');
+  db.operations_forms[0].fields.weights.push({ _id: 'd', employeeNo: '119', grams: 454, day: '2026-12-13', at: '2026-12-13T10:00:00Z' });
+  // pay periods: bag 'd' (12-13) is in the previous period, 'a'/'b' (12-14) in the next
+  l = await call('1111', { action: 'list' });
+  assert.deepStrictEqual(Object.keys(l.forms[0].periods).sort(), ['2026-11-30', '2026-12-14'], 'bags counted per pay period');
+  assert.strictEqual(l.forms[0].periods['2026-11-30'].bags, 1);
+  // a draft cannot be approved
+  db.operations_forms[0].status = 'draft';
+  await call('1111', { action: 'save', id: F1, submit: true, corrections: [] });
+  assert.strictEqual((await call('2222', { action: 'approve', id: F1, approved: true })).s, 409, 'draft cannot be approved');
+  db.operations_forms[0].status = 'submitted';
   // bot raises the re-review flag (direct upsert, as the bot does)
   db.trim_form_reviews.find((r) => r.form_id === F1).needs_rereview = true;
   db.trim_form_reviews.find((r) => r.form_id === F1).rereview_reason = 'page 3 added';

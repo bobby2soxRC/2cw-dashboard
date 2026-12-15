@@ -26,6 +26,12 @@ function bagRows(fields) {
   const gone = new Set(fields._deleted || []);
   return (fields.weights || []).map((r, i) => ({ r, i, key: r._id || `idx:${i}` })).filter((x) => !(x.r._id && gone.has(x.r._id)));
 }
+// Pay periods are two weeks, starting Monday 2026-12-14 (same as trim_review.html).
+const ANCHOR = Date.UTC(2026, 11, 14, 12);
+function periodStart(d) {
+  const t = Date.parse(String(d || '').slice(0, 10) + 'T12:00:00Z'); if (isNaN(t)) return '';
+  return new Date(ANCHOR + Math.floor((t - ANCHOR) / (14 * 864e5)) * 14 * 864e5).toISOString().slice(0, 10);
+}
 const woFrom = (f) => { const m = String(f.notes || '').match(/\bWO\s*#?\s*(\d{3,6})/i); return m ? m[1] : (f.wo || f.workOrder || ''); };
 
 async function loadNames() {
@@ -74,7 +80,11 @@ exports.handler = async (event) => {
         const rows = bagRows(f.fields || {});
         const grams = rows.reduce((a, x) => a + num(x.r.grams), 0);
         const r = rv.get(f.id);
-        return { id: f.id, date: f.work_date, strain: f.strain || f.fields.strain || '', wo: woFrom(f.fields || {}),
+        // A batch can run across pay periods: totals per period, by each bag's own day.
+        const periods = {};
+        rows.forEach((x) => { const k = periodStart(x.r.day || f.work_date) || periodStart(f.work_date); const o = periods[k] || (periods[k] = { bags: 0, lb: 0 }); o.bags++; o.lb += num(x.r.grams) / G_PER_LB; });
+        if (!rows.length) periods[periodStart(f.work_date)] = { bags: 0, lb: 0 };
+        return { id: f.id, periods, date: f.work_date, strain: f.strain || f.fields.strain || '', wo: woFrom(f.fields || {}),
           uid6: String((f.fields || {}).sourceUid || '').slice(-6), pages: ic.get(f.id) || 0, bags: rows.length,
           lb: grams / G_PER_LB, corrections: (cc.get(f.id) || new Set()).size, formStatus: f.status,
           review: r ? r.review_status : 'not_reviewed', rereview: !!(r && r.needs_rereview), reviewedBy: r && r.reviewed_by, approvedBy: r && r.approved_by };
@@ -118,7 +128,7 @@ exports.handler = async (event) => {
         loadNames()
       ]);
       const rows = bagRows(f).map((x) => ({ key: x.key, n: x.i + 1, badge: x.r.employeeNo == null ? '' : String(x.r.employeeNo),
-        grams: x.r.grams, day: x.r.day || '', corrected: x.r.corrected || null }));
+        grams: x.r.grams, day: x.r.day || '', at: x.r.at || null, corrected: x.r.corrected || null }));
       const closeout = {};
       ['startingBuckedLb', 'smallsLb', 'normTrimLb', 'aPlusTrimLb', 'kiefLb', 'sugarTrimLb', 'wasteLb'].forEach((k) => { closeout[k] = f[k] == null ? null : f[k]; });
       return json(200, { ok: true, me, review, images, corrections, names, rows, closeout,
@@ -178,6 +188,7 @@ exports.handler = async (event) => {
       if (!user.canApprove) return json(403, { ok: false, error: 'Only a manager can approve.' });
       const now = new Date().toISOString();
       let next;
+      if (body.approved && form.status === 'draft') return json(409, { ok: false, error: 'This form is still a draft (more pages may arrive). Approve it after it is submitted.' });
       if (body.approved && review.needs_rereview) return json(409, { ok: false, error: 'This form needs a new review first (a page was added). Submit the review, then approve.' });
       if (body.approved) next = { ...review, review_status: 'approved', approved_by: user.name, approved_at: now };
       else { if (review.review_status !== 'approved') return json(200, { ok: true, review }); next = { ...review, review_status: 'reviewed', approved_by: null, approved_at: null }; }

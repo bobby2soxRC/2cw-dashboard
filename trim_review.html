@@ -114,6 +114,7 @@
     ['Págs<br>Pages','Págs','Pages'],['Bolsas<br>Bags','Bolsas','Bags'],['Correc.<br>Corrections','Correc.','Corrections'],['Formulario<br>Form','Formulario','Form'],['Revisión<br>Review','Revisión','Review'],
     ['Corregido / Corrected<br>Gafete / Badge','Corregido<br>Gafete','Corrected<br>Badge'],['Corregido / Corrected<br>Gramos / Grams','Corregido<br>Gramos','Corrected<br>Grams'],
     ['(gerente / manager)','(gerente)','(manager)'],
+    ['Periodo<br>Period','Periodo','Period'],['Borrador: pueden llegar más páginas. / Draft: more pages may still arrive.','Borrador: pueden llegar más páginas.','Draft: more pages may still arrive.'],['NUEVO / NEW','NUEVO','NEW'],['Varios periodos de pago / Several pay periods','Varios periodos de pago','Several pay periods'],['Nuevo desde la revisión / New since the review','Nuevo desde la revisión','New since the review'],
     ['Corte a mano y máquina · Hand &amp; machine trim','Corte a mano y máquina','Hand &amp; machine trim'],['Metrc UID<br>(last 6)','UID de Metrc<br>(últimos 6)','Metrc UID<br>(last 6)']];
   [...s0()].forEach((x) => PH.push([x[0] + ' / ' + x[1], x[0], x[1]]));
   function s0() { return [
@@ -159,8 +160,8 @@
     drawList();
   }
   function drawList() {
-    const periods = [...new Set(forms.map((f) => periodOf(f.date)).filter(Boolean))].sort().reverse();
-    const rows = forms.filter((f) => (fStatus === 'all' || (fStatus === 'open' ? (f.review !== 'approved' || f.rereview) : fStatus === 'rereview' ? f.rereview : f.review === fStatus)) && (!fPeriod || periodOf(f.date) === fPeriod));
+    const periods = [...new Set(forms.flatMap((f) => Object.keys(f.periods || {})).filter(Boolean))].sort().reverse();
+    const rows = forms.filter((f) => (fStatus === 'all' || (fStatus === 'open' ? (f.review !== 'approved' || f.rereview) : fStatus === 'rereview' ? f.rereview : f.review === fStatus)) && (!fPeriod || (f.periods && f.periods[fPeriod])));
     app.innerHTML = `
       <div class="title">Revisión de formularios / Form Review</div>
       <div class="sub">Corte a mano y máquina · Hand &amp; machine trim</div>
@@ -178,9 +179,9 @@
         ${me.canApprove ? '<button class="btn" id="imp-open">Importar páginas CSV / Import pages CSV</button>' : ''}
       </div>
       <div class="tbl-wrap"><table id="list"><thead><tr>
-        <th>Fecha<br>Date</th><th>Variedad<br>Strain</th><th>OT<br>WO</th><th>Metrc UID<br>(last 6)</th><th class="num">Págs<br>Pages</th><th class="num">Bolsas<br>Bags</th><th class="num">Total lb</th><th class="num">Correc.<br>Corrections</th><th>Formulario<br>Form</th><th>Revisión<br>Review</th></tr></thead><tbody>
+        <th>Fecha<br>Date</th><th>Variedad<br>Strain</th><th>OT<br>WO</th><th>Metrc UID<br>(last 6)</th><th class="num">Págs<br>Pages</th><th>Periodo<br>Period</th><th class="num">Bolsas<br>Bags</th><th class="num">Total lb</th><th class="num">Correc.<br>Corrections</th><th>Formulario<br>Form</th><th>Revisión<br>Review</th></tr></thead><tbody>
         ${rows.map((f) => `<tr data-id="${esc(f.id)}"><td>${esc(f.date)}</td><td>${esc(f.strain)}</td><td>${esc(f.wo)}</td><td>${esc(f.uid6)}</td>
-          <td class="num">${f.pages || '<span style="color:var(--red)">0</span>'}</td><td class="num">${f.bags}</td><td class="num">${fmt(f.lb, 2)}</td><td class="num">${f.corrections || ''}</td>
+          <td class="num">${f.pages || '<span style="color:var(--red)">0</span>'}</td><td>${Object.keys(f.periods || {}).sort().map((k) => esc(k.slice(5))).join(' · ')}${Object.keys(f.periods || {}).length > 1 ? ' <span class="pill rereview">2+</span>' : ''}</td><td class="num">${fPeriod && f.periods[fPeriod] ? f.periods[fPeriod].bags : f.bags}</td><td class="num">${fmt(fPeriod && f.periods[fPeriod] ? f.periods[fPeriod].lb : f.lb, 2)}</td><td class="num">${f.corrections || ''}</td>
           <td><span class="pill ${f.formStatus}">${f.formStatus === 'draft' ? 'borrador / draft' : 'enviado / submitted'}</span></td>
           <td><span class="pill ${f.review}">${STATUS[f.review]}</span>${f.rereview ? ' <span class="pill rereview">Revisar de nuevo / Re-review</span>' : ''}</td></tr>`).join('') || ''}
         </tbody></table>${rows.length ? '' : '<div class="empty">Nada aquí / Nothing here</div>'}</div>`;
@@ -241,6 +242,11 @@
     let g = 0; D.rows.forEach((r) => { g += Number(effective(r).grams) || 0; });
     return { bags: D.rows.length, g, lb: g / G };
   }
+  function periodTotals() {
+    const m = {};
+    D.rows.forEach((r) => { const k = periodOf(r.day || D.form.date); const o = m[k] || (m[k] = { bags: 0, g: 0 }); o.bags++; o.g += Number(effective(r).grams) || 0; });
+    return m;
+  }
 
   function drawReview() {
     const f = D.form, rv = D.review, c = D.closeout, ro = locked();
@@ -252,6 +258,7 @@
         <span><span class="pill ${f.status}">${f.status === 'draft' ? 'borrador / draft' : 'enviado / submitted'}</span></span>
         <span><span class="pill ${rv.review_status}" id="stpill">${STATUS[rv.review_status]}</span></span>
         ${rv.reviewed_by ? `<span>Revisó / Reviewed by <b>${esc(rv.reviewed_by)}</b></span>` : ''}${rv.approved_by ? `<span>Aprobó / Approved by <b>${esc(rv.approved_by)}</b></span>` : ''}</div>
+      ${f.status === 'draft' ? '<div class="banner" style="border-color:var(--gold);color:var(--gold)">Borrador: pueden llegar más páginas. / Draft: more pages may still arrive.</div>' : ''}
       ${rv.needs_rereview ? `<div class="banner" style="border-color:var(--purple);color:var(--purple)">Revisar de nuevo / Needs re-review: ${esc(rv.rereview_reason || 'se agregó una página / a page was added')} <button class="btn" id="dismiss" style="margin-left:10px">Descartar / Dismiss</button></div>` : ''}
       ${ro ? '<div class="banner">Aprobado: solo lectura. / Approved: read-only.</div>' : ''}
       <div class="rv">
@@ -261,8 +268,8 @@
             ${D.rows.map((r, i) => {
               const was = r.corrected || {}, p = pend[r.key] || {};
               const unknown = r.badge !== '' && !nameOf(r.badge);
-              return `<tr data-k="${esc(r.key)}" class="${(was.badge !== undefined || was.grams !== undefined) ? 'corr' : ''}">
-                <td>${i + 1}</td>
+              return `<tr data-k="${esc(r.key)}" title="${(rv.reviewed_at && r.at && r.at > rv.reviewed_at) ? 'Nuevo desde la revisión / New since the review' : ''}" class="${(was.badge !== undefined || was.grams !== undefined) ? 'corr' : ''}">
+                <td>${i + 1}${(rv.reviewed_at && r.at && r.at > rv.reviewed_at) ? '<span class="was" style="color:var(--purple)">NUEVO / NEW</span>' : ''}</td>
                 <td><span class="${unknown ? 'bad' : ''}">${esc(r.badge || '?')}</span>${nameOf(r.badge) ? `<span class="name">${esc(nameOf(r.badge))}</span>` : ''}${unknown ? '<span class="unk">Gafete desconocido / Unknown badge</span>' : ''}${was.badge !== undefined ? `<span class="was">era / was ${esc(was.badge)}</span>` : ''}</td>
                 <td class="num">${fmt(r.grams, 0)}${was.grams !== undefined ? `<span class="was">era / was ${esc(was.grams)}</span>` : ''}</td>
                 <td>${esc(r.day)}</td>
@@ -310,7 +317,7 @@
   }
   function drawTotals() {
     const t = totals();
-    document.getElementById('tot').innerHTML = tr(`<div><span>Bolsas / Bags</span><b>${t.bags}</b></div><div><span>Gramos / Grams</span><b>${fmt(t.g, 0)}</b></div><div><span>Libras / Lb</span><b>${fmt(t.lb, 2)}</b></div>`);
+    document.getElementById('tot').innerHTML = tr(`<div><span>Bolsas / Bags</span><b>${t.bags}</b></div><div><span>Gramos / Grams</span><b>${fmt(t.g, 0)}</b></div><div><span>Libras / Lb</span><b>${fmt(t.lb, 2)}</b></div>` + (() => { const m = periodTotals(), ks = Object.keys(m).sort(); return ks.length < 2 ? '' : ks.map((k) => `<div style="border-left:1px solid var(--border);padding-left:14px"><span>${periodLabel(k)}</span><b>${m[k].bags} / ${fmt(m[k].g / G, 2)} lb</b></div>`).join(''); })());
   }
   function setMsg(t, bad) { const m = document.getElementById('msg'); if (m) { m.textContent = tr(t); m.style.color = bad ? 'var(--red)' : 'var(--green)'; } }
 
