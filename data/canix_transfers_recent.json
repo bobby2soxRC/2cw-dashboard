@@ -1,5 +1,81 @@
 [
   {
+    "id": 3270568,
+    "name": null,
+    "manifest_number": "0012093706",
+    "facility_id": 4923,
+    "is_active": true,
+    "destinations": [
+      {
+        "id": 3645341,
+        "destination_facility": "C11-0002037-LIC",
+        "transfer_type": "Transfer",
+        "route": "Please follow GPS route.\r\n\r\nWEIGHMASTER CERTIFICATE\r\n\r\nTHIS IS TO CERTIFY that the following described commodity was weighed,\r\nmeasured, or counted by a weighmaster, whose signature is on this certificate,\r\nwho is a recognized authority of accuracy, as prescribed by Chapter 7\r\n(commencing with Section 12700) of Division 5 of the California Business and\r\nProfessions Code, administered by the Division of Measurement Standards of\r\nthe California Department of Food and Agriculture.\r\nWeighed by: Kevin Sicairos\r\nDate Weighed: 12/18/2026\r\nWeighmaster Certificate #: 0761",
+        "departure_time": "2026-12-18T15:25:00.000Z",
+        "updated_at": "2026-12-19T17:31:13.428Z",
+        "contents": [
+          {
+            "package": {
+              "id": 36225019,
+              "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2MjI1MDE5",
+              "tag": "1A406030005E0B2000011001",
+              "is_active": false,
+              "is_testing_package": false,
+              "is_trade_sample": false,
+              "status": "Transferred"
+            },
+            "status": "Accepted",
+            "sale_price": null,
+            "updated_at": "2026-12-19T17:31:14.168Z",
+            "shipped_weight": 185.0,
+            "shipped_weight_unit": "Pounds",
+            "received_weight": 185.0,
+            "received_weight_unit": "Pounds",
+            "_item": "Flower - Grape Gas",
+            "_strain": "Grape Gas",
+            "_sources": [
+              "1A406030005E0B2000009940",
+              "1A406030005E0B2000010066",
+              "1A406030007975D000009566"
+            ],
+            "_source": "1A406030005E0B2000009940"
+          },
+          {
+            "package": {
+              "id": 36225020,
+              "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2MjI1MDIw",
+              "tag": "1A406030005E0B2000011002",
+              "is_active": false,
+              "is_testing_package": false,
+              "is_trade_sample": false,
+              "status": "Transferred"
+            },
+            "status": "Accepted",
+            "sale_price": null,
+            "updated_at": "2026-12-19T17:31:14.310Z",
+            "shipped_weight": 15.0,
+            "shipped_weight_unit": "Pounds",
+            "received_weight": 15.0,
+            "received_weight_unit": "Pounds",
+            "_item": "Flower - Zoap",
+            "_strain": "ZOAP",
+            "_sources": [
+              "1A406030005E0B2000009939",
+              "1A406030005E0B2000010939",
+              "1A4060300089ABD000000143"
+            ],
+            "_source": "1A406030005E0B2000009939"
+          }
+        ]
+      }
+    ],
+    "sales_order": null,
+    "updated_at": "2026-12-19T17:31:13.332Z",
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
     "id": 3270655,
     "name": null,
     "manifest_number": "0012094865",
@@ -1710,82 +1786,6 @@
     ],
     "sales_order": null,
     "updated_at": "2026-12-19T01:27:57.564Z",
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
-    "id": 3270568,
-    "name": null,
-    "manifest_number": "0012093706",
-    "facility_id": 4923,
-    "is_active": true,
-    "destinations": [
-      {
-        "id": 3645341,
-        "destination_facility": "C11-0002037-LIC",
-        "transfer_type": "Transfer",
-        "route": "Please follow GPS route.\r\n\r\nWEIGHMASTER CERTIFICATE\r\n\r\nTHIS IS TO CERTIFY that the following described commodity was weighed,\r\nmeasured, or counted by a weighmaster, whose signature is on this certificate,\r\nwho is a recognized authority of accuracy, as prescribed by Chapter 7\r\n(commencing with Section 12700) of Division 5 of the California Business and\r\nProfessions Code, administered by the Division of Measurement Standards of\r\nthe California Department of Food and Agriculture.\r\nWeighed by: Kevin Sicairos\r\nDate Weighed: 12/18/2026\r\nWeighmaster Certificate #: 0761",
-        "departure_time": "2026-12-18T15:25:00.000Z",
-        "updated_at": "2026-12-18T23:24:58.651Z",
-        "contents": [
-          {
-            "package": {
-              "id": 36225019,
-              "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2MjI1MDE5",
-              "tag": "1A406030005E0B2000011001",
-              "is_active": true,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "In Transit"
-            },
-            "status": "Shipped",
-            "sale_price": null,
-            "updated_at": "2026-12-18T23:25:00.291Z",
-            "shipped_weight": 185.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": null,
-            "received_weight_unit": null,
-            "_item": "Flower - Grape Gas",
-            "_strain": "Grape Gas",
-            "_sources": [
-              "1A406030005E0B2000009940",
-              "1A406030005E0B2000010066",
-              "1A406030007975D000009566"
-            ],
-            "_source": "1A406030005E0B2000009940"
-          },
-          {
-            "package": {
-              "id": 36225020,
-              "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2MjI1MDIw",
-              "tag": "1A406030005E0B2000011002",
-              "is_active": true,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "In Transit"
-            },
-            "status": "Shipped",
-            "sale_price": null,
-            "updated_at": "2026-12-18T23:25:01.233Z",
-            "shipped_weight": 15.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": null,
-            "received_weight_unit": null,
-            "_item": "Flower - Zoap",
-            "_strain": "ZOAP",
-            "_sources": [
-              "1A406030005E0B2000009939",
-              "1A406030005E0B2000010939",
-              "1A4060300089ABD000000143"
-            ],
-            "_source": "1A406030005E0B2000009939"
-          }
-        ]
-      }
-    ],
-    "sales_order": null,
-    "updated_at": "2026-12-18T23:24:58.315Z",
     "_license_key_label": "All Facilities",
     "_facility_name": "Adobe: CCL22-0001284",
     "_facility_license_number": "CCL22-0001284"
@@ -24313,679 +24313,6 @@
     ],
     "sales_order": null,
     "updated_at": "2026-11-20T05:21:50.406Z",
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
-    "id": 3210762,
-    "name": null,
-    "manifest_number": "0011891108",
-    "facility_id": 4923,
-    "is_active": true,
-    "destinations": [
-      {
-        "id": 3564656,
-        "destination_facility": "C12-0000453-LIC",
-        "transfer_type": "Transfer",
-        "route": "Please follow GPS route.",
-        "departure_time": "2026-11-16T11:35:00.000Z",
-        "updated_at": "2026-11-19T20:36:24.811Z",
-        "contents": [
-          {
-            "package": {
-              "id": 35544795,
-              "tag": "1A406030005E0B2000010646",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:27.783Z",
-            "shipped_weight": 10.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 10.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - Cereal Milk",
-            "_strain": "Cereal Milk",
-            "_sources": [
-              "1A406030005E0B2000010037",
-              "1A406030007975D000000444"
-            ],
-            "_source": "1A406030005E0B2000010037"
-          },
-          {
-            "package": {
-              "id": 35544796,
-              "tag": "1A406030005E0B2000010647",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:27.994Z",
-            "shipped_weight": 5.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 5.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - BBJ",
-            "_strain": "BBJ",
-            "_sources": [
-              "1A406030005E0B2000010312",
-              "1A406030005E0B2000010064",
-              "1A4060300089ABD000000002"
-            ],
-            "_source": "1A406030005E0B2000010312"
-          },
-          {
-            "package": {
-              "id": 35544791,
-              "tag": "1A406030005E0B2000010643",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:26.825Z",
-            "shipped_weight": 19.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 19.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - Canal St Runtz",
-            "_strain": "Canal St. Runtz",
-            "_sources": [
-              "1A406030005E0B2000010320",
-              "1A406030005E0B2000010033",
-              "1A406030007975D000000453"
-            ],
-            "_source": "1A406030005E0B2000010320"
-          },
-          {
-            "package": {
-              "id": 35544793,
-              "tag": "1A406030005E0B2000010644",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:27.378Z",
-            "shipped_weight": 22.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 22.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - Pack Mule",
-            "_strain": "Pack Mule",
-            "_sources": [
-              "1A406030005E0B2000010322",
-              "1A406030005E0B2000010148",
-              "1A4060300089ABD000000011"
-            ],
-            "_source": "1A406030005E0B2000010322"
-          },
-          {
-            "package": {
-              "id": 35544794,
-              "tag": "1A406030005E0B2000010645",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:27.606Z",
-            "shipped_weight": 10.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 10.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - UK Cheese",
-            "_strain": "UK Cheese",
-            "_sources": [
-              "1A406030005E0B2000010432",
-              "1A406030005E0B2000010081",
-              "1A4060300089ABD000000098"
-            ],
-            "_source": "1A406030005E0B2000010432"
-          },
-          {
-            "package": {
-              "id": 35544798,
-              "tag": "1A406030005E0B2000010650",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:28.502Z",
-            "shipped_weight": 22.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 22.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - Banana Punch",
-            "_strain": "Banana Punch",
-            "_sources": [
-              "1A406030005E0B2000010208",
-              "1A406030005E0B2000010434",
-              "1A4060300089ABD000000085"
-            ],
-            "_source": ""
-          },
-          {
-            "package": {
-              "id": 35544799,
-              "tag": "1A406030005E0B2000010651",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:28.645Z",
-            "shipped_weight": 4.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 4.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - Tropicana Cherry",
-            "_strain": "Tropicana Cherry",
-            "_sources": [
-              "1A406030005E0B2000010318",
-              "1A406030005E0B2000010098",
-              "1A406030007975D000000441"
-            ],
-            "_source": "1A406030005E0B2000010318"
-          },
-          {
-            "package": {
-              "id": 35544800,
-              "tag": "1A406030005E0B2000010652",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:28.790Z",
-            "shipped_weight": 18.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 18.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - Garlic Juice",
-            "_strain": "Garlic Juice",
-            "_sources": [
-              "1A406030005E0B2000010515",
-              "1A406030005E0B2000010126",
-              "1A4060300089ABD000000109"
-            ],
-            "_source": "1A406030005E0B2000010515"
-          },
-          {
-            "package": {
-              "id": 35544877,
-              "tag": "1A406030005E0B2000010648",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:28.175Z",
-            "shipped_weight": 7.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 7.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - Glitter Bomb",
-            "_strain": "GBM",
-            "_sources": [
-              "1A406030005E0B2000010209",
-              "1A406030005E0B2000010341",
-              "1A4060300089ABD000000063"
-            ],
-            "_source": ""
-          },
-          {
-            "package": {
-              "id": 35544801,
-              "tag": "1A406030005E0B2000010653",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:28.961Z",
-            "shipped_weight": 1.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 1.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - Gelato #41",
-            "_strain": "Gelato 41",
-            "_sources": [
-              "1A406030005E0B2000010636",
-              "1A406030005E0B2000010005",
-              "1A406030007975D000000428",
-              "1A406030007975D000000429",
-              "1A406030007975D000000430",
-              "1A406030007975D000000431"
-            ],
-            "_source": "1A406030005E0B2000010636"
-          },
-          {
-            "package": {
-              "id": 35544797,
-              "tag": "1A406030005E0B2000010649",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T20:36:28.347Z",
-            "shipped_weight": 22.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 22.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Flower - Permanent Marker",
-            "_strain": "P.Marker",
-            "_sources": [
-              "1A406030005E0B2000010343",
-              "1A406030005E0B2000010207",
-              "1A406030007975D000000462"
-            ],
-            "_source": "1A406030005E0B2000010343"
-          }
-        ]
-      }
-    ],
-    "sales_order": null,
-    "updated_at": "2026-11-19T20:36:24.600Z",
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
-    "id": 3217959,
-    "name": null,
-    "manifest_number": "0011913385",
-    "facility_id": 4923,
-    "is_active": true,
-    "destinations": [
-      {
-        "id": 3574369,
-        "destination_facility": "C11-0002020-LIC",
-        "transfer_type": "Transfer",
-        "route": "Please follow GPS route.",
-        "departure_time": "2026-11-18T17:50:00.000Z",
-        "updated_at": "2026-11-19T18:00:51.402Z",
-        "contents": [
-          {
-            "package": {
-              "id": 35458811,
-              "tag": "1A406030005E0B2000010480",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:27.058Z",
-            "shipped_weight": 15.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 15.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - Lemon Cherry Gelato",
-            "_strain": "Lemon Cherry Gelato",
-            "_sources": [
-              "1A406030005E0B2000003435",
-              "1A4060300049C1A000002453",
-              "1A4060300032386000001006",
-              "1A4060300049C1A000001511",
-              "1A4060300049C1A000001577",
-              "1A4060300049C1A000001578",
-              "1A4060300049C1A000001579",
-              "1A4060300049C1A000001580",
-              "1A4060300049C1A000001582",
-              "1A4060300049C1A000001583",
-              "1A4060300049C1A000001584",
-              "1A4060300049C1A000001585",
-              "1A4060300049C1A000001611",
-              "1A4060300049C1A000001612",
-              "1A4060300049C1A000001613",
-              "1A4060300049C1A000001615",
-              "1A4060300049C1A000001622",
-              "1A4060300049C1A000001625",
-              "1A4060300049C1A000001672",
-              "1A4060300049C1A000001673",
-              "1A4060300049C1A000001674",
-              "1A4060300049C1A000001675",
-              "1A4060300049C1A000001676",
-              "1A4060300049C1A000001677",
-              "1A4060300049C1A000001678",
-              "1A4060300049C1A000001679",
-              "1A4060300049C1A000001680",
-              "1A4060300049C1A000001683",
-              "1A4060300049C1A000002393",
-              "1A4060300049C1A000002395",
-              "1A4060300049C1A000002396",
-              "1A4060300049C1A000002397",
-              "1A4060300049C1A000002398",
-              "1A4060300049C1A000002399",
-              "1A4060300049C1A000002401",
-              "1A4060300049C1A000002402",
-              "1A4060300049C1F000000067",
-              "1A406030007286F000000018",
-              "1A406030007286F000000019",
-              "1A406030007286F000000021",
-              "1A4060300"
-            ],
-            "_source": "1A406030005E0B2000003435"
-          },
-          {
-            "package": {
-              "id": 35624447,
-              "tag": "1A406030005E0B2000010813",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:27.261Z",
-            "shipped_weight": 5.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 5.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - Super Runtz",
-            "_strain": "Super Runtz",
-            "_sources": [
-              "1A406030005E0B2000010011",
-              "1A4060300065EDD000507045",
-              "1A4060300065EDD000490710"
-            ],
-            "_source": "1A406030005E0B2000010011"
-          },
-          {
-            "package": {
-              "id": 35624448,
-              "tag": "1A406030005E0B2000010814",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:27.423Z",
-            "shipped_weight": 16.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 16.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - Total Eclipse",
-            "_strain": "Total Eclipse",
-            "_sources": [
-              "1A406030005E0B2000003450",
-              "1A4060300049C1A000002500",
-              "1A4060300049C1A000002402",
-              "1A4060300049C1C000001655",
-              "1A4060300049C1C000001656",
-              "1A4060300049C1C000001657",
-              "1A4060300049C1C000001658"
-            ],
-            "_source": "1A406030005E0B2000003450"
-          },
-          {
-            "package": {
-              "id": 35624462,
-              "tag": "1A406030005E0B2000010815",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:27.620Z",
-            "shipped_weight": 21.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 21.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - White Runtz",
-            "_strain": "White Runtz",
-            "_sources": [
-              "1A406030005E0B2000010708",
-              "1A406030005E0B2000010477",
-              "1A406030005E0B2000003442",
-              "1A406030005E0B2000010342",
-              "1A4060300049C1A000002453",
-              "1A406030005E0B2000010209"
-            ],
-            "_source": "1A406030005E0B2000010708"
-          },
-          {
-            "package": {
-              "id": 35624463,
-              "tag": "1A406030005E0B2000010816",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:27.883Z",
-            "shipped_weight": 17.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 17.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - Obama Runtz",
-            "_strain": "Obama Runtz",
-            "_sources": [
-              "1A406030005E0B2000003455",
-              "1A4060300065EDD000490705",
-              "1A4060300065EDD000490698"
-            ],
-            "_source": "1A406030005E0B2000003455"
-          },
-          {
-            "package": {
-              "id": 35624464,
-              "tag": "1A406030005E0B2000010817",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:31.403Z",
-            "shipped_weight": 13.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 13.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - Glitter Bomb",
-            "_strain": "Glitter Bomb",
-            "_sources": [
-              "1A406030005E0B2000010031",
-              "1A4060300065EDD000527764",
-              "1A4060300065EDD000518789"
-            ],
-            "_source": "1A406030005E0B2000010031"
-          },
-          {
-            "package": {
-              "id": 35458916,
-              "tag": "1A406030005E0B2000010482",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:31.660Z",
-            "shipped_weight": 12.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 12.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - Zoap",
-            "_strain": "ZOAP",
-            "_sources": [
-              "1A406030005E0B2000003443",
-              "1A406030005E0B2000003475",
-              "1A4060300049C1A000002453",
-              "1A4060300049C1A000002455",
-              "1A4060300049C1A000002500",
-              "1A4060300032386000001006",
-              "1A4060300049C1A000001511",
-              "1A4060300049C1A000001577",
-              "1A4060300049C1A000001578",
-              "1A4060300049C1A000001579",
-              "1A4060300049C1A000001580",
-              "1A4060300049C1A000001582",
-              "1A4060300049C1A000001583",
-              "1A4060300049C1A000001584",
-              "1A4060300049C1A000001585",
-              "1A4060300049C1A000001611",
-              "1A4060300049C1A000001612",
-              "1A4060300049C1A000001613",
-              "1A4060300049C1A000001615",
-              "1A4060300049C1A000001622",
-              "1A4060300049C1A000001625",
-              "1A4060300049C1A000001672",
-              "1A4060300049C1A000001673",
-              "1A4060300049C1A000001674",
-              "1A4060300049C1A000001675",
-              "1A4060300049C1A000001676",
-              "1A4060300049C1A000001677",
-              "1A4060300049C1A000001678",
-              "1A4060300049C1A000001679",
-              "1A4060300049C1A000001680",
-              "1A4060300049C1A000001683",
-              "1A4060300049C1A000002393",
-              "1A4060300049C1A000002395",
-              "1A4060300049C1A000002396",
-              "1A4060300049C1A000002397",
-              "1A4060300049C1A000002398",
-              "1A4060300049C1A000002399",
-              "1A4060300049C1A000002401",
-              "1A4060300049C1A000002402",
-              "1A4060300049C1F000000067",
-              "1A406030007286F000000018",
-              "1A406030007286F000000019",
-              "1A406030007286F000000021",
-              "1A4060300",
-              "1A4060300049C1A000001574",
-              "1A4060300049C1A000001575",
-              "1A4060300049C1A000001626",
-              "1A4060300049C1C000001655",
-              "1A4060300049C1C000001656",
-              "1A4060300049C1C000001657",
-              "1A4060300049C1C000001658"
-            ],
-            "_source": ""
-          },
-          {
-            "package": {
-              "id": 35624580,
-              "tag": "1A406030005E0B2000010818",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:32.609Z",
-            "shipped_weight": 8.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 8.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - It'z Pluto",
-            "_strain": "It'z Pluto",
-            "_sources": [
-              "1A406030005E0B2000010014",
-              "1A406030005E0B2000010126",
-              "1A4060300065EDD000507045",
-              "1A4060300089ABD000000109",
-              "1A4060300065EDD000490710"
-            ],
-            "_source": ""
-          },
-          {
-            "package": {
-              "id": 35624427,
-              "tag": "1A406030005E0B2000010821",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:31.804Z",
-            "shipped_weight": 15.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 15.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - Canal St Runtz",
-            "_strain": "Canal St. Runtz",
-            "_sources": [
-              "1A406030005E0B2000010716",
-              "1A406030005E0B2000010490",
-              "1A406030005E0B2000010321",
-              "1A406030005E0B2000010344",
-              "1A406030005E0B2000010033",
-              "1A406030005E0B2000010207"
-            ],
-            "_source": "1A406030005E0B2000010716"
-          },
-          {
-            "package": {
-              "id": 35624485,
-              "tag": "1A406030005E0B2000010819",
-              "is_active": false,
-              "is_testing_package": false,
-              "is_trade_sample": false,
-              "status": "Transferred"
-            },
-            "status": "Accepted",
-            "sale_price": null,
-            "updated_at": "2026-11-19T18:01:32.436Z",
-            "shipped_weight": 14.0,
-            "shipped_weight_unit": "Pounds",
-            "received_weight": 14.0,
-            "received_weight_unit": "Pounds",
-            "_item": "Smalls - Galactic Warheadz",
-            "_strain": "Galactic Warheadz",
-            "_sources": [
-              "1A406030005E0B2000010297",
-              "1A406030005E0B2000010074",
-              "1A4060300089ABD000000041"
-            ],
-            "_source": "1A406030005E0B2000010297"
-          }
-        ]
-      }
-    ],
-    "sales_order": null,
-    "updated_at": "2026-11-19T18:00:51.144Z",
     "_license_key_label": "All Facilities",
     "_facility_name": "Adobe: CCL22-0001284",
     "_facility_license_number": "CCL22-0001284"
