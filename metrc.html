@@ -512,10 +512,10 @@
   async function load() {
     if (!client) return t(L.noData);
     const [f, q] = await Promise.all([
-      client.from('operations_forms').select('*').eq('status', 'submitted').in('station_key', METRC_STATIONS)
+      selectAll(() => client.from('operations_forms').select('*').eq('status', 'submitted').in('station_key', METRC_STATIONS)
         .neq('owner_user', 'paper_import')
-        .order('submitted_at', { ascending: true }).limit(5000),
-      client.from('metrc_queue').select('*').limit(10000)
+        .order('submitted_at', { ascending: true }).order('id')),
+      selectAll(() => client.from('metrc_queue').select('*').order('form_id'))
     ]);
     if (f.error) { console.error('metrc forms', f.error); return t(L.noData); }
     if (q.error) { console.error('metrc_queue', q.error); return /does not exist|schema cache/i.test(q.error.message || '') ? t(L.noTable) : t(L.noData); }

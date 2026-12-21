@@ -285,14 +285,28 @@ function flattenRecord(row) {
 // All submitted records for one station, shaped for ops_analytics.js. Falls
 // back to the static JSON file when Supabase isn't configured yet, so the
 // dashboard still works on a fresh checkout.
+// Supabase returns at most 1,000 rows per request whatever limit is asked
+// for, so anything that can grow past that is read a page at a time. `build`
+// makes a fresh query with a stable order. -> {data, error}
+async function selectAll(build) {
+  const out = [];
+  for (let page = 0; page < 100; page++) {
+    const { data, error } = await build().range(page * 1000, page * 1000 + 999);
+    if (error) return { data: null, error };
+    out.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  return { data: out, error: null };
+}
+
 async function loadSubmitted(stationKey) {
   const client = getClient();
   if (!client) return loadJson(`/data/operations/${stationKey}.json`, []);
-  const { data, error } = await client.from(TABLE).select('*')
+  const { data, error } = await selectAll(() => client.from(TABLE).select('*')
     .eq('station_key', stationKey).eq('status', 'submitted')
-    .order('submitted_at', { ascending: true });
+    .order('submitted_at', { ascending: true }).order('id'));
   if (error) { console.error('loadSubmitted', error); return []; }
-  return (data || []).map(flattenRecord);
+  return data.map(flattenRecord);
 }
 
 // ── Trim cost split (Labor Log → Cost / lb) ─────────────────────────────────
