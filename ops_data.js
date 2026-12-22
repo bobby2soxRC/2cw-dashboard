@@ -361,7 +361,7 @@ function buckTargetFor(queue, uid, bucked) {
   const k = Object.keys((queue && queue.targets) || {}).find((u) => uidTailMatch(u, uid));
   const x = k && queue.targets[k];
   if (!x || !(Number(x.lb) > 0)) return null;
-  const usedUp = (bucked || []).some((b) => b.sourceUid && uidTailMatch(b.sourceUid, uid) && String(b.submittedAt || '') > String(x.at || ''));
+  const usedUp = (bucked || []).some((b) => b.sourceUid && lotUidMatch(b.sourceUid, uid) && String(b.submittedAt || '') > String(x.at || ''));
   return usedUp ? null : Number(x.lb);
 }
 
@@ -453,7 +453,7 @@ async function loadTrimQueue() {
   const done = (trimmed || []).map((r) => r.sourceUid).filter(Boolean);
   const drafts = (openTrims || []).filter((d) => d.fields && d.fields.sourceUid);
   // A package bucked in rounds is waiting while it has a round not trimmed yet.
-  const waiting = (l) => (l.chain ? l.pending : !done.some((u) => uidTailMatch(u, l.sourceUid)));
+  const waiting = (l) => (l.chain ? l.pending : !done.some((u) => lotUidMatch(u, l.sourceUid)));
   const items = orderTrimQueue(all.filter(waiting), queue).map((l) => {
     const d = drafts.find((x) => uidTailMatch(x.fields.sourceUid, l.sourceUid));
     return withTrimmed(d ? { ...l, draftId: d.id } : l, d ? d.fields.weights : []);

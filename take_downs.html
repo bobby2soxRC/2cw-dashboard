@@ -354,8 +354,8 @@
     if (r._deleted || r.status === 'draft') return null;
     if (stateCache.has(r.id)) return stateCache.get(r.id);
     const ids = uidsOf(r);
-    const recs = bucks.filter((b) => b.sourceUid && ids.some((u) => uidTailMatch(b.sourceUid, u)));
-    const open = buckOpen.some((b) => (b.fields || {}).sourceUid && ids.some((u) => uidTailMatch(b.fields.sourceUid, u)));
+    const recs = bucks.filter((b) => b.sourceUid && ids.some((u) => lotUidMatch(b.sourceUid, u)));
+    const open = buckOpen.some((b) => (b.fields || {}).sourceUid && ids.some((u) => lotUidMatch(b.fields.sourceUid, u)));
     let s;
     if (recs.length) {
       const last = recs.reduce((a, b) => (String(b.submittedAt || '') > String(a.submittedAt || '') ? b : a));

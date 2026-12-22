@@ -332,7 +332,9 @@ const RawStock = (function () {
       let left = Number(c.lb) || 0;
       const tab = c.tab || CAT_TAB[c.cat];
       if (!(left > 0) || !tab || !c.uid) return;
-      const fits = (r, tb) => r.tab === tb && r.recId !== c.id && r.lb > 0 && (uidTailMatch(r.uid, c.uid) || uidTailMatch(r.lotUid, c.uid)) &&
+      // Bucking and trim forms: a paper-era short code isn't a later tag.
+      const same = ['buck', 'hand_trim', 'machine_trim'].includes(c.station) ? lotUidMatch : uidTailMatch;
+      const fits = (r, tb) => r.tab === tb && r.recId !== c.id && r.lb > 0 && (same(r.uid, c.uid) || same(r.lotUid, c.uid)) &&
         (tb !== 'trim' || catFits(r, c)) && !(c.station === 'smalls_trim' && r.station === 'smalls_trim');
       const byDate = (a, b) => a.date.localeCompare(b.date);
       [...out.filter((r) => fits(r, tab)).sort(byDate), ...(ALSO_TAB[tab] ? out.filter((r) => fits(r, ALSO_TAB[tab])).sort(byDate) : [])]
@@ -422,7 +424,7 @@ const RawStock = (function () {
 
     // On-Stem — what's ready to buck (less boxes pulled on an open bucking
     // page) and what's on hold.
-    const bucked = (uid) => d.bucks.some((b) => uidTailMatch(b.sourceUid, uid));
+    const bucked = (uid) => d.bucks.some((b) => lotUidMatch(b.sourceUid, uid));
     d.bq.items.forEach((p) => {
       const lb = p.leftLb != null ? p.leftLb : p.unbuckedLb;
       add('onstem', p, { key: `${p.id}:onstem:${normUid(p.sourceUid)}`, uid: normUid(p.sourceUid), lb,
@@ -443,7 +445,7 @@ const RawStock = (function () {
     const drafts = handDrafts(d);
     d.tq.items.forEach((l) => {
       // (A package bucked in rounds already left out what's been trimmed.)
-      if (!l.chain && d.machine.some((m) => uidTailMatch(m.sourceUid, l.sourceUid))) return;
+      if (!l.chain && d.machine.some((m) => lotUidMatch(m.sourceUid, l.sourceUid))) return;
       const dr = l.draftId && drafts.find((x) => x.id === l.draftId);
       const rest = dr ? ['smallsLb', 'normTrimLb', 'aPlusTrimLb', 'sugarTrimLb', 'wasteLb'].reduce((a, k) => a + (Number(dr[k]) || 0), 0) : 0;
       const lb = Number(l.buckedFlowerLb || 0) - Number(l.trimmedLb || 0) - rest;

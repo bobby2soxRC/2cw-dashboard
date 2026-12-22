@@ -173,6 +173,15 @@ function uidTailMatch(a, b) {
   if (Math.min(a.length, b.length) < 4) return false;
   return a.endsWith(b) || b.endsWith(a);
 }
+// Is a Bucking / Hand Trim / Machine Trim record's UID this package's? Like
+// uidTailMatch, except that a short code (under 6 characters — the paper-era
+// records carry just "1021") never stands for a full Metrc tag: tag endings
+// repeat, so it would mark a later package as already bucked.
+function lotUidMatch(a, b) {
+  const x = normUid(a), y = normUid(b);
+  if (Math.max(x.length, y.length) >= 24 && Math.min(x.length, y.length) < 6) return false;
+  return uidTailMatch(x, y);
+}
 // Fresh Frozen ticked, or a Drying / Freezer Location that's a freezer
 // (FRZ-1…, or "Freezer" typed under Other) — the same rule the Today board's
 // Wet Intake by farm uses, so a missed tick can't leave it "drying".
@@ -365,7 +374,7 @@ function buckablePackages(downs, bucked) {
   const r2 = (x) => Math.round(x * 100) / 100;
   // null: never bucked; else { left, before } — left 0 means done.
   const buckState = (uid) => {
-    const recs = (bucked || []).filter((b) => b.sourceUid && uidTailMatch(b.sourceUid, uid));
+    const recs = (bucked || []).filter((b) => b.sourceUid && lotUidMatch(b.sourceUid, uid));
     if (!recs.length) return null;
     const last = recs.reduce((a, b) => (String(b.submittedAt || '') > String(a.submittedAt || '') ? b : a));
     return { left: buckLeftLb(last), before: r2(recs.reduce((a, b) => a + (Number(b.startingDryLb) || 0), 0)) };
@@ -429,16 +438,16 @@ function buckedLots(bucks, downs, intakes, openBucks, trims) {
   const newest = (a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.submittedAt || '').localeCompare(String(a.submittedAt || ''));
   // Packages bucked in rounds.
   const chainUids = new Set((bucks || []).filter((r) => buckLeftLb(r) > 0).map((r) => normUid(r.sourceUid)).filter(Boolean));
-  const inChain = (uid) => [...chainUids].some((u) => uidTailMatch(u, uid));
+  const inChain = (uid) => [...chainUids].some((u) => lotUidMatch(u, uid));
   const chains = [];
   if (chainUids.size) {
     chainUids.forEach((uid) => {
-      const recs = (bucks || []).filter((r) => r.sourceUid && uidTailMatch(r.sourceUid, uid))
+      const recs = (bucks || []).filter((r) => r.sourceUid && lotUidMatch(r.sourceUid, uid))
         .sort((a, b) => String(a.submittedAt || '').localeCompare(String(b.submittedAt || '')));
       if (!trims) { chains.push(...recs); return; }
-      const lastTrim = (trims || []).filter((x) => x.sourceUid && uidTailMatch(x.sourceUid, uid))
+      const lastTrim = (trims || []).filter((x) => x.sourceUid && lotUidMatch(x.sourceUid, uid))
         .reduce((a, x) => (String(x.submittedAt || '') > a ? String(x.submittedAt || '') : a), '');
-      const page = open.find((d) => uidTailMatch(d.sourceUid, uid));
+      const page = open.find((d) => lotUidMatch(d.sourceUid, uid));
       // All trimmed: the whole package's weights (Hand Trim's list of lots done).
       const after = recs.filter((r) => String(r.submittedAt || '') > lastTrim);
       const since = after.length || page ? after : recs;
