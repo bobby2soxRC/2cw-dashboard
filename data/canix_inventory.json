@@ -30646,6 +30646,7 @@
   },
   {
     "id": 34949560,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM0OTQ5NTYw",
     "tag": "1A406030005E0B2000010062",
     "is_active": true,
     "is_testing_package": false,
@@ -30653,6 +30654,7 @@
     "status": "In Progress",
     "item": {
       "id": 3498168,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM0OTgxNjg=",
       "name": "Unbucked Flower - S/N",
       "sku": null,
       "is_active": true,
@@ -30663,7 +30665,11 @@
         "quantity_type": "WeightBased",
         "product_category": "Buds"
       },
-      "sub_type": null,
+      "sub_type": {
+        "id": 18303,
+        "name": "Unbucked Flower",
+        "updated_at": "2026-11-29T04:38:16.811Z"
+      },
       "brand": null,
       "product_id": null,
       "product_brand": null,
@@ -30683,6 +30689,7 @@
       "description": "",
       "allergens": "",
       "transfer_source_license": null,
+      "metrc_item_code": null,
       "sage_item": null,
       "leaflink_item": null,
       "dutchie_product": null,
@@ -30692,14 +30699,15 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-11-21T01:25:07.574Z"
+      "updated_at": "2026-12-24T21:52:46.304Z"
     },
     "facility_id": 4923,
-    "weight": 389.0,
+    "weight": 134.3,
     "original_weight": 389.0,
     "weight_unit": "Pounds",
     "implied_weight": "",
     "packaged_date": "2026-10-22T00:00:00.000Z",
+    "harvest_date": "2026-10-11",
     "expiration_date": null,
     "location": null,
     "received_date": null,
@@ -30707,8 +30715,8 @@
     "lot_id": null,
     "cultivation_tax": null,
     "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
     "source_packages": [
       {
         "id": 34641345,
@@ -30724,7 +30732,30 @@
         }
       }
     ],
-    "destination_packages": [],
+    "destination_packages": [
+      {
+        "id": 36435627,
+        "tag": "1A406030005E0B2000011043",
+        "weight": 170.5,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3583430,
+          "name": "Bucked Flower - S/N",
+          "sku": null
+        }
+      },
+      {
+        "id": 36435628,
+        "tag": "1A406030005E0B2000011044",
+        "weight": 84.2,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3527333,
+          "name": "Shake - S/N",
+          "sku": null
+        }
+      }
+    ],
     "source_harvests": "AGP0027-SN-T6-10-11-2026",
     "source_facility": null,
     "source_facility_name": null,
@@ -30735,9 +30766,9 @@
       "updated_at": "2026-11-21T00:25:22.224Z"
     },
     "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
       "total": 0.0
     },
     "original_cogs": {
@@ -30747,7 +30778,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-11-21T00:28:13.787Z",
+    "updated_at": "2026-12-24T21:54:32.103Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -83234,7 +83265,11 @@
         "quantity_type": "WeightBased",
         "product_category": "Buds"
       },
-      "sub_type": null,
+      "sub_type": {
+        "id": 18303,
+        "name": "Unbucked Flower",
+        "updated_at": "2026-11-29T04:38:16.811Z"
+      },
       "brand": null,
       "product_id": null,
       "product_brand": null,
@@ -83254,6 +83289,7 @@
       "description": "",
       "allergens": "",
       "transfer_source_license": null,
+      "metrc_item_code": null,
       "sage_item": null,
       "leaflink_item": null,
       "dutchie_product": null,
@@ -83263,10 +83299,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-08T23:15:58.049Z"
+      "updated_at": "2026-12-24T21:53:34.769Z"
     },
     "facility_id": 4923,
-    "weight": 543.93,
+    "weight": 306.58,
     "original_weight": 955.0,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -83297,6 +83333,39 @@
       }
     ],
     "destination_packages": [
+      {
+        "id": 35766699,
+        "tag": "1A406030005E0B2000004336",
+        "weight": 46.78,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3541266,
+          "name": "Shake - Wedding Cake",
+          "sku": null
+        }
+      },
+      {
+        "id": 35838449,
+        "tag": "1A406030005E0B2000010908",
+        "weight": 82.38,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 2977919,
+          "name": "Flower - Wedding Cake",
+          "sku": null
+        }
+      },
+      {
+        "id": 35838450,
+        "tag": "1A406030005E0B2000010909",
+        "weight": 33.97,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3544089,
+          "name": "Unfinished Smalls - Wedding Cake",
+          "sku": null
+        }
+      },
       {
         "id": 35984244,
         "tag": "1A406030005E0B2000009346",
@@ -83353,20 +83422,9 @@
         }
       },
       {
-        "id": 35766699,
-        "tag": "1A406030005E0B2000004336",
-        "weight": 46.78,
-        "weight_unit": "Pounds",
-        "item": {
-          "id": 3541266,
-          "name": "Shake - Wedding Cake",
-          "sku": null
-        }
-      },
-      {
-        "id": 35838449,
-        "tag": "1A406030005E0B2000010908",
-        "weight": 82.38,
+        "id": 36435708,
+        "tag": "1A406030005E0B2000009743",
+        "weight": 73.34,
         "weight_unit": "Pounds",
         "item": {
           "id": 2977919,
@@ -83375,13 +83433,46 @@
         }
       },
       {
-        "id": 35838450,
-        "tag": "1A406030005E0B2000010909",
-        "weight": 33.97,
+        "id": 36435709,
+        "tag": "1A406030005E0B2000009744",
+        "weight": 37.64,
         "weight_unit": "Pounds",
         "item": {
           "id": 3544089,
           "name": "Unfinished Smalls - Wedding Cake",
+          "sku": null
+        }
+      },
+      {
+        "id": 36435710,
+        "tag": "1A406030005E0B2000009745",
+        "weight": 67.1,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3541266,
+          "name": "Shake - Wedding Cake",
+          "sku": null
+        }
+      },
+      {
+        "id": 36435711,
+        "tag": "1A406030005E0B2000009746",
+        "weight": 57.82,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3554835,
+          "name": "Trim - Wedding Cake",
+          "sku": null
+        }
+      },
+      {
+        "id": 36435712,
+        "tag": "1A406030005E0B2000009747",
+        "weight": 1.45,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3554102,
+          "name": "Trim A - Wedding Cake",
           "sku": null
         }
       }
@@ -83408,7 +83499,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-09T23:34:13.791Z",
+    "updated_at": "2026-12-24T21:54:32.077Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -95351,7 +95442,11 @@
         "quantity_type": "WeightBased",
         "product_category": "Buds"
       },
-      "sub_type": null,
+      "sub_type": {
+        "id": 18303,
+        "name": "Unbucked Flower",
+        "updated_at": "2026-11-29T04:38:16.811Z"
+      },
       "brand": null,
       "product_id": null,
       "product_brand": null,
@@ -95371,6 +95466,7 @@
       "description": "",
       "allergens": "",
       "transfer_source_license": null,
+      "metrc_item_code": null,
       "sage_item": null,
       "leaflink_item": null,
       "dutchie_product": null,
@@ -95380,10 +95476,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-01T22:34:16.490Z"
+      "updated_at": "2026-12-24T21:53:14.502Z"
     },
     "facility_id": 4923,
-    "weight": 287.5,
+    "weight": 68.79,
     "original_weight": 287.5,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -95396,8 +95492,8 @@
     "lot_id": null,
     "cultivation_tax": null,
     "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
     "source_packages": [
       {
         "id": 35023049,
@@ -95413,7 +95509,63 @@
         }
       }
     ],
-    "destination_packages": [],
+    "destination_packages": [
+      {
+        "id": 36435657,
+        "tag": "1A406030005E0B2000009967",
+        "weight": 61.0,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3529340,
+          "name": "Flower - Zoap",
+          "sku": null
+        }
+      },
+      {
+        "id": 36435658,
+        "tag": "1A406030005E0B2000009968",
+        "weight": 51.06,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3454363,
+          "name": "Unfinished Smalls - Zoap",
+          "sku": null
+        }
+      },
+      {
+        "id": 36435659,
+        "tag": "1A406030005E0B2000009969",
+        "weight": 47.4,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3551575,
+          "name": "Shake - Zoap",
+          "sku": null
+        }
+      },
+      {
+        "id": 36435660,
+        "tag": "1A406030005E0B2000009970",
+        "weight": 58.27,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3551578,
+          "name": "Trim - Zoap",
+          "sku": null
+        }
+      },
+      {
+        "id": 36435661,
+        "tag": "1A406030005E0B2000009971",
+        "weight": 0.98,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3551581,
+          "name": "Trim A - Zoap",
+          "sku": null
+        }
+      }
+    ],
     "source_harvests": "AGP0027-ZP-T5-10-26-2026",
     "source_facility": null,
     "source_facility_name": null,
@@ -95424,9 +95576,9 @@
       "updated_at": "2026-11-21T00:25:22.224Z"
     },
     "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
       "total": 0.0
     },
     "original_cogs": {
@@ -95436,7 +95588,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-09T23:38:00.533Z",
+    "updated_at": "2026-12-24T21:54:32.052Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -110527,122 +110679,6 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 35910680,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTEwNjgw",
-    "tag": "1A406030005E0B2000009434",
-    "is_active": true,
-    "is_testing_package": false,
-    "is_trade_sample": false,
-    "status": "In Progress",
-    "item": {
-      "id": 3550432,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTA0MzI=",
-      "name": "Trim - GC",
-      "sku": null,
-      "is_active": true,
-      "facility_id": 4923,
-      "type": {
-        "id": 119089,
-        "name": "Shake",
-        "quantity_type": "WeightBased",
-        "product_category": "Buds"
-      },
-      "sub_type": null,
-      "brand": null,
-      "product_id": null,
-      "product_brand": null,
-      "quantity_type": "WeightBased",
-      "current_standard_cost": null,
-      "notes": null,
-      "accounting_inventory_type": null,
-      "strain": null,
-      "weight_unit": "Pounds",
-      "unit_weight": null,
-      "unit_weight_unit": null,
-      "case_quantity": null,
-      "case_quantity_unit": null,
-      "description": "",
-      "allergens": "",
-      "transfer_source_license": null,
-      "metrc_item_code": null,
-      "sage_item": null,
-      "leaflink_item": null,
-      "dutchie_product": null,
-      "bills_of_materials": [],
-      "phenotype": null,
-      "total_for_sale": 0.0,
-      "ordered": 0.0,
-      "backordered": 0.0,
-      "unordered": 0.0,
-      "updated_at": "2026-12-22T17:45:55.705Z"
-    },
-    "facility_id": 4923,
-    "weight": 0.0,
-    "original_weight": 8.05,
-    "weight_unit": "Pounds",
-    "implied_weight": "",
-    "packaged_date": "2026-12-04T00:00:00.000Z",
-    "harvest_date": "2026-10-15",
-    "expiration_date": null,
-    "location": null,
-    "received_date": null,
-    "production_batch": null,
-    "lot_id": null,
-    "cultivation_tax": null,
-    "available_for_sale": false,
-    "cannabis_cogs": 0.0,
-    "non_cannabis_inventory_cogs": null,
-    "source_packages": [
-      {
-        "id": 35399119,
-        "tag": "1A406030005E0B2000010459",
-        "weight": 8.05,
-        "weight_unit": "Pounds",
-        "pulled_weight": 8.05,
-        "pulled_weight_unit": "Pounds",
-        "item": {
-          "id": 3523788,
-          "name": "Unfinished Smalls - GC",
-          "sku": null
-        }
-      }
-    ],
-    "destination_packages": [],
-    "source_harvests": "WC2179-GC-T5-10-15-2026",
-    "source_facility": null,
-    "source_facility_name": null,
-    "notes": null,
-    "brand": {
-      "id": 3984,
-      "name": "AHD 2179",
-      "updated_at": "2026-11-21T00:34:20.910Z"
-    },
-    "cogs": {
-      "labor": 0.0,
-      "non_cannabis": null,
-      "cannabis": 0.0,
-      "total": 0.0
-    },
-    "original_cogs": {
-      "labor": 0.0,
-      "non_cannabis": null,
-      "cannabis": 0.0,
-      "total": 0.0
-    },
-    "harvests": [],
-    "updated_at": "2026-12-22T17:45:55.697Z",
-    "test_results": null,
-    "lab_test_url": null,
-    "coa_url": null,
-    "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
-    },
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
     "id": 35917565,
     "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTE3NTY1",
     "tag": "1A406030005E0B2000009321",
@@ -113071,400 +113107,6 @@
     },
     "harvests": [],
     "updated_at": "2026-12-09T23:31:03.307Z",
-    "test_results": null,
-    "lab_test_url": null,
-    "coa_url": null,
-    "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
-    },
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
-    "id": 35951611,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM1OTUxNjEx",
-    "tag": "1A406030005E0B2000010954",
-    "is_active": true,
-    "is_testing_package": false,
-    "is_trade_sample": false,
-    "status": "In Progress",
-    "item": {
-      "id": 2975633,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzI5NzU2MzM=",
-      "name": "Trim - Mix",
-      "sku": null,
-      "is_active": true,
-      "facility_id": 4923,
-      "type": {
-        "id": 119084,
-        "name": "Leaf",
-        "quantity_type": "WeightBased",
-        "product_category": "ShakeTrim"
-      },
-      "sub_type": {
-        "id": 18293,
-        "name": "Trim",
-        "updated_at": "2026-11-24T22:54:38.614Z"
-      },
-      "brand": null,
-      "product_id": null,
-      "product_brand": null,
-      "quantity_type": "WeightBased",
-      "current_standard_cost": null,
-      "notes": null,
-      "accounting_inventory_type": null,
-      "strain": {
-        "id": 648716,
-        "name": "Mix"
-      },
-      "weight_unit": "Pounds",
-      "unit_weight": null,
-      "unit_weight_unit": null,
-      "case_quantity": null,
-      "case_quantity_unit": null,
-      "description": "",
-      "allergens": "",
-      "transfer_source_license": null,
-      "metrc_item_code": null,
-      "sage_item": null,
-      "leaflink_item": null,
-      "dutchie_product": null,
-      "bills_of_materials": [],
-      "phenotype": null,
-      "total_for_sale": 28.88,
-      "ordered": 0.0,
-      "backordered": 0.0,
-      "unordered": 28.88,
-      "updated_at": "2026-12-22T17:45:55.650Z"
-    },
-    "facility_id": 4923,
-    "weight": 0.0,
-    "original_weight": 626.81,
-    "weight_unit": "Pounds",
-    "implied_weight": "",
-    "packaged_date": "2026-12-07T00:00:00.000Z",
-    "harvest_date": "2026-08-19",
-    "expiration_date": null,
-    "location": null,
-    "received_date": null,
-    "production_batch": null,
-    "lot_id": null,
-    "cultivation_tax": null,
-    "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
-    "source_packages": [
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000004320",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000004321",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000004322",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000004328",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000004330",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010080",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010098",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010139",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010154",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010155",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010219",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010354",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010356",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010368",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010386",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010393",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010433",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010448",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010503",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010505",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010521",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010522",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010538",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010568",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010594",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010602",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010753",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010793",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000010907",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      }
-    ],
-    "destination_packages": [
-      {
-        "id": 36125363,
-        "tag": "1A406030005E0B2000009727",
-        "weight": 512.18,
-        "weight_unit": "Pounds",
-        "item": {
-          "id": 2975633,
-          "name": "Trim - Mix",
-          "sku": null
-        }
-      },
-      {
-        "id": 36203613,
-        "tag": "1A406030005E0B2000009885",
-        "weight": 106.33,
-        "weight_unit": "Pounds",
-        "item": {
-          "id": 2975633,
-          "name": "Trim - Mix",
-          "sku": null
-        }
-      }
-    ],
-    "source_harvests": "#13 Grape Lobster (HVN) 10-03-26, AF-071-Galactic Warheadz-224-T2., AF-071-Lemon Cherry Gelato-224-T2., AF-071-Lemon Cherry Gelato-232-T7, AF-071-Lemon Cherry Gelato-233-T3, AF-071-Lemon Cherry Gelato-233-T4, AF-071-Zoap-232-T2, AF-071-Zoap-232-T4, AF-071-Zoap-232-T5, AF-071-Zoap-232-T6, AF-073-Galactic Warheads-253-T1, AF-073-Glitter Bomb-232-T2, AF-073-Grape Gas-231-T1, AF-073-Ice Cream Cake-243-T1, AF-073-Ice Cream Cake-244-T2, AF-073-It'z Pluto-224-T3-8-25-26, AF-073-Itz Pluto-238-T2, AF-073-Lemon Cherry Gelato-233-T4, AF-073-Obama Runtz-224-T1-8-21-26, AF-073-Obama Runtz-224-T2-8-21-26, AF-073-Tahiti Twist-224-T5-8-25-26, AF-075-Galactic Warheadz-224-T3-09-01-26, AF-075-Galactic Warheadz-224-T4-8-25-26, AF-075-Galactic Warheadz-224-T5-8-25-26, AF-075-Grape Gas-224-T6., AF-075-GRP-224-T4-09-01-26, AF-075-Ice Cream Cake-224-T3-09-01-26, AF-075-Tahiti Twist-224-T3-09-01-26, AF-075-Tahiti Twist-238-T2, AF-075-Total Eclipse-224-T3-09-01-26, AF-075-Zoap-224-T2-8-21-26, AF-075-Zoap-22...",
-    "source_facility": null,
-    "source_facility_name": null,
-    "notes": null,
-    "brand": {
-      "id": 4020,
-      "name": "MIX",
-      "updated_at": "2026-12-09T23:32:08.099Z"
-    },
-    "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": 0.0
-    },
-    "original_cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": null
-    },
-    "harvests": [],
-    "updated_at": "2026-12-22T17:45:55.626Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -154023,137 +153665,6 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 36360600,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2MzYwNjAw",
-    "tag": "1A406030005E0B2000011501",
-    "is_active": true,
-    "is_testing_package": false,
-    "is_trade_sample": false,
-    "status": "In Progress",
-    "item": {
-      "id": 3574723,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NzQ3MjM=",
-      "name": "Dry Flower - Nurda #1",
-      "sku": null,
-      "is_active": true,
-      "facility_id": 4923,
-      "type": {
-        "id": 119074,
-        "name": "Flower",
-        "quantity_type": "WeightBased",
-        "product_category": "Buds"
-      },
-      "sub_type": null,
-      "brand": null,
-      "product_id": null,
-      "product_brand": null,
-      "quantity_type": "WeightBased",
-      "current_standard_cost": null,
-      "notes": null,
-      "accounting_inventory_type": null,
-      "strain": {
-        "id": 748937,
-        "name": "Nurda #1"
-      },
-      "weight_unit": "Pounds",
-      "unit_weight": null,
-      "unit_weight_unit": null,
-      "case_quantity": null,
-      "case_quantity_unit": null,
-      "description": "",
-      "allergens": "",
-      "transfer_source_license": null,
-      "metrc_item_code": null,
-      "sage_item": null,
-      "leaflink_item": null,
-      "dutchie_product": null,
-      "bills_of_materials": [],
-      "phenotype": null,
-      "total_for_sale": 0.0,
-      "ordered": 0.0,
-      "backordered": 0.0,
-      "unordered": 0.0,
-      "updated_at": "2026-12-24T18:21:47.613Z"
-    },
-    "facility_id": 4923,
-    "weight": 0.0,
-    "original_weight": 4.0,
-    "weight_unit": "Pounds",
-    "implied_weight": "",
-    "packaged_date": "2026-12-22T00:00:00.000Z",
-    "harvest_date": "2026-10-30",
-    "expiration_date": null,
-    "location": null,
-    "received_date": null,
-    "production_batch": null,
-    "lot_id": null,
-    "cultivation_tax": null,
-    "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
-    "source_packages": [
-      {
-        "id": 35159951,
-        "tag": "1A4060300049C1D000000072",
-        "weight": 4.0,
-        "weight_unit": "Pounds",
-        "pulled_weight": 4.0,
-        "pulled_weight_unit": "Pounds",
-        "item": {
-          "id": 3510684,
-          "name": "Wet Flower - Nurda #1",
-          "sku": null
-        }
-      }
-    ],
-    "destination_packages": [
-      {
-        "id": 36434978,
-        "tag": "1A406030005E0B2000009633",
-        "weight": 4.0,
-        "weight_unit": "Pounds",
-        "item": {
-          "id": 3574723,
-          "name": "Dry Flower - Nurda #1",
-          "sku": null
-        }
-      }
-    ],
-    "source_harvests": "LUC6071-N#1-T7-10-30-2026",
-    "source_facility": null,
-    "source_facility_name": null,
-    "notes": null,
-    "brand": {
-      "id": 3976,
-      "name": "BAR 6071",
-      "updated_at": "2026-11-21T00:25:26.840Z"
-    },
-    "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": 0.0
-    },
-    "original_cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": null
-    },
-    "harvests": [],
-    "updated_at": "2026-12-24T18:21:47.589Z",
-    "test_results": null,
-    "lab_test_url": null,
-    "coa_url": null,
-    "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
-    },
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
     "id": 36360651,
     "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2MzYwNjUx",
     "tag": "1A406030005E0B2000009992",
@@ -158501,10 +158012,10 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-23T21:01:29.049Z"
+      "updated_at": "2026-12-24T21:52:58.105Z"
     },
     "facility_id": 4923,
-    "weight": 27.68,
+    "weight": 0.68,
     "original_weight": 27.68,
     "weight_unit": "Pounds",
     "implied_weight": "",
@@ -158517,8 +158028,8 @@
     "lot_id": null,
     "cultivation_tax": null,
     "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": 0.0,
     "source_packages": [
       {
         "id": 35159711,
@@ -158534,16 +158045,39 @@
         }
       }
     ],
-    "destination_packages": [],
+    "destination_packages": [
+      {
+        "id": 36435629,
+        "tag": "1A406030005E0B2000011056",
+        "weight": 10.15,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3583470,
+          "name": "Flower Smalls - MAR",
+          "sku": null
+        }
+      },
+      {
+        "id": 36435630,
+        "tag": "1A406030005E0B2000011057",
+        "weight": 16.85,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3582924,
+          "name": "Trim - MAR",
+          "sku": null
+        }
+      }
+    ],
     "source_harvests": "AGP0027-MAR-T4-10-13-2026",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
     "brand": null,
     "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
+      "labor": 0.0,
+      "non_cannabis": 0.0,
+      "cannabis": 0.0,
       "total": 0.0
     },
     "original_cogs": {
@@ -158553,7 +158087,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-23T21:01:29.095Z",
+    "updated_at": "2026-12-24T21:54:32.027Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -164152,17 +163686,17 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 36434978,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0OTc4",
-    "tag": "1A406030005E0B2000009633",
+    "id": 36434076,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0MDc2",
+    "tag": "1A406030005E0B2000011045",
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
     "status": "In Progress",
     "item": {
-      "id": 3574723,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NzQ3MjM=",
-      "name": "Dry Flower - Nurda #1",
+      "id": 3535031,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MzUwMzE=",
+      "name": "Smalls - Canal St Runtz",
       "sku": null,
       "is_active": true,
       "facility_id": 4923,
@@ -164171,6 +163705,137 @@
         "name": "Flower",
         "quantity_type": "WeightBased",
         "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 17600,
+        "name": "Smalls",
+        "updated_at": "2026-09-30T23:03:52.628Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 709098,
+        "name": "Canal St. Runtz"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T16:45:52.486Z"
+    },
+    "facility_id": 4923,
+    "weight": 15.18,
+    "original_weight": 31.99,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-21",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 36362750,
+        "tag": "1A406030005E0B2000009703",
+        "weight": 31.99,
+        "weight_unit": "Pounds",
+        "pulled_weight": 31.99,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3515357,
+          "name": "Unfinished Smalls - Canal St Runtz",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [
+      {
+        "id": 36434093,
+        "tag": "1A406030005E0B2000011072",
+        "weight": 16.81,
+        "weight_unit": "Pounds",
+        "item": {
+          "id": 3535031,
+          "name": "Smalls - Canal St Runtz",
+          "sku": null
+        }
+      }
+    ],
+    "source_harvests": "AGP0027-CSR-T3-10-21-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": null,
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T16:36:48.943Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36434092,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0MDky",
+    "tag": "1A406030005E0B2000011046",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3574813,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NzQ4MTM=",
+      "name": "Trim - Canal St Runtz",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119084,
+        "name": "Leaf",
+        "quantity_type": "WeightBased",
+        "product_category": "ShakeTrim"
       },
       "sub_type": null,
       "brand": null,
@@ -164181,8 +163846,8 @@
       "notes": null,
       "accounting_inventory_type": null,
       "strain": {
-        "id": 748937,
-        "name": "Nurda #1"
+        "id": 709098,
+        "name": "Canal St. Runtz"
       },
       "weight_unit": "Pounds",
       "unit_weight": null,
@@ -164202,15 +163867,15 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-24T18:21:47.613Z"
+      "updated_at": "2026-12-24T16:36:49.381Z"
     },
     "facility_id": 4923,
-    "weight": 4.0,
-    "original_weight": 4.0,
+    "weight": 16.31,
+    "original_weight": 16.31,
     "weight_unit": "Pounds",
     "implied_weight": "",
     "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-30",
+    "harvest_date": "2026-10-21",
     "expiration_date": null,
     "location": null,
     "received_date": null,
@@ -164222,21 +163887,21 @@
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
       {
-        "id": 36360600,
-        "tag": "1A406030005E0B2000011501",
-        "weight": 4.0,
+        "id": 36362750,
+        "tag": "1A406030005E0B2000009703",
+        "weight": 16.31,
         "weight_unit": "Pounds",
-        "pulled_weight": 4.0,
+        "pulled_weight": 16.31,
         "pulled_weight_unit": "Pounds",
         "item": {
-          "id": 3574723,
-          "name": "Dry Flower - Nurda #1",
+          "id": 3515357,
+          "name": "Unfinished Smalls - Canal St Runtz",
           "sku": null
         }
       }
     ],
     "destination_packages": [],
-    "source_harvests": "LUC6071-N#1-T7-10-30-2026",
+    "source_harvests": "AGP0027-CSR-T3-10-21-2026",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
@@ -164254,7 +163919,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-24T18:21:47.179Z",
+    "updated_at": "2026-12-24T16:36:49.477Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -164267,17 +163932,17 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 36434950,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0OTUw",
-    "tag": "1A406030005E0B2000009632",
+    "id": 36434481,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0NDgx",
+    "tag": "1A406030005E0B2000011049",
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
     "status": "In Progress",
     "item": {
-      "id": 3533459,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MzM0NTk=",
-      "name": "Dry Flower - Hashburger",
+      "id": 2977943,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzI5Nzc5NDM=",
+      "name": "Smalls - Blueberry Jam",
       "sku": null,
       "is_active": true,
       "facility_id": 4923,
@@ -164288,9 +163953,9 @@
         "product_category": "Buds"
       },
       "sub_type": {
-        "id": 18303,
-        "name": "Unbucked Flower",
-        "updated_at": "2026-11-29T04:38:16.811Z"
+        "id": 17600,
+        "name": "Smalls",
+        "updated_at": "2026-09-30T23:03:52.628Z"
       },
       "brand": null,
       "product_id": null,
@@ -164300,8 +163965,8 @@
       "notes": null,
       "accounting_inventory_type": null,
       "strain": {
-        "id": 736339,
-        "name": "Hashburger"
+        "id": 649060,
+        "name": "BBJ"
       },
       "weight_unit": "Pounds",
       "unit_weight": null,
@@ -164321,15 +163986,15 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-24T18:12:40.814Z"
+      "updated_at": "2026-12-24T17:26:49.759Z"
     },
     "facility_id": 4923,
-    "weight": 199.0,
-    "original_weight": 199.0,
+    "weight": 13.61,
+    "original_weight": 13.61,
     "weight_unit": "Pounds",
     "implied_weight": "",
     "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": null,
+    "harvest_date": "2026-10-05",
     "expiration_date": null,
     "location": null,
     "received_date": null,
@@ -164341,21 +164006,21 @@
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
       {
-        "id": 34788404,
-        "tag": "1A406030005D111000000320",
-        "weight": 199.0,
+        "id": 36364011,
+        "tag": "1A406030005E0B2000009765",
+        "weight": 13.61,
         "weight_unit": "Pounds",
-        "pulled_weight": 199.0,
+        "pulled_weight": 13.61,
         "pulled_weight_unit": "Pounds",
         "item": {
-          "id": 3492430,
-          "name": "Wet Flower - Hashburger",
+          "id": 3515356,
+          "name": "Unfinished Smalls - BBJ",
           "sku": null
         }
       }
     ],
     "destination_packages": [],
-    "source_harvests": "AGP0027-Hashburger-T6-10-16-2026",
+    "source_harvests": "BBJ-T1-10-05-2026",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
@@ -164373,7 +164038,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-24T18:12:40.772Z",
+    "updated_at": "2026-12-24T17:42:44.155Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -164386,140 +164051,17 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 36434827,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0ODI3",
-    "tag": "1A406030005E0B2000009947",
+    "id": 36434482,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0NDgy",
+    "tag": "1A406030005E0B2000011050",
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
     "status": "In Progress",
     "item": {
-      "id": 3555507,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTU1MDc=",
-      "name": "Trim A - Pack Mule",
-      "sku": null,
-      "is_active": true,
-      "facility_id": 4923,
-      "type": {
-        "id": 119089,
-        "name": "Shake",
-        "quantity_type": "WeightBased",
-        "product_category": "Buds"
-      },
-      "sub_type": {
-        "id": 18347,
-        "name": "Trim A",
-        "updated_at": "2026-12-09T15:44:45.235Z"
-      },
-      "brand": null,
-      "product_id": null,
-      "product_brand": null,
-      "quantity_type": "WeightBased",
-      "current_standard_cost": null,
-      "notes": null,
-      "accounting_inventory_type": null,
-      "strain": {
-        "id": 649597,
-        "name": "Pack Mule"
-      },
-      "weight_unit": "Pounds",
-      "unit_weight": null,
-      "unit_weight_unit": null,
-      "case_quantity": null,
-      "case_quantity_unit": null,
-      "description": "",
-      "allergens": "",
-      "transfer_source_license": null,
-      "metrc_item_code": null,
-      "sage_item": null,
-      "leaflink_item": null,
-      "dutchie_product": null,
-      "bills_of_materials": [],
-      "phenotype": null,
-      "total_for_sale": 0.0,
-      "ordered": 0.0,
-      "backordered": 0.0,
-      "unordered": 0.0,
-      "updated_at": "2026-12-24T18:05:01.719Z"
-    },
-    "facility_id": 4923,
-    "weight": 2.13,
-    "original_weight": 2.13,
-    "weight_unit": "Pounds",
-    "implied_weight": "",
-    "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-10",
-    "expiration_date": null,
-    "location": null,
-    "received_date": null,
-    "production_batch": null,
-    "lot_id": null,
-    "cultivation_tax": null,
-    "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
-    "source_packages": [
-      {
-        "id": 35005738,
-        "tag": "1A406030005E0B2000010092",
-        "weight": 2.13,
-        "weight_unit": "Pounds",
-        "pulled_weight": 2.13,
-        "pulled_weight_unit": "Pounds",
-        "item": {
-          "id": 3493061,
-          "name": "Unbucked Flower - Pack Mule",
-          "sku": null
-        }
-      }
-    ],
-    "destination_packages": [],
-    "source_harvests": "AGP0027-PM-T4-10-10-26",
-    "source_facility": null,
-    "source_facility_name": null,
-    "notes": null,
-    "brand": {
-      "id": 3975,
-      "name": "AGP 0027",
-      "updated_at": "2026-11-21T00:25:22.224Z"
-    },
-    "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": 0.0
-    },
-    "original_cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": null
-    },
-    "harvests": [],
-    "updated_at": "2026-12-24T18:06:50.692Z",
-    "test_results": null,
-    "lab_test_url": null,
-    "coa_url": null,
-    "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
-    },
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
-    "id": 36434826,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0ODI2",
-    "tag": "1A406030005E0B2000009946",
-    "is_active": true,
-    "is_testing_package": false,
-    "is_trade_sample": false,
-    "status": "In Progress",
-    "item": {
-      "id": 3555503,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTU1MDM=",
-      "name": "Trim - Pack Mule",
+      "id": 3563681,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NjM2ODE=",
+      "name": "Trim - Blueberry Jam",
       "sku": null,
       "is_active": true,
       "facility_id": 4923,
@@ -164541,245 +164083,9 @@
       "current_standard_cost": null,
       "notes": null,
       "accounting_inventory_type": null,
-      "strain": null,
-      "weight_unit": "Pounds",
-      "unit_weight": null,
-      "unit_weight_unit": null,
-      "case_quantity": null,
-      "case_quantity_unit": null,
-      "description": "",
-      "allergens": "",
-      "transfer_source_license": null,
-      "metrc_item_code": null,
-      "sage_item": null,
-      "leaflink_item": null,
-      "dutchie_product": null,
-      "bills_of_materials": [],
-      "phenotype": null,
-      "total_for_sale": 0.0,
-      "ordered": 0.0,
-      "backordered": 0.0,
-      "unordered": 0.0,
-      "updated_at": "2026-12-24T18:05:01.631Z"
-    },
-    "facility_id": 4923,
-    "weight": 65.13,
-    "original_weight": 65.13,
-    "weight_unit": "Pounds",
-    "implied_weight": "",
-    "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-10",
-    "expiration_date": null,
-    "location": null,
-    "received_date": null,
-    "production_batch": null,
-    "lot_id": null,
-    "cultivation_tax": null,
-    "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
-    "source_packages": [
-      {
-        "id": 35005738,
-        "tag": "1A406030005E0B2000010092",
-        "weight": 65.13,
-        "weight_unit": "Pounds",
-        "pulled_weight": 65.13,
-        "pulled_weight_unit": "Pounds",
-        "item": {
-          "id": 3493061,
-          "name": "Unbucked Flower - Pack Mule",
-          "sku": null
-        }
-      }
-    ],
-    "destination_packages": [],
-    "source_harvests": "AGP0027-PM-T4-10-10-26",
-    "source_facility": null,
-    "source_facility_name": null,
-    "notes": null,
-    "brand": {
-      "id": 3975,
-      "name": "AGP 0027",
-      "updated_at": "2026-11-21T00:25:22.224Z"
-    },
-    "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": 0.0
-    },
-    "original_cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": null
-    },
-    "harvests": [],
-    "updated_at": "2026-12-24T18:06:50.634Z",
-    "test_results": null,
-    "lab_test_url": null,
-    "coa_url": null,
-    "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
-    },
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
-    "id": 36434825,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0ODI1",
-    "tag": "1A406030005E0B2000009945",
-    "is_active": true,
-    "is_testing_package": false,
-    "is_trade_sample": false,
-    "status": "In Progress",
-    "item": {
-      "id": 3540490,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDA0OTA=",
-      "name": "Shake - Pack Mule",
-      "sku": null,
-      "is_active": true,
-      "facility_id": 4923,
-      "type": {
-        "id": 119089,
-        "name": "Shake",
-        "quantity_type": "WeightBased",
-        "product_category": "Buds"
-      },
-      "sub_type": {
-        "id": 18294,
-        "name": "Shake",
-        "updated_at": "2026-11-24T22:46:44.165Z"
-      },
-      "brand": null,
-      "product_id": null,
-      "product_brand": null,
-      "quantity_type": "WeightBased",
-      "current_standard_cost": null,
-      "notes": null,
-      "accounting_inventory_type": null,
-      "strain": null,
-      "weight_unit": "Pounds",
-      "unit_weight": null,
-      "unit_weight_unit": null,
-      "case_quantity": null,
-      "case_quantity_unit": null,
-      "description": "",
-      "allergens": "",
-      "transfer_source_license": null,
-      "metrc_item_code": null,
-      "sage_item": null,
-      "leaflink_item": null,
-      "dutchie_product": null,
-      "bills_of_materials": [],
-      "phenotype": null,
-      "total_for_sale": 0.0,
-      "ordered": 0.0,
-      "backordered": 0.0,
-      "unordered": 0.0,
-      "updated_at": "2026-12-24T18:05:01.561Z"
-    },
-    "facility_id": 4923,
-    "weight": 78.1,
-    "original_weight": 78.1,
-    "weight_unit": "Pounds",
-    "implied_weight": "",
-    "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-10",
-    "expiration_date": null,
-    "location": null,
-    "received_date": null,
-    "production_batch": null,
-    "lot_id": null,
-    "cultivation_tax": null,
-    "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
-    "source_packages": [
-      {
-        "id": 35005738,
-        "tag": "1A406030005E0B2000010092",
-        "weight": 78.1,
-        "weight_unit": "Pounds",
-        "pulled_weight": 78.1,
-        "pulled_weight_unit": "Pounds",
-        "item": {
-          "id": 3493061,
-          "name": "Unbucked Flower - Pack Mule",
-          "sku": null
-        }
-      }
-    ],
-    "destination_packages": [],
-    "source_harvests": "AGP0027-PM-T4-10-10-26",
-    "source_facility": null,
-    "source_facility_name": null,
-    "notes": null,
-    "brand": {
-      "id": 3975,
-      "name": "AGP 0027",
-      "updated_at": "2026-11-21T00:25:22.224Z"
-    },
-    "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": 0.0
-    },
-    "original_cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": null
-    },
-    "harvests": [],
-    "updated_at": "2026-12-24T18:06:50.578Z",
-    "test_results": null,
-    "lab_test_url": null,
-    "coa_url": null,
-    "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
-    },
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
-    "id": 36434824,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0ODI0",
-    "tag": "1A406030005E0B2000009944",
-    "is_active": true,
-    "is_testing_package": false,
-    "is_trade_sample": false,
-    "status": "In Progress",
-    "item": {
-      "id": 3515285,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MTUyODU=",
-      "name": "Unfinished Smalls - Pack Mule",
-      "sku": null,
-      "is_active": true,
-      "facility_id": 4923,
-      "type": {
-        "id": 119074,
-        "name": "Flower",
-        "quantity_type": "WeightBased",
-        "product_category": "Buds"
-      },
-      "sub_type": null,
-      "brand": null,
-      "product_id": null,
-      "product_brand": null,
-      "quantity_type": "WeightBased",
-      "current_standard_cost": null,
-      "notes": null,
-      "accounting_inventory_type": null,
       "strain": {
-        "id": 649597,
-        "name": "Pack Mule"
+        "id": 649060,
+        "name": "BBJ"
       },
       "weight_unit": "Pounds",
       "unit_weight": null,
@@ -164799,15 +164105,15 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-24T18:05:01.491Z"
+      "updated_at": "2026-12-24T17:26:49.835Z"
     },
     "facility_id": 4923,
-    "weight": 38.16,
-    "original_weight": 38.16,
+    "weight": 12.91,
+    "original_weight": 12.91,
     "weight_unit": "Pounds",
     "implied_weight": "",
     "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-10",
+    "harvest_date": "2026-10-05",
     "expiration_date": null,
     "location": null,
     "received_date": null,
@@ -164819,29 +164125,25 @@
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
       {
-        "id": 35005738,
-        "tag": "1A406030005E0B2000010092",
-        "weight": 38.16,
+        "id": 36364011,
+        "tag": "1A406030005E0B2000009765",
+        "weight": 12.91,
         "weight_unit": "Pounds",
-        "pulled_weight": 38.16,
+        "pulled_weight": 12.91,
         "pulled_weight_unit": "Pounds",
         "item": {
-          "id": 3493061,
-          "name": "Unbucked Flower - Pack Mule",
+          "id": 3515356,
+          "name": "Unfinished Smalls - BBJ",
           "sku": null
         }
       }
     ],
     "destination_packages": [],
-    "source_harvests": "AGP0027-PM-T4-10-10-26",
+    "source_harvests": "BBJ-T1-10-05-2026",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
-    "brand": {
-      "id": 3975,
-      "name": "AGP 0027",
-      "updated_at": "2026-11-21T00:25:22.224Z"
-    },
+    "brand": null,
     "cogs": {
       "labor": null,
       "non_cannabis": null,
@@ -164855,7 +164157,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-24T18:06:50.398Z",
+    "updated_at": "2026-12-24T17:42:44.356Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -164991,17 +164293,256 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 36434482,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0NDgy",
-    "tag": "1A406030005E0B2000011050",
+    "id": 36434824,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0ODI0",
+    "tag": "1A406030005E0B2000009944",
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
     "status": "In Progress",
     "item": {
-      "id": 3563681,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NjM2ODE=",
-      "name": "Trim - Blueberry Jam",
+      "id": 3515285,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MTUyODU=",
+      "name": "Unfinished Smalls - Pack Mule",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 649597,
+        "name": "Pack Mule"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T18:05:01.491Z"
+    },
+    "facility_id": 4923,
+    "weight": 38.16,
+    "original_weight": 38.16,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-10",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35005738,
+        "tag": "1A406030005E0B2000010092",
+        "weight": 38.16,
+        "weight_unit": "Pounds",
+        "pulled_weight": 38.16,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3493061,
+          "name": "Unbucked Flower - Pack Mule",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-PM-T4-10-10-26",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T18:06:50.398Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36434825,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0ODI1",
+    "tag": "1A406030005E0B2000009945",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3540490,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDA0OTA=",
+      "name": "Shake - Pack Mule",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119089,
+        "name": "Shake",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 18294,
+        "name": "Shake",
+        "updated_at": "2026-11-24T22:46:44.165Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": null,
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T18:05:01.561Z"
+    },
+    "facility_id": 4923,
+    "weight": 78.1,
+    "original_weight": 78.1,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-10",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35005738,
+        "tag": "1A406030005E0B2000010092",
+        "weight": 78.1,
+        "weight_unit": "Pounds",
+        "pulled_weight": 78.1,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3493061,
+          "name": "Unbucked Flower - Pack Mule",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-PM-T4-10-10-26",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T18:06:50.578Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36434826,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0ODI2",
+    "tag": "1A406030005E0B2000009946",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3555503,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTU1MDM=",
+      "name": "Trim - Pack Mule",
       "sku": null,
       "is_active": true,
       "facility_id": 4923,
@@ -165023,9 +164564,129 @@
       "current_standard_cost": null,
       "notes": null,
       "accounting_inventory_type": null,
+      "strain": null,
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T18:05:01.631Z"
+    },
+    "facility_id": 4923,
+    "weight": 65.13,
+    "original_weight": 65.13,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-10",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35005738,
+        "tag": "1A406030005E0B2000010092",
+        "weight": 65.13,
+        "weight_unit": "Pounds",
+        "pulled_weight": 65.13,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3493061,
+          "name": "Unbucked Flower - Pack Mule",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-PM-T4-10-10-26",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T18:06:50.634Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36434827,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0ODI3",
+    "tag": "1A406030005E0B2000009947",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3555507,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTU1MDc=",
+      "name": "Trim A - Pack Mule",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119089,
+        "name": "Shake",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 18347,
+        "name": "Trim A",
+        "updated_at": "2026-12-09T15:44:45.235Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
       "strain": {
-        "id": 649060,
-        "name": "BBJ"
+        "id": 649597,
+        "name": "Pack Mule"
       },
       "weight_unit": "Pounds",
       "unit_weight": null,
@@ -165045,15 +164706,15 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-24T17:26:49.835Z"
+      "updated_at": "2026-12-24T18:05:01.719Z"
     },
     "facility_id": 4923,
-    "weight": 12.91,
-    "original_weight": 12.91,
+    "weight": 2.13,
+    "original_weight": 2.13,
     "weight_unit": "Pounds",
     "implied_weight": "",
     "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-05",
+    "harvest_date": "2026-10-10",
     "expiration_date": null,
     "location": null,
     "received_date": null,
@@ -165065,25 +164726,29 @@
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
       {
-        "id": 36364011,
-        "tag": "1A406030005E0B2000009765",
-        "weight": 12.91,
+        "id": 35005738,
+        "tag": "1A406030005E0B2000010092",
+        "weight": 2.13,
         "weight_unit": "Pounds",
-        "pulled_weight": 12.91,
+        "pulled_weight": 2.13,
         "pulled_weight_unit": "Pounds",
         "item": {
-          "id": 3515356,
-          "name": "Unfinished Smalls - BBJ",
+          "id": 3493061,
+          "name": "Unbucked Flower - Pack Mule",
           "sku": null
         }
       }
     ],
     "destination_packages": [],
-    "source_harvests": "BBJ-T1-10-05-2026",
+    "source_harvests": "AGP0027-PM-T4-10-10-26",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
-    "brand": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
     "cogs": {
       "labor": null,
       "non_cannabis": null,
@@ -165097,7 +164762,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-24T17:42:44.356Z",
+    "updated_at": "2026-12-24T18:06:50.692Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -165110,17 +164775,17 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 36434481,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0NDgx",
-    "tag": "1A406030005E0B2000011049",
+    "id": 36434950,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0OTUw",
+    "tag": "1A406030005E0B2000009632",
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
     "status": "In Progress",
     "item": {
-      "id": 2977943,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzI5Nzc5NDM=",
-      "name": "Smalls - Blueberry Jam",
+      "id": 3533459,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MzM0NTk=",
+      "name": "Dry Flower - Hashburger",
       "sku": null,
       "is_active": true,
       "facility_id": 4923,
@@ -165131,9 +164796,9 @@
         "product_category": "Buds"
       },
       "sub_type": {
-        "id": 17600,
-        "name": "Smalls",
-        "updated_at": "2026-09-30T23:03:52.628Z"
+        "id": 18303,
+        "name": "Unbucked Flower",
+        "updated_at": "2026-11-29T04:38:16.811Z"
       },
       "brand": null,
       "product_id": null,
@@ -165143,8 +164808,8 @@
       "notes": null,
       "accounting_inventory_type": null,
       "strain": {
-        "id": 649060,
-        "name": "BBJ"
+        "id": 736339,
+        "name": "Hashburger"
       },
       "weight_unit": "Pounds",
       "unit_weight": null,
@@ -165164,15 +164829,15 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-24T17:26:49.759Z"
+      "updated_at": "2026-12-24T18:12:40.814Z"
     },
     "facility_id": 4923,
-    "weight": 13.61,
-    "original_weight": 13.61,
+    "weight": 199.0,
+    "original_weight": 199.0,
     "weight_unit": "Pounds",
     "implied_weight": "",
     "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-05",
+    "harvest_date": null,
     "expiration_date": null,
     "location": null,
     "received_date": null,
@@ -165184,21 +164849,21 @@
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
       {
-        "id": 36364011,
-        "tag": "1A406030005E0B2000009765",
-        "weight": 13.61,
+        "id": 34788404,
+        "tag": "1A406030005D111000000320",
+        "weight": 199.0,
         "weight_unit": "Pounds",
-        "pulled_weight": 13.61,
+        "pulled_weight": 199.0,
         "pulled_weight_unit": "Pounds",
         "item": {
-          "id": 3515356,
-          "name": "Unfinished Smalls - BBJ",
+          "id": 3492430,
+          "name": "Wet Flower - Hashburger",
           "sku": null
         }
       }
     ],
     "destination_packages": [],
-    "source_harvests": "BBJ-T1-10-05-2026",
+    "source_harvests": "AGP0027-Hashburger-T6-10-16-2026",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
@@ -165216,7 +164881,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-24T17:42:44.155Z",
+    "updated_at": "2026-12-24T18:12:40.772Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -165229,17 +164894,17 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 36434175,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0MTc1",
-    "tag": "1A406030005E0B2000011076",
+    "id": 36434978,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0OTc4",
+    "tag": "1A406030005E0B2000009633",
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
-    "status": "In Transit",
+    "status": "In Progress",
     "item": {
-      "id": 3583344,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1ODMzNDQ=",
-      "name": "Flower - Pacific Gas Reserve",
+      "id": 3574723,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NzQ3MjM=",
+      "name": "Dry Flower - Nurda #1",
       "sku": null,
       "is_active": true,
       "facility_id": 4923,
@@ -165258,8 +164923,8 @@
       "notes": null,
       "accounting_inventory_type": null,
       "strain": {
-        "id": 740260,
-        "name": "PGR"
+        "id": 748937,
+        "name": "Nurda #1"
       },
       "weight_unit": "Pounds",
       "unit_weight": null,
@@ -165279,15 +164944,15 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-24T16:48:46.308Z"
+      "updated_at": "2026-12-24T18:21:47.613Z"
     },
     "facility_id": 4923,
-    "weight": 39.32,
-    "original_weight": 39.32,
+    "weight": 4.0,
+    "original_weight": 4.0,
     "weight_unit": "Pounds",
     "implied_weight": "",
     "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-24",
+    "harvest_date": "2026-10-30",
     "expiration_date": null,
     "location": null,
     "received_date": null,
@@ -165299,26 +164964,21 @@
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
       {
-        "id": null,
-        "tag": "1A406030005E0B2000009738",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000011073",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
+        "id": 36360600,
+        "tag": "1A406030005E0B2000011501",
+        "weight": 4.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 4.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3574723,
+          "name": "Dry Flower - Nurda #1",
+          "sku": null
+        }
       }
     ],
     "destination_packages": [],
-    "source_harvests": "WLD2182-PGR-T3-10-24-2026",
+    "source_harvests": "LUC6071-N#1-T7-10-30-2026",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
@@ -165336,7 +164996,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-24T16:51:46.855Z",
+    "updated_at": "2026-12-24T18:21:47.179Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -165349,265 +165009,1210 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 36434162,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0MTYy",
-    "tag": "1A406030005E0B2000011075",
-    "is_active": true,
-    "is_testing_package": false,
-    "is_trade_sample": false,
-    "status": "In Transit",
-    "item": {
-      "id": 3515353,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MTUzNTM=",
-      "name": "Flower - Canal St Runtz",
-      "sku": null,
-      "is_active": true,
-      "facility_id": 4923,
-      "type": {
-        "id": 119074,
-        "name": "Flower",
-        "quantity_type": "WeightBased",
-        "product_category": "Buds"
-      },
-      "sub_type": {
-        "id": 17601,
-        "name": "Flower",
-        "updated_at": "2026-09-30T23:04:03.657Z"
-      },
-      "brand": null,
-      "product_id": null,
-      "product_brand": null,
-      "quantity_type": "WeightBased",
-      "current_standard_cost": null,
-      "notes": null,
-      "accounting_inventory_type": null,
-      "strain": {
-        "id": 709098,
-        "name": "Canal St. Runtz"
-      },
-      "weight_unit": "Pounds",
-      "unit_weight": null,
-      "unit_weight_unit": null,
-      "case_quantity": null,
-      "case_quantity_unit": null,
-      "description": "",
-      "allergens": "",
-      "transfer_source_license": null,
-      "metrc_item_code": null,
-      "sage_item": null,
-      "leaflink_item": null,
-      "dutchie_product": null,
-      "bills_of_materials": [],
-      "phenotype": null,
-      "total_for_sale": 0.0,
-      "ordered": 0.0,
-      "backordered": 0.0,
-      "unordered": 0.0,
-      "updated_at": "2026-12-24T16:45:52.184Z"
-    },
-    "facility_id": 4923,
-    "weight": 47.81,
-    "original_weight": 47.81,
-    "weight_unit": "Pounds",
-    "implied_weight": "",
-    "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-21",
-    "expiration_date": null,
-    "location": null,
-    "received_date": null,
-    "production_batch": null,
-    "lot_id": null,
-    "cultivation_tax": null,
-    "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
-    "source_packages": [
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000011071",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000011072",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      }
-    ],
-    "destination_packages": [],
-    "source_harvests": "AGP0027-CSR-T3-10-21-2026",
-    "source_facility": null,
-    "source_facility_name": null,
-    "notes": null,
-    "brand": null,
-    "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": 0.0
-    },
-    "original_cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": null
-    },
-    "harvests": [],
-    "updated_at": "2026-12-24T16:51:46.533Z",
-    "test_results": null,
-    "lab_test_url": null,
-    "coa_url": null,
-    "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
-    },
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
-    "id": 36434146,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0MTQ2",
-    "tag": "1A406030005E0B2000011074",
-    "is_active": true,
-    "is_testing_package": false,
-    "is_trade_sample": false,
-    "status": "In Transit",
-    "item": {
-      "id": 3543192,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDMxOTI=",
-      "name": "Flower - Latto #13",
-      "sku": null,
-      "is_active": true,
-      "facility_id": 4923,
-      "type": {
-        "id": 119074,
-        "name": "Flower",
-        "quantity_type": "WeightBased",
-        "product_category": "Buds"
-      },
-      "sub_type": {
-        "id": 17601,
-        "name": "Flower",
-        "updated_at": "2026-09-30T23:04:03.657Z"
-      },
-      "brand": null,
-      "product_id": null,
-      "product_brand": null,
-      "quantity_type": "WeightBased",
-      "current_standard_cost": null,
-      "notes": null,
-      "accounting_inventory_type": null,
-      "strain": {
-        "id": 743118,
-        "name": "Latto #13"
-      },
-      "weight_unit": "Pounds",
-      "unit_weight": null,
-      "unit_weight_unit": null,
-      "case_quantity": null,
-      "case_quantity_unit": null,
-      "description": "",
-      "allergens": "",
-      "transfer_source_license": null,
-      "metrc_item_code": null,
-      "sage_item": null,
-      "leaflink_item": null,
-      "dutchie_product": null,
-      "bills_of_materials": [],
-      "phenotype": null,
-      "total_for_sale": 0.0,
-      "ordered": 0.0,
-      "backordered": 0.0,
-      "unordered": 0.0,
-      "updated_at": "2026-12-24T16:42:47.067Z"
-    },
-    "facility_id": 4923,
-    "weight": 49.43,
-    "original_weight": 49.43,
-    "weight_unit": "Pounds",
-    "implied_weight": "",
-    "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-23",
-    "expiration_date": null,
-    "location": null,
-    "received_date": null,
-    "production_batch": null,
-    "lot_id": null,
-    "cultivation_tax": null,
-    "available_for_sale": false,
-    "cannabis_cogs": null,
-    "non_cannabis_inventory_cogs": null,
-    "source_packages": [
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000011069",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      },
-      {
-        "id": null,
-        "tag": "1A406030005E0B2000011070",
-        "weight": null,
-        "weight_unit": null,
-        "pulled_weight": null,
-        "pulled_weight_unit": null,
-        "item": null
-      }
-    ],
-    "destination_packages": [],
-    "source_harvests": "AGP0027-LOTO-T4-10-23-2026",
-    "source_facility": null,
-    "source_facility_name": null,
-    "notes": null,
-    "brand": null,
-    "cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": 0.0
-    },
-    "original_cogs": {
-      "labor": null,
-      "non_cannabis": null,
-      "cannabis": null,
-      "total": null
-    },
-    "harvests": [],
-    "updated_at": "2026-12-24T16:51:46.212Z",
-    "test_results": null,
-    "lab_test_url": null,
-    "coa_url": null,
-    "lab_test_info": {
-      "testing_facility_name": null,
-      "testing_facility_license": null
-    },
-    "_license_key_label": "All Facilities",
-    "_facility_name": "Adobe: CCL22-0001284",
-    "_facility_license_number": "CCL22-0001284"
-  },
-  {
-    "id": 36434092,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0MDky",
-    "tag": "1A406030005E0B2000011046",
+    "id": 36435712,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NzEy",
+    "tag": "1A406030005E0B2000009747",
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
     "status": "In Progress",
     "item": {
-      "id": 3574813,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NzQ4MTM=",
-      "name": "Trim - Canal St Runtz",
+      "id": 3554102,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTQxMDI=",
+      "name": "Trim A - Wedding Cake",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 649640,
+        "name": "Wedding Cake"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:14:24.842Z"
+    },
+    "facility_id": 4923,
+    "weight": 1.45,
+    "original_weight": 1.45,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-11-09",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35745722,
+        "tag": "1A406030005E0B2000010907",
+        "weight": 1.45,
+        "weight_unit": "Pounds",
+        "pulled_weight": 1.45,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3540127,
+          "name": "Dry Flower - Wedding Cake",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP027-WC-T1-11-09-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.797Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435711,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NzEx",
+    "tag": "1A406030005E0B2000009746",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3554835,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTQ4MzU=",
+      "name": "Trim - Wedding Cake",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119089,
+        "name": "Shake",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": null,
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:14:24.704Z"
+    },
+    "facility_id": 4923,
+    "weight": 57.82,
+    "original_weight": 57.82,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-11-09",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35745722,
+        "tag": "1A406030005E0B2000010907",
+        "weight": 57.82,
+        "weight_unit": "Pounds",
+        "pulled_weight": 57.82,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3540127,
+          "name": "Dry Flower - Wedding Cake",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP027-WC-T1-11-09-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.773Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435710,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NzEw",
+    "tag": "1A406030005E0B2000009745",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3541266,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDEyNjY=",
+      "name": "Shake - Wedding Cake",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119089,
+        "name": "Shake",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 18294,
+        "name": "Shake",
+        "updated_at": "2026-11-24T22:46:44.165Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": null,
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:14:24.593Z"
+    },
+    "facility_id": 4923,
+    "weight": 67.1,
+    "original_weight": 67.1,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-11-09",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35745722,
+        "tag": "1A406030005E0B2000010907",
+        "weight": 67.1,
+        "weight_unit": "Pounds",
+        "pulled_weight": 67.1,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3540127,
+          "name": "Dry Flower - Wedding Cake",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP027-WC-T1-11-09-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.744Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435709,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NzA5",
+    "tag": "1A406030005E0B2000009744",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3544089,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NDQwODk=",
+      "name": "Unfinished Smalls - Wedding Cake",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 649640,
+        "name": "Wedding Cake"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:14:24.473Z"
+    },
+    "facility_id": 4923,
+    "weight": 37.64,
+    "original_weight": 37.64,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-11-09",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35745722,
+        "tag": "1A406030005E0B2000010907",
+        "weight": 37.64,
+        "weight_unit": "Pounds",
+        "pulled_weight": 37.64,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3540127,
+          "name": "Dry Flower - Wedding Cake",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP027-WC-T1-11-09-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.714Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435708,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NzA4",
+    "tag": "1A406030005E0B2000009743",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 2977919,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzI5Nzc5MTk=",
+      "name": "Flower - Wedding Cake",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 17601,
+        "name": "Flower",
+        "updated_at": "2026-09-30T23:04:03.657Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 649640,
+        "name": "Wedding Cake"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:14:24.273Z"
+    },
+    "facility_id": 4923,
+    "weight": 73.34,
+    "original_weight": 73.34,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-11-09",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": 0.0,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35745722,
+        "tag": "1A406030005E0B2000010907",
+        "weight": 73.34,
+        "weight_unit": "Pounds",
+        "pulled_weight": 73.34,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3540127,
+          "name": "Dry Flower - Wedding Cake",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP027-WC-T1-11-09-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": 0.0,
+      "non_cannabis": null,
+      "cannabis": 0.0,
+      "total": 0.0
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.675Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435661,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NjYx",
+    "tag": "1A406030005E0B2000009971",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3551581,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTE1ODE=",
+      "name": "Trim A - Zoap",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119089,
+        "name": "Shake",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 648773,
+        "name": "ZOAP"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:06:40.941Z"
+    },
+    "facility_id": 4923,
+    "weight": 0.98,
+    "original_weight": 0.98,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-26",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35782356,
+        "tag": "1A406030005E0B2000010941",
+        "weight": 0.98,
+        "weight_unit": "Pounds",
+        "pulled_weight": 0.98,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3533403,
+          "name": "Dry Flower - Zoap",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-ZP-T5-10-26-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.915Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435660,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NjYw",
+    "tag": "1A406030005E0B2000009970",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3551578,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTE1Nzg=",
+      "name": "Trim - Zoap",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119089,
+        "name": "Shake",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 648773,
+        "name": "ZOAP"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:06:40.850Z"
+    },
+    "facility_id": 4923,
+    "weight": 58.27,
+    "original_weight": 58.27,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-26",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35782356,
+        "tag": "1A406030005E0B2000010941",
+        "weight": 58.27,
+        "weight_unit": "Pounds",
+        "pulled_weight": 58.27,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3533403,
+          "name": "Dry Flower - Zoap",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-ZP-T5-10-26-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.893Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435659,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NjU5",
+    "tag": "1A406030005E0B2000009969",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3551575,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1NTE1NzU=",
+      "name": "Shake - Zoap",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119089,
+        "name": "Shake",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": null,
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:06:40.757Z"
+    },
+    "facility_id": 4923,
+    "weight": 47.4,
+    "original_weight": 47.4,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-26",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35782356,
+        "tag": "1A406030005E0B2000010941",
+        "weight": 47.4,
+        "weight_unit": "Pounds",
+        "pulled_weight": 47.4,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3533403,
+          "name": "Dry Flower - Zoap",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-ZP-T5-10-26-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.871Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435658,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NjU4",
+    "tag": "1A406030005E0B2000009968",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3454363,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM0NTQzNjM=",
+      "name": "Unfinished Smalls - Zoap",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 648773,
+        "name": "ZOAP"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:06:40.670Z"
+    },
+    "facility_id": 4923,
+    "weight": 51.06,
+    "original_weight": 51.06,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-26",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35782356,
+        "tag": "1A406030005E0B2000010941",
+        "weight": 51.06,
+        "weight_unit": "Pounds",
+        "pulled_weight": 51.06,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3533403,
+          "name": "Dry Flower - Zoap",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-ZP-T5-10-26-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.849Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435657,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NjU3",
+    "tag": "1A406030005E0B2000009967",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3529340,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MjkzNDA=",
+      "name": "Flower - Zoap",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 17601,
+        "name": "Flower",
+        "updated_at": "2026-09-30T23:04:03.657Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 648773,
+        "name": "ZOAP"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.64,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.64,
+      "updated_at": "2026-12-24T21:06:40.572Z"
+    },
+    "facility_id": 4923,
+    "weight": 61.0,
+    "original_weight": 61.0,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-26",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 35782356,
+        "tag": "1A406030005E0B2000010941",
+        "weight": 61.0,
+        "weight_unit": "Pounds",
+        "pulled_weight": 61.0,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3533403,
+          "name": "Dry Flower - Zoap",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-ZP-T5-10-26-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.821Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435630,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NjMw",
+    "tag": "1A406030005E0B2000011057",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3582924,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1ODI5MjQ=",
+      "name": "Trim - MAR",
       "sku": null,
       "is_active": true,
       "facility_id": 4923,
@@ -165626,8 +166231,8 @@
       "notes": null,
       "accounting_inventory_type": null,
       "strain": {
-        "id": 709098,
-        "name": "Canal St. Runtz"
+        "id": 649103,
+        "name": "MAR"
       },
       "weight_unit": "Pounds",
       "unit_weight": null,
@@ -165647,15 +166252,15 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-24T16:36:49.381Z"
+      "updated_at": "2026-12-24T20:54:25.872Z"
     },
     "facility_id": 4923,
-    "weight": 16.31,
-    "original_weight": 16.31,
+    "weight": 16.85,
+    "original_weight": 16.85,
     "weight_unit": "Pounds",
     "implied_weight": "",
     "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-21",
+    "harvest_date": "2026-10-13",
     "expiration_date": null,
     "location": null,
     "received_date": null,
@@ -165667,21 +166272,21 @@
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
       {
-        "id": 36362750,
-        "tag": "1A406030005E0B2000009703",
-        "weight": 16.31,
+        "id": 36426035,
+        "tag": "1A406030005E0B2000009771",
+        "weight": 16.85,
         "weight_unit": "Pounds",
-        "pulled_weight": 16.31,
+        "pulled_weight": 16.85,
         "pulled_weight_unit": "Pounds",
         "item": {
-          "id": 3515357,
-          "name": "Unfinished Smalls - Canal St Runtz",
+          "id": 3582926,
+          "name": "Unfinished Smalls - MAR",
           "sku": null
         }
       }
     ],
     "destination_packages": [],
-    "source_harvests": "AGP0027-CSR-T3-10-21-2026",
+    "source_harvests": "AGP0027-MAR-T4-10-13-2026",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
@@ -165699,7 +166304,7 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-24T16:36:49.477Z",
+    "updated_at": "2026-12-24T21:54:32.003Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
@@ -165712,17 +166317,17 @@
     "_facility_license_number": "CCL22-0001284"
   },
   {
-    "id": 36434076,
-    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM0MDc2",
-    "tag": "1A406030005E0B2000011045",
+    "id": 36435629,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NjI5",
+    "tag": "1A406030005E0B2000011056",
     "is_active": true,
     "is_testing_package": false,
     "is_trade_sample": false,
     "status": "In Progress",
     "item": {
-      "id": 3535031,
-      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MzUwMzE=",
-      "name": "Smalls - Canal St Runtz",
+      "id": 3583470,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1ODM0NzA=",
+      "name": "Flower Smalls - MAR",
       "sku": null,
       "is_active": true,
       "facility_id": 4923,
@@ -165732,11 +166337,7 @@
         "quantity_type": "WeightBased",
         "product_category": "Buds"
       },
-      "sub_type": {
-        "id": 17600,
-        "name": "Smalls",
-        "updated_at": "2026-09-30T23:03:52.628Z"
-      },
+      "sub_type": null,
       "brand": null,
       "product_id": null,
       "product_brand": null,
@@ -165745,8 +166346,8 @@
       "notes": null,
       "accounting_inventory_type": null,
       "strain": {
-        "id": 709098,
-        "name": "Canal St. Runtz"
+        "id": 649103,
+        "name": "MAR"
       },
       "weight_unit": "Pounds",
       "unit_weight": null,
@@ -165766,15 +166367,15 @@
       "ordered": 0.0,
       "backordered": 0.0,
       "unordered": 0.0,
-      "updated_at": "2026-12-24T16:45:52.486Z"
+      "updated_at": "2026-12-24T21:54:31.800Z"
     },
     "facility_id": 4923,
-    "weight": 15.18,
-    "original_weight": 31.99,
+    "weight": 10.15,
+    "original_weight": 10.15,
     "weight_unit": "Pounds",
     "implied_weight": "",
     "packaged_date": "2026-12-24T00:00:00.000Z",
-    "harvest_date": "2026-10-21",
+    "harvest_date": "2026-10-13",
     "expiration_date": null,
     "location": null,
     "received_date": null,
@@ -165786,33 +166387,21 @@
     "non_cannabis_inventory_cogs": null,
     "source_packages": [
       {
-        "id": 36362750,
-        "tag": "1A406030005E0B2000009703",
-        "weight": 31.99,
+        "id": 36426035,
+        "tag": "1A406030005E0B2000009771",
+        "weight": 10.15,
         "weight_unit": "Pounds",
-        "pulled_weight": 31.99,
+        "pulled_weight": 10.15,
         "pulled_weight_unit": "Pounds",
         "item": {
-          "id": 3515357,
-          "name": "Unfinished Smalls - Canal St Runtz",
+          "id": 3582926,
+          "name": "Unfinished Smalls - MAR",
           "sku": null
         }
       }
     ],
-    "destination_packages": [
-      {
-        "id": 36434093,
-        "tag": "1A406030005E0B2000011072",
-        "weight": 16.81,
-        "weight_unit": "Pounds",
-        "item": {
-          "id": 3535031,
-          "name": "Smalls - Canal St Runtz",
-          "sku": null
-        }
-      }
-    ],
-    "source_harvests": "AGP0027-CSR-T3-10-21-2026",
+    "destination_packages": [],
+    "source_harvests": "AGP0027-MAR-T4-10-13-2026",
     "source_facility": null,
     "source_facility_name": null,
     "notes": null,
@@ -165830,7 +166419,246 @@
       "total": null
     },
     "harvests": [],
-    "updated_at": "2026-12-24T16:36:48.943Z",
+    "updated_at": "2026-12-24T21:54:31.982Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435628,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NjI4",
+    "tag": "1A406030005E0B2000011044",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3527333,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1MjczMzM=",
+      "name": "Shake - S/N",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119089,
+        "name": "Shake",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": {
+        "id": 18294,
+        "name": "Shake",
+        "updated_at": "2026-11-24T22:46:44.165Z"
+      },
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": null,
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T20:47:54.390Z"
+    },
+    "facility_id": 4923,
+    "weight": 84.2,
+    "original_weight": 84.2,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-11",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 34949560,
+        "tag": "1A406030005E0B2000010062",
+        "weight": 84.2,
+        "weight_unit": "Pounds",
+        "pulled_weight": 84.2,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3498168,
+          "name": "Unbucked Flower - S/N",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-SN-T6-10-11-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.960Z",
+    "test_results": null,
+    "lab_test_url": null,
+    "coa_url": null,
+    "lab_test_info": {
+      "testing_facility_name": null,
+      "testing_facility_license": null
+    },
+    "_license_key_label": "All Facilities",
+    "_facility_name": "Adobe: CCL22-0001284",
+    "_facility_license_number": "CCL22-0001284"
+  },
+  {
+    "id": 36435627,
+    "global_id": "UGFja2FnZS1naWQ6Ly9jYW5peC9QYWNrYWdlLzM2NDM1NjI3",
+    "tag": "1A406030005E0B2000011043",
+    "is_active": true,
+    "is_testing_package": false,
+    "is_trade_sample": false,
+    "status": "In Progress",
+    "item": {
+      "id": 3583430,
+      "global_id": "SXRlbS1naWQ6Ly9jYW5peC9JdGVtLzM1ODM0MzA=",
+      "name": "Bucked Flower - S/N",
+      "sku": null,
+      "is_active": true,
+      "facility_id": 4923,
+      "type": {
+        "id": 119074,
+        "name": "Flower",
+        "quantity_type": "WeightBased",
+        "product_category": "Buds"
+      },
+      "sub_type": null,
+      "brand": null,
+      "product_id": null,
+      "product_brand": null,
+      "quantity_type": "WeightBased",
+      "current_standard_cost": null,
+      "notes": null,
+      "accounting_inventory_type": null,
+      "strain": {
+        "id": 738116,
+        "name": "S/N"
+      },
+      "weight_unit": "Pounds",
+      "unit_weight": null,
+      "unit_weight_unit": null,
+      "case_quantity": null,
+      "case_quantity_unit": null,
+      "description": "",
+      "allergens": "",
+      "transfer_source_license": null,
+      "metrc_item_code": null,
+      "sage_item": null,
+      "leaflink_item": null,
+      "dutchie_product": null,
+      "bills_of_materials": [],
+      "phenotype": null,
+      "total_for_sale": 0.0,
+      "ordered": 0.0,
+      "backordered": 0.0,
+      "unordered": 0.0,
+      "updated_at": "2026-12-24T21:54:31.746Z"
+    },
+    "facility_id": 4923,
+    "weight": 170.5,
+    "original_weight": 170.5,
+    "weight_unit": "Pounds",
+    "implied_weight": "",
+    "packaged_date": "2026-12-24T00:00:00.000Z",
+    "harvest_date": "2026-10-11",
+    "expiration_date": null,
+    "location": null,
+    "received_date": null,
+    "production_batch": null,
+    "lot_id": null,
+    "cultivation_tax": null,
+    "available_for_sale": false,
+    "cannabis_cogs": null,
+    "non_cannabis_inventory_cogs": null,
+    "source_packages": [
+      {
+        "id": 34949560,
+        "tag": "1A406030005E0B2000010062",
+        "weight": 170.5,
+        "weight_unit": "Pounds",
+        "pulled_weight": 170.5,
+        "pulled_weight_unit": "Pounds",
+        "item": {
+          "id": 3498168,
+          "name": "Unbucked Flower - S/N",
+          "sku": null
+        }
+      }
+    ],
+    "destination_packages": [],
+    "source_harvests": "AGP0027-SN-T6-10-11-2026",
+    "source_facility": null,
+    "source_facility_name": null,
+    "notes": null,
+    "brand": {
+      "id": 3975,
+      "name": "AGP 0027",
+      "updated_at": "2026-11-21T00:25:22.224Z"
+    },
+    "cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": 0.0
+    },
+    "original_cogs": {
+      "labor": null,
+      "non_cannabis": null,
+      "cannabis": null,
+      "total": null
+    },
+    "harvests": [],
+    "updated_at": "2026-12-24T21:54:31.938Z",
     "test_results": null,
     "lab_test_url": null,
     "coa_url": null,
