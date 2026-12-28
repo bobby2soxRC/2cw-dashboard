@@ -265,6 +265,7 @@
     .imp-names .raw .s{display:block}
     .imp-names select{min-height:40px;padding:.4rem .6rem;font-size:.9rem}
     .imp-names select.need{border-color:var(--red)}
+    .imp-known{margin:4px 0 10px}.imp-known summary{cursor:pointer}
     .imp-card{border:1px solid var(--border);border-radius:12px;margin-top:10px;overflow:hidden}
     .imp-card.off{opacity:.55}
     .imp-card .card-hd{display:flex;gap:10px;align-items:center}
@@ -585,6 +586,8 @@
     impClose: { en: 'Close match', es: 'Parecido' },
     impSeveral:{ en: 'Several fit', es: 'Varios posibles' },
     impNotFound:{ en: 'Not in Connecteam', es: 'No está en Connecteam' },
+    impRemembered:{ en: 'Picked before', es: 'Elegido antes' },
+    impRememberedSec:{ en: 'Filled in from earlier imports ({n}) — tap to change', es: 'Completados de importaciones anteriores ({n}) — toque para cambiar' },
     impEveryone:{ en: 'Everyone', es: 'Todos' },
     impTyped: { en: 'Keep as typed', es: 'Dejar como está escrito' },
     impSkip:  { en: 'Leave out', es: 'Quitar' },
@@ -2217,7 +2220,33 @@
   // Connecteam match are settled here (a close match is used unless changed),
   // projects already saved for that date (same name and location) start
   // unticked, and nothing is written until Create.
-  let imp = null;   // {rows, roleProcess, sheet, date, blocks, include: Set, choices: {foldedName: 'id:…' | 'typed' | 'skip' | ''}}
+  let imp = null;   // {rows, roleProcess, sheet, date, blocks, include: Set, choices: {foldedName: 'id:…' | 'typed' | 'skip' | ''}, remembered: Set}
+  // Who each sheet name turned out to be, from earlier imports ("ismael" →
+  // Juan Ismael Lopez …), so the same pick isn't asked again. One shared
+  // operations_forms row (station_key 'day_plan_names', fixed id):
+  // fields.names = { foldedName: connecteamId }. Saved on Create.
+  const NAMES_ID = '64617970-6c61-4e00-8000-000000000001';
+  let impMemory = {}, impMemoryP = Promise.resolve();
+  const loadImpMemory = async () => {
+    if (!client) return;
+    const { data } = await client.from('operations_forms').select('fields').eq('id', NAMES_ID).maybeSingle();
+    impMemory = ((data && data.fields) || {}).names || {};
+  };
+  async function saveImpMemory(keys) {
+    if (!client) return;
+    const { data } = await client.from('operations_forms').select('fields').eq('id', NAMES_ID).maybeSingle();
+    const names = { ...(((data && data.fields) || {}).names || {}) };
+    keys.forEach((k) => {
+      const c = imp.choices[k] || '';
+      if (c.startsWith('id:')) names[k] = c.slice(3); else delete names[k];
+    });
+    impMemory = names;
+    const { error } = await client.from('operations_forms').upsert({
+      id: NAMES_ID, station_key: 'day_plan_names', status: 'submitted', owner_user: me || null, updated_by: me || null,
+      submitted_at: new Date().toISOString(), fields: { names, updatedBy: me, updatedAt: new Date().toISOString() }
+    });
+    if (error) console.error(error);
+  }
   let xlsxP = null;
   const loadXlsx = () => window.XLSX ? Promise.resolve() : (xlsxP ||= new Promise((resolve, reject) => {
     const sc = document.createElement('script');
@@ -2238,18 +2267,21 @@
   const impBuilt = () => imp.blocks.map((b) => DayPlan.buildProject(b, imp.date, impCtx()));
   const impExists = (f) => projects.some((p) => fold(p.fields.name) === fold(f.name) && (p.fields.start || p.work_date) === f.start && p.fields.location === f.location);
 
-  function openImport() { imp = null; $('imp-bg').classList.add('on'); renderImport(); }
+  function openImport() { imp = null; $('imp-bg').classList.add('on'); renderImport(); impMemoryP = loadImpMemory().catch(console.error); }
   function closeImport() { $('imp-bg').classList.remove('on'); imp = null; }
   function startImport(parsed) {
     const g = DayPlan.parseGrid(parsed.rows);
     if (g.problems.includes('noHeader')) throw new Error(t(L.impNoHeader));
     if (!g.blocks.length) throw new Error(t(L.impNone));
-    imp = { ...parsed, date: g.date || $('date').value || localDay(), blocks: g.blocks, include: new Set(), choices: {} };
-    // Default answers for the unsure names: a close match is taken, one
-    // candidate is offered, nothing on the roster is kept as typed.
+    imp = { ...parsed, date: g.date || $('date').value || localDay(), blocks: g.blocks, include: new Set(), choices: {}, remembered: new Set() };
+    // Default answers for the unsure names: the person picked for that name
+    // before, else a close match is taken, one candidate is offered, nothing
+    // on the roster is kept as typed.
     impBuilt().forEach((r) => r.names.forEach((n) => {
       const k = impKey(n.raw);
       if (n.match.how === 'exact' || k in imp.choices) return;
+      const was = impMemory[k];
+      if (was && roster.some((p) => String(p.userId) === String(was))) { imp.choices[k] = 'id:' + was; imp.remembered.add(k); return; }
       imp.choices[k] = n.match.how === 'close' ? 'id:' + n.match.person.userId
         : n.match.how === 'none' ? 'typed'
         : n.match.candidates.length === 1 ? 'id:' + n.match.candidates[0].userId : '';
@@ -2275,12 +2307,12 @@
         const file = e.target.files[0]; if (!file) return;
         $('imp-err').textContent = t(L.impLoading);
         try {
-          await loadXlsx();
+          await loadXlsx(); await impMemoryP;
           const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
           startImport(DayPlan.fromWorkbook(XLSX, wb));
         } catch (err) { fail(err); }
       };
-      $('imp-read').onclick = () => { try { startImport({ rows: DayPlan.fromText($('imp-paste').value), roleProcess: {} }); } catch (err) { fail(err); } };
+      $('imp-read').onclick = async () => { await impMemoryP; try { startImport({ rows: DayPlan.fromText($('imp-paste').value), roleProcess: {} }); } catch (err) { fail(err); } };
       $('imp-cancel').onclick = closeImport;
       return;
     }
@@ -2292,16 +2324,21 @@
     const twice = new Set(roster.filter((p, i) => roster.findIndex((x) => fold(x.name) === fold(p.name)) !== i).map((p) => fold(p.name)));
     const opt = (p) => `<option value="id:${esc(p.userId)}">${esc(p.name)}${twice.has(fold(p.name)) ? ` (#${esc(p.userId)})` : ''}</option>`;
     const everyone = roster.map(opt).join('');
-    const nameRows = [...unsure].map(([k, n]) => {
+    const nameRow = ([k, n]) => {
       const c = imp.choices[k] || '';
-      const why = n.match.how === 'close' ? L.impClose : n.match.how === 'pick' ? L.impSeveral : L.impNotFound;
+      const why = imp.remembered.has(k) ? L.impRemembered : n.match.how === 'close' ? L.impClose : n.match.how === 'pick' ? L.impSeveral : L.impNotFound;
       const cands = n.match.candidates.map(opt).join('');
       const opts = `<option value="">${esc(t(L.impChoose))}</option>${cands ? `<optgroup label="${esc(t(why))}">${cands}</optgroup>` : ''}
         <option value="typed">${esc(t(L.impTyped))}: ${esc(n.raw)}</option><option value="skip">${esc(t(L.impSkip))}</option>
         <optgroup label="${esc(t(L.impEveryone))}">${everyone}</optgroup>`;
       return `<div class="raw">${esc(n.raw)}<span class="s">${esc(t(why))}</span></div>
         <select data-impname="${esc(k)}" class="${c ? '' : 'need'}">${opts.replace(`value="${esc(c)}"`, `value="${esc(c)}" selected`)}</select>`;
-    }).join('');
+    };
+    // Names picked on an earlier import are filled in and tucked away.
+    const ask = [...unsure].filter(([k]) => !imp.remembered.has(k)), known = [...unsure].filter(([k]) => imp.remembered.has(k));
+    const nameRows = ask.map(nameRow).join('');
+    const knownRows = known.length ? `<details class="imp-known"${imp.openKnown ? ' open' : ''}><summary class="s">${esc(fill(t(L.impRememberedSec), { n: known.length }))}</summary>
+      <div class="imp-names" style="margin-top:8px">${known.map(nameRow).join('')}</div></details>` : '';
     const issue = (x) => `<div class="${x.level === 'error' ? 'e' : 'w'}">${x.level === 'error' ? '✗' : '•'} ${esc(fill(t(L['iss_' + x.code] || { en: x.code, es: x.code }), { v: x.value || '', n: x.n || '', name: x.name || '' }))}</div>`;
     const cards = built.map((r, i) => {
       const f = r.fields, on = imp.include.has(i), exists = impExists(f);
@@ -2326,6 +2363,7 @@
         <div><span class="lbl">${esc(t(L.impDate))}</span><input type="date" id="imp-date" value="${esc(imp.date)}"></div>
         <div class="s">${imp.sheet ? esc(fill(t(L.impSheet), { s: imp.sheet })) : ''}</div></div>
       ${nameRows ? `<div class="sec">${esc(t(L.impNames))}</div><div class="hint" style="margin:-2px 0 10px">${esc(t(L.impNamesHint))}</div><div class="imp-names">${nameRows}</div>` : ''}
+      ${knownRows}
       <div class="sec">${esc(t(L.impProjects))}</div>
       <div class="s">${esc(t(L.impTypedNote))}</div>
       ${cards}
@@ -2335,6 +2373,7 @@
         <button type="button" class="btn btn-gold" id="imp-save" ${n ? '' : 'disabled'}>${esc(n === 1 ? t(L.impCreate1) : fill(t(L.impCreate), { n }))}</button></div>`;
     $('imp-date').onchange = (e) => { imp.date = e.target.value; renderImport(); };
     box.querySelectorAll('[data-impname]').forEach((sel) => { sel.onchange = () => { imp.choices[sel.dataset.impname] = sel.value; renderImport(); }; });
+    const kd = box.querySelector('.imp-known'); if (kd) kd.ontoggle = () => { imp.openKnown = kd.open; };
     box.querySelectorAll('[data-impinc]').forEach((cb) => { cb.onchange = () => { const i = +cb.dataset.impinc; cb.checked ? imp.include.add(i) : imp.include.delete(i); renderImport(); }; });
     $('imp-back').onclick = () => { imp = null; renderImport(); };
     $('imp-cancel').onclick = closeImport;
@@ -2362,6 +2401,10 @@
       }
       projects.push(data[0]); imp.include.delete(i); made++;
     }
+    // Remember who each unsure name was, for the next import.
+    const asked = new Set();
+    picks.forEach((i) => built[i].names.forEach((x) => { if (x.match.how !== 'exact') asked.add(impKey(x.raw)); }));
+    await saveImpMemory(asked).catch(console.error);
     const date = imp.date;
     closeImport();
     toast(fill(t(L.impDone), { n: made }));
